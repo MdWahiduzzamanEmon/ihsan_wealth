@@ -61,6 +61,9 @@ export function SalatHomeWidget() {
     : FARD_PRAYERS;
 
   const completionPercent = Math.round((done / 5) * 100);
+  // A figure still on its way, or one that could not be read, is not a zero.
+  const figure = (value: string, className: string) =>
+    tracker.isLoading ? <Skeleton className="h-3 w-6" /> : <span className={className}>{tracker.loadFailed ? "—" : value}</span>;
 
   return (
     <motion.section
@@ -93,7 +96,7 @@ export function SalatHomeWidget() {
                   style={{ width: `${completionPercent}%` }}
                 />
               </div>
-              {tracker.isLoading ? <Skeleton className="h-3 w-5" /> : <span className="text-[10px] font-semibold text-emerald-300">{done}/5</span>}
+              {figure(`${done}/5`, "text-[10px] font-semibold text-emerald-300")}
             </div>
 
             {stats.currentStreak > 0 && (
@@ -148,11 +151,11 @@ export function SalatHomeWidget() {
             <div className="flex items-center gap-1.5">
               <TrendingUp className="h-3 w-3 text-emerald-500" />
               <span className="text-[10px] text-gray-400">{t.completionRate}</span>
-              <span className="text-[10px] font-bold text-emerald-700">{stats.completionRate}%</span>
+              {figure(`${stats.completionRate}%`, "text-[10px] font-bold text-emerald-700")}
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] text-gray-400">{t.jamaahRate}</span>
-              <span className="text-[10px] font-bold text-emerald-700">{stats.jamaahRate}%</span>
+              {figure(`${stats.jamaahRate}%`, "text-[10px] font-bold text-emerald-700")}
             </div>
           </div>
           <Link href="/salat-tracker" className="text-[10px] text-emerald-600 font-medium hover:underline">
