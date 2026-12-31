@@ -1,5 +1,6 @@
 import type { TransLang } from "@/lib/islamic-content";
 import {
+  ClipboardList,
   Coins,
   Clock,
   ListChecks,
@@ -73,6 +74,31 @@ export const APP_FEATURES: AppFeature[] = [
     color: "from-emerald-500 to-emerald-700",
     iconBg: "bg-emerald-100 text-emerald-700",
     nav: "primary",
+    showInGrid: true,
+    showInSiteMap: true,
+  },
+  {
+    id: "daily-report",
+    href: "/daily-report",
+    icon: ClipboardList,
+    iconName: "ClipboardList",
+    label: {
+      en: "Daily Report", bn: "দৈনিক আমল রিপোর্ট", ur: "روزانہ رپورٹ",
+      ar: "التقرير اليومي", tr: "Günlük Rapor", ms: "Laporan Harian", id: "Laporan Harian",
+    },
+    arabic: "محاسبة النفس",
+    description: {
+      en: "Note each day's worship, study and good deeds, and download the month as PDF",
+      bn: "প্রতিদিনের ইবাদত, পড়াশোনা ও ভালো কাজ লিখুন, মাসের রিপোর্ট PDF করুন",
+      ur: "ہر دن کی عبادت، مطالعہ اور نیک کام لکھیں اور مہینہ PDF کریں",
+      ar: "دوّن عبادتك ومطالعتك كل يوم ونزّل الشهر PDF",
+      tr: "Her günün ibadet ve okumalarını yazın, ayı PDF indirin",
+      ms: "Catat ibadah dan bacaan harian, muat turun sebulan sebagai PDF",
+      id: "Catat ibadah dan bacaan harian, unduh sebulan sebagai PDF",
+    },
+    color: "from-teal-500 to-emerald-700",
+    iconBg: "bg-teal-100 text-teal-700",
+    nav: "more",
     showInGrid: true,
     showInSiteMap: true,
   },

@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/constants";
  */
 export const PAGES = {
   "/": { title: "IhsanWealth — Zakat Calculator, Quran & Prayer Times | যাকাত ক্যালকুলেটর", description: "Free Islamic companion: zakat calculator with today's gold and silver nisab, Quran, prayer times, qibla, duas, Hijri calendar and worship trackers. যাকাত, নামাজের সময় ও কুরআন এক জায়গায়।", index: true },
+  "/daily-report": { title: "Daily Report — দৈনিক আমল রিপোর্ট", description: "Fill in each day's prayers, Quran and hadith study, good deeds and self-review, see the month on one sheet and download it as PDF. প্রতিদিনের আমল লিখুন, মাসের রিপোর্ট PDF করুন।", index: true },
   "/calculator": { title: "Zakat Calculator — যাকাত ক্যালকুলেটর", description: "Work out your zakat step by step against today's gold or silver nisab, with BAJUS rates for Bangladesh. Free and no sign-up needed. সহজে যাকাতের হিসাব করুন।", index: true },
   "/prayer-times": { title: "Prayer Times — নামাজের সময়সূচি", description: "Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha for where you are, with a choice of calculation method. আজকের নামাজের সময়।", index: true },
   "/qibla": { title: "Qibla Finder — কিবলার দিক", description: "Find the direction of the Kaaba from your location, with a compass on your phone and the distance to Makkah. কিবলা কোন দিকে দেখুন।", index: true },
