@@ -54,6 +54,7 @@ export async function synthesize(text: string, voice: string, rate: string): Pro
   for (let attempt = 1; ; attempt++) {
     try {
       const audio = await speakOnce(text, voice, rate);
+      if (!audio.length) throw new Error("The speech service sent no sound");
       keep(key, audio);
       return audio;
     } catch (error) {

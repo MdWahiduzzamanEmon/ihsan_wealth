@@ -34,7 +34,9 @@ export const speechUrl = (lang: string, text: string, rate = "-10%") =>
 export function pauseForm(word: string) {
   const stopped = word
     .trim()
-    .replace(/\u064B([\u0627\u0649])$/, "\u064E$1")
+    // "-an" becomes a long "aa": after a hamza the alef is not written, and the two marks come in either order.
+    .replace(/([\u0621\u0623])\u064B$/, "$1\u064E\u0627")
+    .replace(/\u064E?(?:\u064B(\u0651?)([\u0627\u0649])|([\u0627\u0649])\u064B)$/, (_, shadda = "", after, before) => `\u064E${shadda}${after ?? before}`)
     .replace(/[\u064B-\u0650](\u0651?)$/, (_, shadda) => shadda || "\u0652");
   return `${stopped}.`;
 }

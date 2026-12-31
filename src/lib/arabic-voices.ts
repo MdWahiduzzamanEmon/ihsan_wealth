@@ -16,6 +16,6 @@ export const aiUrl = (voice: AiVoice, text: string) => `${speechUrl("ar", text, 
 
 /** A longer text with a stop at the end of every phrase, in pieces the speech service can take. */
 export function recitedUrls(voice: AiVoice, text: string): string[] {
-  const phrases = text.split(/[.،؛؟!\u06D6-\u06DD]+/).map((p) => p.trim()).filter(Boolean).map(pauseForm);
+  const phrases = text.replace(/[\u06D9\u06DC]/g, "").split(/[.،؛؟!\u06D6-\u06D8\u06DA\u06DB\u06DD]+/).map((p) => p.trim()).filter(Boolean).map(pauseForm);
   return splitForSpeech([phrases.join(" ")]).map((piece) => aiUrl(voice, piece));
 }
