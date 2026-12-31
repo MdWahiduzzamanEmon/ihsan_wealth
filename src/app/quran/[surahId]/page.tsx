@@ -1,9 +1,9 @@
 "use client";
 
-import { use, useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { use, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, BookOpenText, Loader2, Play, Mic2 } from "lucide-react";
+import { ArrowLeft, Loader2, Play, Mic2 } from "lucide-react";
 import { useChapters, useVerses } from "@/hooks/use-quran";
 import { useRouter } from "next/navigation";
 import { useQuranPlayer } from "@/components/quran/quran-player-provider";
