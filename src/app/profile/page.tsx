@@ -275,7 +275,7 @@ export default function ProfilePage() {
                           </div>
                         </div>
                         <div className="mt-2 text-[10px] text-muted-foreground">
-                          {zakatRecords.length} {t.year}{zakatRecords.length !== 1 ? "s" : ""}
+                          {zakatRecords.length} {t.year}{lang === "en" && zakatRecords.length !== 1 ? "s" : ""}
                         </div>
                       </CardContent>
                     </Card>

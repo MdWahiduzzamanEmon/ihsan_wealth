@@ -10,7 +10,9 @@ export function useSadaqahRecords() {
   const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
 
+  const userId = user?.id;
   const fetchRecords = useCallback(async () => {
+    if (!userId) return;
     const id = ++fetchId.current;
     setIsLoading(true);
     try {
@@ -20,6 +22,8 @@ export function useSadaqahRecords() {
       const { data, error } = await supabase
         .from("sadaqah_records")
         .select("*")
+        // Only the signed-in person's own, whatever the database rules allow.
+        .eq("user_id", userId)
         .order("date", { ascending: false });
 
       if (id !== fetchId.current) return;
@@ -42,7 +46,7 @@ export function useSadaqahRecords() {
     } finally {
       if (id === fetchId.current) setIsLoading(false);
     }
-  }, [supabase]);
+  }, [supabase, userId]);
 
   useEffect(() => {
     if (!isAuthenticated || !user) {
