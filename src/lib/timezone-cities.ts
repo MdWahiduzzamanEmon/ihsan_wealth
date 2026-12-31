@@ -99,5 +99,16 @@ const BY_COUNTRY: Record<string, string> = {
   EG: "Africa/Cairo", NG: "Africa/Lagos", GB: "Europe/London", US: "America/New_York", CA: "America/Toronto", AU: "Australia/Sydney", EU: "Europe/Berlin",
 };
 
-export const fallbackCity = (country: string): City =>
-  CITIES[Intl.DateTimeFormat().resolvedOptions().timeZone] ?? CITIES[BY_COUNTRY[country]] ?? MAKKAH;
+/** Older names that some devices still report. */
+const ALIASES: Record<string, string> = { "Asia/Katmandu": "Asia/Kathmandu", "Asia/Rangoon": "Asia/Yangon" };
+
+/** Times are written on the device's clock, so a stand-in city must keep the same time. */
+export function fallbackCity(country: string): City {
+  const now = new Date();
+  const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const clock = now.toLocaleString("en-US");
+  const zone = [ALIASES[here] ?? here, BY_COUNTRY[country], ...Object.keys(CITIES)].find(
+    (z) => z && CITIES[z] && now.toLocaleString("en-US", { timeZone: z }) === clock
+  );
+  return zone ? CITIES[zone] : MAKKAH;
+}

@@ -17,8 +17,10 @@ const METHOD_BY_COUNTRY: Record<string, string> = {
   ID: "KEMENAG",
 };
 
-/** The country the device's clock is in, else the one chosen in the app. */
-export const localCountry = (chosen: string) => TIMEZONE_TO_COUNTRY[Intl.DateTimeFormat().resolvedOptions().timeZone] ?? chosen;
+/** The country the device's clock is in, else the one chosen in the app. Every clock of the Hanafi
+ *  countries is in the list, so an unlisted one is not theirs, whatever the app's default says. */
+export const localCountry = (chosen: string) =>
+  TIMEZONE_TO_COUNTRY[Intl.DateTimeFormat().resolvedOptions().timeZone] ?? (HANAFI_COUNTRIES.has(chosen) ? "" : chosen);
 
 export const defaultPrayerSettings = (country: string): PrayerSettings => ({
   method: METHOD_BY_COUNTRY[country] ?? "MWL",

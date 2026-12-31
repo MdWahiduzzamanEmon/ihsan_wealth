@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/client";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { User, Session } from "@supabase/supabase-js";
 import { clearPrivateData } from "@/lib/private-data";
+import { syncDays } from "@/lib/daily-report-sync";
+import { SignOutFailed } from "@/components/auth/sign-out-failed";
 
 interface AuthContextType {
   user: User | null;
@@ -26,6 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [signOutFailed, setSignOutFailed] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -62,8 +65,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [supabase]);
 
   const signOut = useCallback(async () => {
-    if (user) await clearPrivateData(supabase, user.id).catch((error) => console.error("Could not clear private data:", error));
-    await supabase.auth.signOut();
+    setSignOutFailed(false);
+    // Sent while still signed in. Guest days are left alone: they may be someone else's.
+    const sent = user ? await syncDays(supabase, user.id, false).catch(() => ({ failed: true })) : null;
+    const { error } = await supabase.auth.signOut();
+    // Still signed in (no connection, say): nothing is taken away, and the person is told.
+    if (error) return setSignOutFailed(true);
+    if (user) clearPrivateData(user.id, !sent?.failed);
     // A fresh page, so that nothing held in memory (a chat, a count) outlives the person.
     window.location.assign("/");
   }, [supabase, user]);
@@ -80,6 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       supabase,
     }}>
       {children}
+      {signOutFailed && <SignOutFailed />}
     </AuthContext.Provider>
   );
 }

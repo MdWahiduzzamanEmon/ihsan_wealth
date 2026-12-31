@@ -88,14 +88,19 @@ export function usePrayerTimes(): PrayerTimesState {
     }));
 
     const fajrMinutes = prayerMinutes[0].minutes;
+    // Far north, Isha can fall after midnight: it then belongs to the end of the day, not its start.
+    const ishaAfterMidnight = prayerMinutes[5].minutes < prayerMinutes[4].minutes;
+    if (ishaAfterMidnight) prayerMinutes[5].minutes += 24 * 60;
 
     let current: PrayerName | null = null;
     let next: PrayerName | null = null;
 
     // Before Fajr (early morning hours, 0:00 - Fajr)
     if (nowMinutes < fajrMinutes) {
-      current = "isha"; // still in last night's isha period
-      next = "fajr";
+      // Still last night: its Isha period, unless that Isha has not begun yet.
+      const waiting = ishaAfterMidnight && nowMinutes < prayerMinutes[5].minutes - 24 * 60;
+      current = waiting ? "maghrib" : "isha";
+      next = waiting ? "isha" : "fajr";
     } else {
       // Daytime: iterate backwards through main prayers
       for (let i = prayerMinutes.length - 1; i >= 0; i--) {

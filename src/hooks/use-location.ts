@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { fallbackCity } from "@/lib/timezone-cities";
 
 /** Where to reckon prayer times for: the device's own place, else a city that fits its clock. */
@@ -20,9 +20,11 @@ export function useLocation(country: string) {
     );
   }, []);
 
+  // Looked up only when needed: the pages that use this tick every second.
+  const city = useMemo(() => (refused ? fallbackCity(country) : null), [refused, country]);
+
   if (place) return { ...place, error: null };
-  if (!refused) return { latitude: null, longitude: null, error: null };
+  if (!city) return { latitude: null, longitude: null, error: null };
   // No location: say which city the times are for.
-  const city = fallbackCity(country);
   return { latitude: city.lat, longitude: city.lon, error: `Location not shared. Showing times for ${city.name}.` };
 }

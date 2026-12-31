@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { writeStored } from "@/hooks/use-local-storage";
-import { storageKey, syncDays } from "@/lib/daily-report-sync";
+import { storageKey } from "@/lib/daily-report-sync";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 
 const FORM_KEY = "zakat-calculator-data";
@@ -13,11 +12,10 @@ const read = <T>(key: string, fallback: T): T => {
   }
 };
 
-/** What must not stay behind on a shared device when someone signs out. */
-export async function clearPrivateData(supabase: SupabaseClient, userId: string) {
-  // Diary days are removed only once the account is sure to have them all.
-  const { failed } = await syncDays(supabase, userId).catch(() => ({ failed: true }));
-  if (!failed) localStorage.removeItem(storageKey(userId));
+/** What must not stay behind on a shared device after someone signs out. Diary days are removed only
+ *  when the account is sure to have them all. */
+export function clearPrivateData(userId: string, diarySaved: boolean) {
+  if (diarySaved) localStorage.removeItem(storageKey(userId));
 
   const names = read<Record<string, string>>(NAMES_KEY, {});
   delete names[userId];

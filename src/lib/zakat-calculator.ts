@@ -22,7 +22,7 @@ export function otherDues(formData: ZakatFormData, fitrDefault = 0) {
 const MONEY_FIELDS = [
   "cashOnHand", "bankSavings", "otherCashEquivalents", "stocksValue", "mutualFundsValue", "otherInvestments", "cryptoValue",
   "retirementFunds", "businessInventory", "businessCashReceivable", "businessCashOnHand", "rentalIncome", "propertyForSale",
-  "loansGivenRecoverable", "debtsOwed", "dueExpenses", "immediateNeeds", "agriculturalIncome", "fitrPerPerson", "customGoldVori", "customSilverVori",
+  "loansGivenRecoverable", "loansGivenDoubtful", "rentalPropertyValue", "debtsOwed", "dueExpenses", "immediateNeeds", "agriculturalIncome", "fitrPerPerson", "customGoldVori", "customSilverVori",
 ] as const;
 
 export const hasAmounts = (formData: ZakatFormData) => MONEY_FIELDS.some((key) => Number(formData[key]) > 0);

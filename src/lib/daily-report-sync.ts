@@ -14,7 +14,7 @@ export const readLocal = (owner: string): Entries => {
 export const writeLocal = (owner: string, days: Entries) => localStorage.setItem(storageKey(owner), JSON.stringify(days));
 
 /** Brings the account and the device up to each other, and gives the days as they then stand. */
-export async function syncDays(supabase: SupabaseClient, userId: string): Promise<{ days: Entries; failed: boolean }> {
+export async function syncDays(supabase: SupabaseClient, userId: string, joinGuest = true): Promise<{ days: Entries; failed: boolean }> {
   let remote: Entries;
   try {
     const rows = await fetchAll<{ date: string; data: DayEntry }>((from, to) =>
@@ -27,7 +27,7 @@ export async function syncDays(supabase: SupabaseClient, userId: string): Promis
   // Read after the wait, so that what was typed meanwhile is in it.
   let local = readLocal(userId);
   // Days written before signing in move to the account; one it already has stays where it is.
-  const guest = readLocal(GUEST);
+  const guest = joinGuest ? readLocal(GUEST) : {};
   const joining = Object.keys(guest).filter((date) => !remote[date] && !local[date]);
   if (joining.length > 0) {
     local = { ...local, ...Object.fromEntries(joining.map((date) => [date, guest[date]])) };
