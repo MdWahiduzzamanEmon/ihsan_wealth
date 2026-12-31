@@ -35,6 +35,3 @@ export function pauseForm(word: string) {
   const stopped = word.trim().replace(/[\u064B-\u0650](\u0651?)$/, (_, shadda) => shadda || "\u0652");
   return `${stopped}.`;
 }
-
-/** How the 99 names are said: slowly enough for a child to repeat. */
-export const NAME_VOICE = { lang: "ar", rate: "-25%", asName: true };

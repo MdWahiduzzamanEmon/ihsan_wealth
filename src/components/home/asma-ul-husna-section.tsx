@@ -6,8 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Star, Volume2, Loader2 } from "lucide-react";
 import { staggerContainer, staggerItem, fadeIn } from "@/lib/animations";
 import { ASMA_UL_HUSNA } from "@/lib/asma-ul-husna-data";
-import { useArabicSpeech } from "@/hooks/use-arabic-speech";
-import { NAME_VOICE } from "@/lib/speech-text";
+import { useNameSpeech } from "@/hooks/use-name-speech";
 import type { TransLang } from "@/lib/islamic-content";
 
 const TEXTS: Record<TransLang, {
@@ -35,7 +34,7 @@ function getDayOfYear(): number {
 export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
   const t = TEXTS[lang];
   const isRTL = lang === "ar" || lang === "ur";
-  const { speak, current, speaking, loading } = useArabicSpeech(NAME_VOICE);
+  const { speak, current, speaking, loading } = useNameSpeech();
 
   // Carousel state - starts from "name of the day" and auto-rotates
   const [currentIndex, setCurrentIndex] = useState(() => getDayOfYear() % 99);

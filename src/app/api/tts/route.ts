@@ -12,6 +12,13 @@ const MALE_VOICES: Record<string, string> = {
   id: "id-ID-ArdiNeural",
 };
 
+// The other Arabic voices a listener may choose for the 99 names.
+const ARABIC_VOICES: Record<string, string> = {
+  hamed: "ar-SA-HamedNeural",
+  zariyah: "ar-SA-ZariyahNeural",
+  shakir: "ar-EG-ShakirNeural",
+};
+
 const MAX_TEXT = 2000;
 
 export async function GET(request: NextRequest) {
@@ -19,6 +26,8 @@ export async function GET(request: NextRequest) {
   const text = searchParams.get("text");
   const lang = searchParams.get("lang") || "en";
   const rate = searchParams.get("rate") || "-10%";
+  // Only the names listed here; anything else gets the language's usual voice.
+  const chosen = lang === "ar" ? ARABIC_VOICES[searchParams.get("voice") ?? ""] : undefined;
 
   if (!text) {
     return NextResponse.json({ error: "Missing text parameter" }, { status: 400 });
@@ -29,7 +38,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const audio = await synthesize(text.slice(0, MAX_TEXT), MALE_VOICES[lang] || MALE_VOICES.en, rate);
+    const audio = await synthesize(text.slice(0, MAX_TEXT), chosen || MALE_VOICES[lang] || MALE_VOICES.en, rate);
     return new NextResponse(new Uint8Array(audio), {
       headers: {
         "Content-Type": "audio/mpeg",

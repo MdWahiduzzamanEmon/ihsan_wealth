@@ -1,0 +1,4 @@
+The files 1.mp3 to 99.mp3 are recordings of the 99 names of Allah by Mohammed Sadiq
+(https://commons.wikimedia.org/wiki/User:Sadiqmmm), from Wikimedia Commons, licensed
+CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Changes: converted to MP3, silence trimmed, loudness evened. These files stay under CC BY-SA 4.0.

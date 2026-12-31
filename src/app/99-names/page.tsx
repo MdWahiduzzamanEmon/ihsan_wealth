@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, BookOpen, Star, Volume2, Loader2 } from "lucide-react";
 import { staggerContainer, staggerItem, fadeIn } from "@/lib/animations";
-import { ASMA_UL_HUSNA } from "@/lib/asma-ul-husna-data";
+import { ALLAH_NAME, ASMA_UL_HUSNA } from "@/lib/asma-ul-husna-data";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import type { ZakatFormData } from "@/types/zakat";
@@ -12,11 +12,10 @@ import { DEFAULT_FORM_DATA } from "@/types/zakat";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BismillahBanner } from "@/components/islamic/bismillah-banner";
-import { useArabicSpeech } from "@/hooks/use-arabic-speech";
+import { useNameSpeech } from "@/hooks/use-name-speech";
 import { useRecital } from "@/hooks/use-recital";
 import { useFloatingOffset } from "@/hooks/use-floating-offset";
 import { RecitalBar } from "@/components/names/recital-bar";
-import { NAME_VOICE } from "@/lib/speech-text";
 
 const PAGE_TEXTS: Record<TransLang, {
   title: string;
@@ -46,10 +45,10 @@ export default function NinetyNineNamesPage() {
 
   const [search, setSearch] = useState("");
   const [highlightId, setHighlightId] = useState<number | null>(null);
-  const { speak, stop, current, speaking, loading } = useArabicSpeech(NAME_VOICE);
+  const { speak, stop, current, speaking, loading, voice, setVoice } = useNameSpeech();
   const recital = useRecital(NAME_WORDS, speak, stop);
   const recited = ASMA_UL_HUSNA[recital.index];
-  useFloatingOffset(true, "6.5rem");
+  useFloatingOffset(true, "9rem");
 
   // Keep the name being said on screen.
   useEffect(() => {
@@ -122,6 +121,20 @@ export default function NinetyNineNamesPage() {
               className={`w-full rounded-xl border border-gray-200 bg-white py-2.5 text-sm text-gray-700 placeholder:text-gray-400 focus:border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-100 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"}`}
             />
           </div>
+        </div>
+
+        {/* The name the others describe */}
+        <div className="mx-auto max-w-md px-4 mb-6">
+          <button
+            type="button"
+            onClick={() => sayOne(ALLAH_NAME.arabic)}
+            aria-pressed={current === ALLAH_NAME.arabic}
+            className="w-full rounded-2xl border border-amber-200 bg-amber-50/60 px-4 py-4 text-center transition-colors hover:border-amber-300 aria-pressed:ring-2 aria-pressed:ring-amber-300"
+          >
+            <span className="font-arabic block text-4xl text-emerald-900" dir="rtl" lang="ar">{ALLAH_NAME.arabic}</span>
+            <span className="mt-1 block text-sm font-semibold text-amber-800">{ALLAH_NAME.transliteration}</span>
+            <span className="mt-1 block text-xs text-gray-600">{ALLAH_NAME.shortDescription[lang]}</span>
+          </button>
         </div>
 
         {/* Names Grid */}
@@ -214,8 +227,15 @@ export default function NinetyNineNamesPage() {
             total={ASMA_UL_HUSNA.length}
             name={recited.arabic}
             listening={current === null}
+            voice={voice}
+            onVoice={setVoice}
             lang={lang}
           />
+          <p className="mt-3 text-center text-[11px] text-gray-500">
+            Mohammed Sadiq:{" "}
+            <a className="underline" href="https://commons.wikimedia.org/wiki/User:Sadiqmmm" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>,{" "}
+            <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+          </p>
         </div>
       </main>
       <Footer countryCode={countryCode} />

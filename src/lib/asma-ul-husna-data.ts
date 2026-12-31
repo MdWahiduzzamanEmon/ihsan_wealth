@@ -532,6 +532,14 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
   },
   {
     id: 67,
+    arabic: "الْأَحَدُ",
+    transliteration: "Al-Ahad",
+    meaning: { en: "The One and Only", bn: "অদ্বিতীয়", ur: "یکتا", ar: "الأحد", tr: "Ahad", ms: "Yang Maha Tunggal", id: "Yang Maha Tunggal" },
+    shortDescription: { en: "He who is absolutely one, with no partner and no equal.", bn: "যিনি সম্পূর্ণ অদ্বিতীয়, যাঁর কোনো শরিক বা সমকক্ষ নেই।", ur: "جو بالکل یکتا ہے، جس کا کوئی شریک اور ہمسر نہیں۔", ar: "المتفرد الذي لا شريك له ولا مثيل.", tr: "Mutlak anlamda tek olan; ortağı ve dengi olmayan.", ms: "Yang Maha Tunggal, tiada sekutu dan tiada tandingan.", id: "Yang Maha Tunggal, tanpa sekutu dan tanpa tandingan." },
+    quranReference: "112:1",
+  },
+  {
+    id: 68,
     arabic: "الصَّمَدُ",
     transliteration: "As-Samad",
     meaning: { en: "The Eternal", bn: "অমুখাপেক্ষী", ur: "بے نیاز", ar: "الصمد", tr: "Samed", ms: "Yang Maha Dibutuhkan", id: "Yang Maha Dibutuhkan" },
@@ -539,7 +547,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "112:2",
   },
   {
-    id: 68,
+    id: 69,
     arabic: "الْقَادِرُ",
     transliteration: "Al-Qadir",
     meaning: { en: "The Able", bn: "সক্ষম", ur: "قادر", ar: "القادر", tr: "Kadir", ms: "Yang Maha Berkuasa", id: "Yang Maha Berkuasa" },
@@ -547,7 +555,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "6:65",
   },
   {
-    id: 69,
+    id: 70,
     arabic: "الْمُقْتَدِرُ",
     transliteration: "Al-Muqtadir",
     meaning: { en: "The Powerful", bn: "পরাক্রমশালী", ur: "اقتدار والا", ar: "المقتدر", tr: "Muktedir", ms: "Yang Maha Menentukan", id: "Yang Maha Menentukan" },
@@ -555,21 +563,21 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "54:42",
   },
   {
-    id: 70,
+    id: 71,
     arabic: "الْمُقَدِّمُ",
     transliteration: "Al-Muqaddim",
     meaning: { en: "The Expediter", bn: "অগ্রসরকারী", ur: "آگے کرنے والا", ar: "المقدم", tr: "Öne Geçiren", ms: "Yang Maha Mendahulukan", id: "Yang Maha Mendahulukan" },
     shortDescription: { en: "Allah brings forward whom He wills.", bn: "আল্লাহ যাকে ইচ্ছা অগ্রসর করেন।", ur: "اللہ جسے چاہے آگے کرتا ہے۔", ar: "الله يقدم من يشاء.", tr: "Allah dilediğini öne geçirir.", ms: "Allah mendahulukan sesiapa yang Dia kehendaki.", id: "Allah mendahulukan siapa saja yang Dia kehendaki." },
   },
   {
-    id: 71,
+    id: 72,
     arabic: "الْمُؤَخِّرُ",
     transliteration: "Al-Mu'akhkhir",
     meaning: { en: "The Delayer", bn: "বিলম্বকারী", ur: "پیچھے کرنے والا", ar: "المؤخر", tr: "Erteleyen", ms: "Yang Maha Mengakhirkan", id: "Yang Maha Mengakhirkan" },
     shortDescription: { en: "Allah delays and puts back whom He wills.", bn: "আল্লাহ যাকে ইচ্ছা বিলম্বিত ও পশ্চাতে রাখেন।", ur: "اللہ جسے چاہے پیچھے کرتا ہے۔", ar: "الله يؤخر من يشاء.", tr: "Allah dilediğini erteler ve geri bırakır.", ms: "Allah mengakhirkan sesiapa yang Dia kehendaki.", id: "Allah mengakhirkan siapa saja yang Dia kehendaki." },
   },
   {
-    id: 72,
+    id: 73,
     arabic: "الْأَوَّلُ",
     transliteration: "Al-Awwal",
     meaning: { en: "The First", bn: "প্রথম", ur: "سب سے پہلے", ar: "الأول", tr: "İlk", ms: "Yang Maha Awal", id: "Yang Maha Awal" },
@@ -577,7 +585,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "57:3",
   },
   {
-    id: 73,
+    id: 74,
     arabic: "الْآخِرُ",
     transliteration: "Al-Akhir",
     meaning: { en: "The Last", bn: "সর্বশেষ", ur: "سب سے آخر", ar: "الآخر", tr: "Son", ms: "Yang Maha Akhir", id: "Yang Maha Akhir" },
@@ -585,7 +593,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "57:3",
   },
   {
-    id: 74,
+    id: 75,
     arabic: "الظَّاهِرُ",
     transliteration: "Az-Zahir",
     meaning: { en: "The Manifest", bn: "প্রকাশমান", ur: "ظاہر", ar: "الظاهر", tr: "Zahir", ms: "Yang Maha Nyata", id: "Yang Maha Nyata" },
@@ -593,7 +601,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "57:3",
   },
   {
-    id: 75,
+    id: 76,
     arabic: "الْبَاطِنُ",
     transliteration: "Al-Batin",
     meaning: { en: "The Hidden", bn: "গোপন", ur: "پوشیدہ", ar: "الباطن", tr: "Batın", ms: "Yang Maha Tersembunyi", id: "Yang Maha Tersembunyi" },
@@ -601,14 +609,14 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "57:3",
   },
   {
-    id: 76,
+    id: 77,
     arabic: "الْوَالِي",
     transliteration: "Al-Wali",
     meaning: { en: "The Governor", bn: "শাসনকর্তা", ur: "حاکم", ar: "الوالي", tr: "Yöneten", ms: "Yang Maha Memerintah", id: "Yang Maha Memerintah" },
     shortDescription: { en: "Allah is the Governor who manages and rules over all creation.", bn: "আল্লাহ শাসনকর্তা যিনি সমস্ত সৃষ্টি পরিচালনা ও শাসন করেন।", ur: "اللہ حاکم ہے جو تمام مخلوقات کا انتظام اور حکومت کرتا ہے۔", ar: "الله هو الوالي الذي يدبر ويحكم جميع الخلق.", tr: "Allah tüm yaratılışı yöneten ve idare eden Vali'dir.", ms: "Allah adalah Pemerintah yang mengurus dan mentadbir seluruh ciptaan.", id: "Allah adalah Pemerintah yang mengurus dan mentadbir seluruh ciptaan." },
   },
   {
-    id: 77,
+    id: 78,
     arabic: "الْمُتَعَالِي",
     transliteration: "Al-Muta'ali",
     meaning: { en: "The Most Exalted", bn: "সর্বোচ্চ মহিমান্বিত", ur: "بلند و بالا", ar: "المتعالي", tr: "Yüce", ms: "Yang Maha Tinggi", id: "Yang Maha Tinggi" },
@@ -616,7 +624,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "13:9",
   },
   {
-    id: 78,
+    id: 79,
     arabic: "الْبَرُّ",
     transliteration: "Al-Barr",
     meaning: { en: "The Source of Goodness", bn: "কল্যাণের উৎস", ur: "نیکی کا سرچشمہ", ar: "البر", tr: "İyilik Kaynağı", ms: "Sumber Kebaikan", id: "Sumber Kebaikan" },
@@ -624,7 +632,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "52:28",
   },
   {
-    id: 79,
+    id: 80,
     arabic: "التَّوَّابُ",
     transliteration: "At-Tawwab",
     meaning: { en: "The Acceptor of Repentance", bn: "তওবা কবুলকারী", ur: "توبہ قبول کرنے والا", ar: "التواب", tr: "Tövbeleri Kabul Eden", ms: "Yang Maha Penerima Taubat", id: "Yang Maha Penerima Tobat" },
@@ -632,7 +640,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "2:128",
   },
   {
-    id: 80,
+    id: 81,
     arabic: "الْمُنْتَقِمُ",
     transliteration: "Al-Muntaqim",
     meaning: { en: "The Avenger", bn: "প্রতিশোধ গ্রহণকারী", ur: "بدلہ لینے والا", ar: "المنتقم", tr: "İntikam Alan", ms: "Yang Maha Membalas", id: "Yang Maha Membalas" },
@@ -640,7 +648,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "32:22",
   },
   {
-    id: 81,
+    id: 82,
     arabic: "الْعَفُوُّ",
     transliteration: "Al-'Afuww",
     meaning: { en: "The Pardoner", bn: "ক্ষমাশীল", ur: "معاف کرنے والا", ar: "العفو", tr: "Affeden", ms: "Yang Maha Pemaaf", id: "Yang Maha Pemaaf" },
@@ -648,7 +656,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "4:99",
   },
   {
-    id: 82,
+    id: 83,
     arabic: "الرَّؤُوفُ",
     transliteration: "Ar-Ra'uf",
     meaning: { en: "The Compassionate", bn: "স্নেহশীল", ur: "شفیق", ar: "الرؤوف", tr: "Şefkatli", ms: "Yang Maha Pengasih", id: "Yang Maha Pengasih" },
@@ -656,7 +664,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "3:30",
   },
   {
-    id: 83,
+    id: 84,
     arabic: "مَالِكُ الْمُلْكِ",
     transliteration: "Malik al-Mulk",
     meaning: { en: "Owner of Sovereignty", bn: "সার্বভৌমত্বের মালিক", ur: "بادشاہی کا مالک", ar: "مالك الملك", tr: "Mülkün Sahibi", ms: "Pemilik Kedaulatan", id: "Pemilik Kedaulatan" },
@@ -664,7 +672,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "3:26",
   },
   {
-    id: 84,
+    id: 85,
     arabic: "ذُو الْجَلَالِ وَالْإِكْرَامِ",
     transliteration: "Dhul-Jalali wal-Ikram",
     meaning: { en: "Lord of Majesty and Generosity", bn: "মহিমা ও সম্মানের অধিকারী", ur: "عظمت اور کرم والا", ar: "ذو الجلال والإكرام", tr: "Celal ve İkram Sahibi", ms: "Pemilik Keagungan dan Kemuliaan", id: "Pemilik Keagungan dan Kemuliaan" },
@@ -672,14 +680,14 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "55:27",
   },
   {
-    id: 85,
+    id: 86,
     arabic: "الْمُقْسِطُ",
     transliteration: "Al-Muqsit",
     meaning: { en: "The Equitable", bn: "ন্যায়পরায়ণ", ur: "انصاف کرنے والا", ar: "المقسط", tr: "Adaletli", ms: "Yang Maha Adil", id: "Yang Maha Adil" },
     shortDescription: { en: "Allah is the Equitable who acts with perfect justice.", bn: "আল্লাহ ন্যায়পরায়ণ যিনি পরিপূর্ণ ন্যায়বিচার করেন।", ur: "اللہ منصف ہے جو کامل انصاف سے عمل کرتا ہے۔", ar: "الله المقسط الذي يعمل بالعدل التام.", tr: "Allah tam adaletle hareket eden Muksit'tir.", ms: "Allah Yang Maha Adil yang bertindak dengan keadilan sempurna.", id: "Allah Yang Maha Adil yang bertindak dengan keadilan sempurna." },
   },
   {
-    id: 86,
+    id: 87,
     arabic: "الْجَامِعُ",
     transliteration: "Al-Jami'",
     meaning: { en: "The Gatherer", bn: "একত্রকারী", ur: "جمع کرنے والا", ar: "الجامع", tr: "Toplayan", ms: "Yang Maha Mengumpulkan", id: "Yang Maha Mengumpulkan" },
@@ -687,7 +695,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "3:9",
   },
   {
-    id: 87,
+    id: 88,
     arabic: "الْغَنِيُّ",
     transliteration: "Al-Ghaniyy",
     meaning: { en: "The Self-Sufficient", bn: "অমুখাপেক্ষী", ur: "بے نیاز", ar: "الغني", tr: "Zengin", ms: "Yang Maha Kaya", id: "Yang Maha Kaya" },
@@ -695,35 +703,35 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "2:263",
   },
   {
-    id: 88,
+    id: 89,
     arabic: "الْمُغْنِي",
     transliteration: "Al-Mughni",
     meaning: { en: "The Enricher", bn: "সমৃদ্ধকারী", ur: "غنی کرنے والا", ar: "المغني", tr: "Zengin Kılan", ms: "Yang Maha Memberi Kekayaan", id: "Yang Maha Memberi Kekayaan" },
     shortDescription: { en: "Allah is the Enricher who bestows wealth and sufficiency upon His servants.", bn: "আল্লাহ সমৃদ্ধকারী যিনি তাঁর বান্দাদের সম্পদ ও পর্যাপ্ততা দান করেন।", ur: "اللہ غنی کرنے والا ہے جو اپنے بندوں کو دولت اور کفایت عطا کرتا ہے۔", ar: "الله المغني الذي يمنح عباده الغنى والكفاية.", tr: "Allah kullarına zenginlik ve yeterlilik bahşeden Muğni'dir.", ms: "Allah Yang Maha Memberi Kekayaan yang menganugerahkan kekayaan dan kecukupan kepada hamba-Nya.", id: "Allah Yang Maha Memberi Kekayaan yang menganugerahkan kekayaan dan kecukupan kepada hamba-Nya." },
   },
   {
-    id: 89,
+    id: 90,
     arabic: "الْمَانِعُ",
     transliteration: "Al-Mani'",
     meaning: { en: "The Preventer", bn: "প্রতিরোধকারী", ur: "روکنے والا", ar: "المانع", tr: "Engelleyen", ms: "Yang Maha Mencegah", id: "Yang Maha Mencegah" },
     shortDescription: { en: "Allah is the Preventer who withholds harm from His servants.", bn: "আল্লাহ প্রতিরোধকারী যিনি তাঁর বান্দাদের থেকে ক্ষতি রোধ করেন।", ur: "اللہ روکنے والا ہے جو اپنے بندوں سے نقصان کو روکتا ہے۔", ar: "الله المانع الذي يدفع الأذى عن عباده.", tr: "Allah kullarından zararı engelleyen Mani'dir.", ms: "Allah Yang Maha Mencegah yang menghindarkan kemudaratan dari hamba-Nya.", id: "Allah Yang Maha Mencegah yang menghindarkan kemudaratan dari hamba-Nya." },
   },
   {
-    id: 90,
+    id: 91,
     arabic: "الضَّارُّ",
     transliteration: "Ad-Darr",
     meaning: { en: "The Distresser", bn: "কষ্টদাতা", ur: "نقصان پہنچانے والا", ar: "الضار", tr: "Zarar Veren", ms: "Yang Maha Memberi Mudarat", id: "Yang Maha Memberi Mudarat" },
     shortDescription: { en: "Allah is the one who can cause harm to those who go against His will.", bn: "আল্লাহ তাঁর ইচ্ছার বিরুদ্ধে যায় তাদের ক্ষতি করতে সক্ষম।", ur: "اللہ ان لوگوں کو نقصان پہنچا سکتا ہے جو اس کی مرضی کے خلاف جائیں۔", ar: "الله قادر على إلحاق الضرر بمن يخالف إرادته.", tr: "Allah iradesine karşı gelenlere zarar verebilir.", ms: "Allah berkuasa mendatangkan mudarat kepada mereka yang menentang kehendak-Nya.", id: "Allah berkuasa mendatangkan mudarat kepada mereka yang menentang kehendak-Nya." },
   },
   {
-    id: 91,
+    id: 92,
     arabic: "النَّافِعُ",
     transliteration: "An-Nafi'",
     meaning: { en: "The Propitious", bn: "উপকারকারী", ur: "نفع دینے والا", ar: "النافع", tr: "Fayda Veren", ms: "Yang Maha Memberi Manfaat", id: "Yang Maha Memberi Manfaat" },
     shortDescription: { en: "Allah is the one who grants benefit and advantage to whom He wills.", bn: "আল্লাহ যাকে ইচ্ছা উপকার ও সুবিধা প্রদান করেন।", ur: "اللہ جسے چاہے فائدہ اور نفع عطا کرتا ہے۔", ar: "الله ينفع من يشاء بما يشاء.", tr: "Allah dilediğine fayda ve menfaat bahşeder.", ms: "Allah memberi manfaat dan kebaikan kepada sesiapa yang Dia kehendaki.", id: "Allah memberi manfaat dan kebaikan kepada siapa saja yang Dia kehendaki." },
   },
   {
-    id: 92,
+    id: 93,
     arabic: "النُّورُ",
     transliteration: "An-Nur",
     meaning: { en: "The Light", bn: "জ্যোতি", ur: "نور", ar: "النور", tr: "Nur", ms: "Yang Maha Bercahaya", id: "Yang Maha Bercahaya" },
@@ -731,7 +739,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "24:35",
   },
   {
-    id: 93,
+    id: 94,
     arabic: "الْهَادِي",
     transliteration: "Al-Hadi",
     meaning: { en: "The Guide", bn: "পথপ্রদর্শক", ur: "ہدایت دینے والا", ar: "الهادي", tr: "Hidayet Veren", ms: "Yang Maha Memberi Petunjuk", id: "Yang Maha Memberi Petunjuk" },
@@ -739,7 +747,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "22:54",
   },
   {
-    id: 94,
+    id: 95,
     arabic: "الْبَدِيعُ",
     transliteration: "Al-Badi'",
     meaning: { en: "The Incomparable", bn: "অতুলনীয় স্রষ্টা", ur: "بے مثال موجد", ar: "البديع", tr: "Eşsiz Yaratan", ms: "Yang Maha Pencipta yang Tiada Tara", id: "Yang Maha Pencipta yang Tiada Tara" },
@@ -747,14 +755,14 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "2:117",
   },
   {
-    id: 95,
+    id: 96,
     arabic: "الْبَاقِي",
     transliteration: "Al-Baqi",
     meaning: { en: "The Everlasting", bn: "চিরস্থায়ী", ur: "ہمیشہ رہنے والا", ar: "الباقي", tr: "Baki", ms: "Yang Maha Kekal", id: "Yang Maha Kekal" },
     shortDescription: { en: "Allah is the Everlasting whose existence has no end.", bn: "আল্লাহ চিরস্থায়ী যাঁর অস্তিত্বের কোনো শেষ নেই।", ur: "اللہ ہمیشہ رہنے والا ہے جس کے وجود کا کوئی خاتمہ نہیں۔", ar: "الله الباقي الذي لا نهاية لوجوده.", tr: "Allah varlığının sonu olmayan Baki'dir.", ms: "Allah Yang Maha Kekal yang kewujudan-Nya tiada akhir.", id: "Allah Yang Maha Kekal yang keberadaan-Nya tiada akhir." },
   },
   {
-    id: 96,
+    id: 97,
     arabic: "الْوَارِثُ",
     transliteration: "Al-Warith",
     meaning: { en: "The Inheritor", bn: "উত্তরাধিকারী", ur: "وارث", ar: "الوارث", tr: "Varis", ms: "Yang Maha Mewarisi", id: "Yang Maha Mewarisi" },
@@ -762,24 +770,25 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
     quranReference: "15:23",
   },
   {
-    id: 97,
+    id: 98,
     arabic: "الرَّشِيدُ",
     transliteration: "Ar-Rashid",
     meaning: { en: "The Guide to the Right Path", bn: "সঠিক পথের নির্দেশক", ur: "سیدھی راہ دکھانے والا", ar: "الرشيد", tr: "Doğru Yola İleten", ms: "Yang Maha Membimbing ke Jalan Benar", id: "Yang Maha Membimbing ke Jalan Benar" },
     shortDescription: { en: "Allah is the Rightly Guided who directs all affairs with perfect wisdom.", bn: "আল্লাহ সঠিক পথনির্দেশক যিনি পরিপূর্ণ প্রজ্ঞায় সকল বিষয় পরিচালনা করেন।", ur: "اللہ رشید ہے جو کامل حکمت سے تمام معاملات کی رہنمائی کرتا ہے۔", ar: "الله الرشيد الذي يدبر الأمور بحكمة تامة.", tr: "Allah tüm işleri mükemmel hikmetle yöneten Reşid'dir.", ms: "Allah Yang Maha Membimbing yang mengatur segala urusan dengan hikmah sempurna.", id: "Allah Yang Maha Membimbing yang mengatur segala urusan dengan hikmah sempurna." },
   },
   {
-    id: 98,
+    id: 99,
     arabic: "الصَّبُورُ",
     transliteration: "As-Sabur",
     meaning: { en: "The Patient", bn: "ধৈর্যশীল", ur: "صبر کرنے والا", ar: "الصبور", tr: "Sabırlı", ms: "Yang Maha Penyabar", id: "Yang Maha Penyabar" },
     shortDescription: { en: "Allah is the Most Patient, who does not hasten punishment for the disobedient.", bn: "আল্লাহ সর্বাধিক ধৈর্যশীল, যিনি অবাধ্যদের শাস্তি তাড়াতাড়ি দেন না।", ur: "اللہ سب سے زیادہ صبر والا ہے، جو نافرمانوں کی سزا میں جلدی نہیں کرتا۔", ar: "الله الصبور الذي لا يعجل بعقوبة العاصين.", tr: "Allah isyan edenlerin cezasını acele etmeyen Sabur'dur.", ms: "Allah Yang Maha Penyabar yang tidak menyegerakan hukuman bagi mereka yang ingkar.", id: "Allah Yang Maha Penyabar yang tidak menyegerakan hukuman bagi mereka yang ingkar." },
   },
-  {
-    id: 99,
-    arabic: "اللَّهُ",
-    transliteration: "Allah",
-    meaning: { en: "The Greatest Name", bn: "মহান নাম", ur: "سب سے عظیم نام", ar: "الاسم الأعظم", tr: "En Yüce İsim", ms: "Nama Yang Maha Agung", id: "Nama Yang Maha Agung" },
-    shortDescription: { en: "Allah — the supreme name encompassing all divine attributes and perfection.", bn: "আল্লাহ — সর্বোচ্চ নাম যা সকল ঐশ্বরিক গুণ ও পূর্ণতাকে ধারণ করে।", ur: "اللہ — عظیم ترین نام جو تمام الہٰی صفات اور کمال کو شامل ہے۔", ar: "الله — الاسم الأعظم الجامع لجميع الصفات الإلهية والكمال.", tr: "Allah — tüm ilahi sıfatları ve mükemmelliği kapsayan en yüce isim.", ms: "Allah — nama yang maha agung yang merangkumi semua sifat ilahi dan kesempurnaan.", id: "Allah — nama yang maha agung yang mencakup semua sifat ilahi dan kesempurnaan." },
-  },
 ];
+
+/** The name the ninety-nine describe; it is shown above them, not counted among them. */
+export const ALLAH_NAME: Omit<AsmaUlHusna, "id"> = {
+  arabic: "اللَّهُ",
+  transliteration: "Allah",
+  meaning: { en: "The Greatest Name", bn: "মহান নাম", ur: "سب سے عظیم نام", ar: "الاسم الأعظم", tr: "En Yüce İsim", ms: "Nama Yang Maha Agung", id: "Nama Yang Maha Agung" },
+  shortDescription: { en: "Allah — the supreme name encompassing all divine attributes and perfection.", bn: "আল্লাহ — সর্বোচ্চ নাম যা সকল ঐশ্বরিক গুণ ও পূর্ণতাকে ধারণ করে।", ur: "اللہ — عظیم ترین نام جو تمام الہٰی صفات اور کمال کو شامل ہے۔", ar: "الله — الاسم الأعظم الجامع لجميع الصفات الإلهية والكمال.", tr: "Allah — tüm ilahi sıfatları ve mükemmelliği kapsayan en yüce isim.", ms: "Allah — nama yang maha agung yang merangkumi semua sifat ilahi dan kesempurnaan.", id: "Allah — nama yang maha agung yang mencakup semua sifat ilahi dan kesempurnaan." },
+};

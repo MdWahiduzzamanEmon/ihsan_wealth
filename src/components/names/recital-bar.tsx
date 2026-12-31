@@ -3,15 +3,16 @@
 import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import type { useRecital } from "@/hooks/use-recital";
 import type { TransLang } from "@/lib/islamic-content";
+import { NAME_VOICES, type NameVoice } from "@/lib/name-voices";
 
-const TEXTS: Record<TransLang, { playAll: string; pause: string; previous: string; next: string; times: string; yourTurn: string }> = {
-  en: { playAll: "Play all", pause: "Pause", previous: "Previous name", next: "Next name", times: "Each name", yourTurn: "Now you say it" },
-  bn: { playAll: "সব শুনুন", pause: "থামান", previous: "আগের নাম", next: "পরের নাম", times: "প্রতিটি নাম", yourTurn: "এবার আপনি বলুন" },
-  ur: { playAll: "سب سنیں", pause: "روکیں", previous: "پچھلا نام", next: "اگلا نام", times: "ہر نام", yourTurn: "اب آپ کہیں" },
-  ar: { playAll: "استمع للكل", pause: "إيقاف", previous: "الاسم السابق", next: "الاسم التالي", times: "كل اسم", yourTurn: "الآن ردّد" },
-  tr: { playAll: "Tümünü dinle", pause: "Duraklat", previous: "Önceki isim", next: "Sonraki isim", times: "Her isim", yourTurn: "Şimdi sen söyle" },
-  ms: { playAll: "Mainkan semua", pause: "Jeda", previous: "Nama sebelumnya", next: "Nama seterusnya", times: "Setiap nama", yourTurn: "Sekarang anda sebut" },
-  id: { playAll: "Putar semua", pause: "Jeda", previous: "Nama sebelumnya", next: "Nama berikutnya", times: "Setiap nama", yourTurn: "Sekarang ucapkan" },
+const TEXTS: Record<TransLang, { playAll: string; pause: string; previous: string; next: string; times: string; yourTurn: string; voice: string }> = {
+  en: { playAll: "Play all", pause: "Pause", previous: "Previous name", next: "Next name", times: "Each name", yourTurn: "Now you say it", voice: "Voice" },
+  bn: { playAll: "সব শুনুন", pause: "থামান", previous: "আগের নাম", next: "পরের নাম", times: "প্রতিটি নাম", yourTurn: "এবার আপনি বলুন", voice: "কণ্ঠ" },
+  ur: { playAll: "سب سنیں", pause: "روکیں", previous: "پچھلا نام", next: "اگلا نام", times: "ہر نام", yourTurn: "اب آپ کہیں", voice: "آواز" },
+  ar: { playAll: "استمع للكل", pause: "إيقاف", previous: "الاسم السابق", next: "الاسم التالي", times: "كل اسم", yourTurn: "الآن ردّد", voice: "الصوت" },
+  tr: { playAll: "Tümünü dinle", pause: "Duraklat", previous: "Önceki isim", next: "Sonraki isim", times: "Her isim", yourTurn: "Şimdi sen söyle", voice: "Ses" },
+  ms: { playAll: "Mainkan semua", pause: "Jeda", previous: "Nama sebelumnya", next: "Nama seterusnya", times: "Setiap nama", yourTurn: "Sekarang anda sebut", voice: "Suara" },
+  id: { playAll: "Putar semua", pause: "Jeda", previous: "Nama sebelumnya", next: "Nama berikutnya", times: "Setiap nama", yourTurn: "Sekarang ucapkan", voice: "Suara" },
 };
 
 const TIMES = [1, 3, 5];
@@ -24,9 +25,13 @@ interface Props {
   name: string;
   listening: boolean;
   lang: TransLang;
+  voice: NameVoice;
+  onVoice: (voice: NameVoice) => void;
 }
 
-export function RecitalBar({ recital, total, name, listening, lang }: Props) {
+const SELECT = "h-9 rounded-lg border border-gray-200 bg-white px-1";
+
+export function RecitalBar({ recital, total, name, listening, lang, voice, onVoice }: Props) {
   const t = TEXTS[lang];
   const { playing, index, times } = recital;
   return (
@@ -39,7 +44,7 @@ export function RecitalBar({ recital, total, name, listening, lang }: Props) {
       <div className="mt-1 flex items-center justify-between gap-2">
         <label className="flex items-center gap-1 text-xs text-gray-600">
           {t.times}
-          <select className="h-9 rounded-lg border border-gray-200 bg-white px-1" value={times} onChange={(e) => recital.setTimes(Number(e.target.value))}>
+          <select className={SELECT} value={times} onChange={(e) => recital.setTimes(Number(e.target.value))}>
             {TIMES.map((n) => <option key={n} value={n}>{n}×</option>)}
           </select>
         </label>
@@ -52,6 +57,12 @@ export function RecitalBar({ recital, total, name, listening, lang }: Props) {
           <button type="button" className={STEP} aria-label={t.next} disabled={index === total - 1} onClick={() => recital.step(1)}><SkipForward className="h-5 w-5" /></button>
         </div>
       </div>
+      <label className="mt-2 flex items-center justify-center gap-1 text-xs text-gray-600">
+        {t.voice}
+        <select className={SELECT} value={voice} onChange={(e) => onVoice(e.target.value as NameVoice)}>
+          {NAME_VOICES.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}
+        </select>
+      </label>
     </div>
   );
 }
