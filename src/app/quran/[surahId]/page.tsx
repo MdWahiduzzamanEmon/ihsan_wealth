@@ -4,7 +4,7 @@ import { use, useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, BookOpenText, Loader2, Play, Mic2 } from "lucide-react";
-import { useChapters, useVerses, getChapterFromCache } from "@/hooks/use-quran";
+import { useChapters, useVerses } from "@/hooks/use-quran";
 import { useQuranAudio } from "@/hooks/use-quran-audio";
 import { VerseDisplay } from "@/components/quran/verse-display";
 import { SurahAudioPlayer } from "@/components/quran/surah-audio-player";
@@ -27,18 +27,10 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   const t = QURAN_TEXTS[lang];
   const isRtl = lang === "ar" || lang === "ur";
 
-  // Instant chapter info from localStorage (no network wait)
-  // Read after mounting, so the server's first draw and the browser's are the same.
-  const [cachedChapter, setCachedChapter] = useState<ReturnType<typeof getChapterFromCache>>();
-  useEffect(() => setCachedChapter(getChapterFromCache(surahNum)), [surahNum]);
   const { chapters } = useChapters();
   const { verses, loading, loadingMore, hasMore, loadMore, currentPage, totalPages } = useVerses(surahNum, lang, isFormLoaded);
 
-  // Use cached chapter immediately, upgrade to fresh data when available
-  const chapter = useMemo(
-    () => chapters.find((c) => c.id === surahNum) || cachedChapter,
-    [chapters, surahNum, cachedChapter]
-  );
+  const chapter = useMemo(() => chapters.find((c) => c.id === surahNum), [chapters, surahNum]);
 
   const showBismillah = surahNum !== 9 && chapter?.bismillah_pre !== false;
 

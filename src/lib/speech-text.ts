@@ -26,3 +26,15 @@ export function splitForSpeech(texts: string[]): string[] {
 
 export const speechUrl = (lang: string, text: string, rate = "-10%") =>
   `/api/tts?lang=${lang}&text=${encodeURIComponent(text)}&rate=${encodeURIComponent(rate)}`;
+
+/**
+ * A word the way a reciter says it when stopping on it: the last short vowel is not sounded
+ * ("ar-Rahmaan", not "ar-Rahmaanu"), and the full stop gives the voice a falling end.
+ */
+export function pauseForm(word: string) {
+  const stopped = word.trim().replace(/[\u064B-\u0650](\u0651?)$/, (_, shadda) => shadda || "\u0652");
+  return `${stopped}.`;
+}
+
+/** How the 99 names are said: slowly enough for a child to repeat. */
+export const NAME_VOICE = { lang: "ar", rate: "-25%", asName: true };

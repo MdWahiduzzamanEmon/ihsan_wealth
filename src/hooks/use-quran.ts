@@ -7,18 +7,13 @@ import type { TransLang } from "@/lib/islamic-content";
 
 const CHAPTERS_CACHE_KEY = "quran-chapters-v1";
 
-/** Read chapters from localStorage synchronously (instant, no flicker) */
+/** The chapter list kept from an earlier visit. */
 function getCachedChapters(): Chapter[] {
   try {
     const cached = localStorage.getItem(CHAPTERS_CACHE_KEY);
     if (cached) return JSON.parse(cached);
   } catch {}
   return [];
-}
-
-/** Get a single chapter from cache (for instant surah header) */
-export function getChapterFromCache(surahId: number): Chapter | undefined {
-  return getCachedChapters().find((c) => c.id === surahId);
 }
 
 /** Prefetch verses for a surah (call on hover for instant navigation) */
@@ -36,13 +31,18 @@ export function prefetchVerses(surahId: number, lang: TransLang) {
 }
 
 export function useChapters() {
-  const [chapters, setChapters] = useState<Chapter[]>(getCachedChapters);
-  const [loading, setLoading] = useState(() => getCachedChapters().length === 0);
+  const [chapters, setChapters] = useState<Chapter[]>([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // The kept list is read after mounting: the server has none, and both first draws must match.
   useEffect(() => {
-    // If we already have cached data, skip network fetch
-    if (chapters.length > 0) return;
+    const cached = getCachedChapters();
+    if (cached.length > 0) {
+      setChapters(cached);
+      setLoading(false);
+      return;
+    }
 
     fetch("/api/quran?path=chapters")
       .then((r) => r.json())
@@ -55,7 +55,7 @@ export function useChapters() {
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
-  }, [chapters.length]);
+  }, []);
 
   return { chapters, loading, error };
 }

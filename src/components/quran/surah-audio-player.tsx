@@ -7,9 +7,8 @@ import { RECITERS, PLAYER_TEXTS } from "@/lib/quran-config";
 import { PLAYBACK_RATES, type QuranAudio } from "@/hooks/use-quran-audio";
 import type { TransLang } from "@/lib/islamic-content";
 import { cn } from "@/lib/utils";
+import { useFloatingOffset } from "@/hooks/use-floating-offset";
 
-/** Other floating things (the assistant button) move up by this while the player is open. */
-const OFFSET_VAR = "--player-offset";
 const PLAYER_HEIGHT = "10.5rem";
 
 function formatTime(seconds: number): string {
@@ -36,13 +35,7 @@ export function SurahAudioPlayer({ audio, surahName, totalVerses, lang }: SurahA
   const { verse, status, isPlaying, time, duration, repeat, rate, toggle, next, prev, stop } = audio;
   const open = verse !== null;
 
-  useEffect(() => {
-    if (!open) return;
-    document.documentElement.style.setProperty(OFFSET_VAR, PLAYER_HEIGHT);
-    return () => {
-      document.documentElement.style.removeProperty(OFFSET_VAR);
-    };
-  }, [open]);
+  useFloatingOffset(open, PLAYER_HEIGHT);
 
   // Keyboard: space plays or pauses, the arrows move by a verse.
   useEffect(() => {

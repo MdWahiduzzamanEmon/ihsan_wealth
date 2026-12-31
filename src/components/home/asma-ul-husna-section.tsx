@@ -7,6 +7,7 @@ import { ArrowRight, Star, Volume2, Loader2 } from "lucide-react";
 import { staggerContainer, staggerItem, fadeIn } from "@/lib/animations";
 import { ASMA_UL_HUSNA } from "@/lib/asma-ul-husna-data";
 import { useArabicSpeech } from "@/hooks/use-arabic-speech";
+import { NAME_VOICE } from "@/lib/speech-text";
 import type { TransLang } from "@/lib/islamic-content";
 
 const TEXTS: Record<TransLang, {
@@ -34,7 +35,7 @@ function getDayOfYear(): number {
 export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
   const t = TEXTS[lang];
   const isRTL = lang === "ar" || lang === "ur";
-  const { speak, speaking, loading } = useArabicSpeech({ lang: "ar" });
+  const { speak, current, speaking, loading } = useArabicSpeech(NAME_VOICE);
 
   // Carousel state - starts from "name of the day" and auto-rotates
   const [currentIndex, setCurrentIndex] = useState(() => getDayOfYear() % 99);
@@ -122,10 +123,10 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
                     {currentName.arabic}
                   </div>
                   <div className="flex items-center justify-center gap-1.5 mb-1">
-                    {loading ? (
+                    {loading && current === currentName.arabic ? (
                       <Loader2 className="h-3.5 w-3.5 text-amber-600 animate-spin" />
                     ) : (
-                      <Volume2 className={`h-3.5 w-3.5 transition-colors ${speaking ? "text-emerald-500" : "text-amber-500 opacity-60 group-hover:opacity-100"}`} />
+                      <Volume2 className={`h-3.5 w-3.5 transition-colors ${speaking && current === currentName.arabic ? "text-emerald-500" : "text-amber-500 opacity-60 group-hover:opacity-100"}`} />
                     )}
                     <span className="text-lg sm:text-xl font-semibold text-amber-700">
                       {currentName.transliteration}
@@ -185,11 +186,12 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
           <motion.div key={name.id} variants={staggerItem}>
             <button
               onClick={() => handleSpeak(name.arabic)}
-              className="group w-full rounded-xl border border-gray-100 bg-white p-2.5 sm:p-3 text-center hover:border-emerald-200 hover:shadow-md hover:scale-[1.03] transition-all duration-200 cursor-pointer"
+              aria-pressed={current === name.arabic}
+              className="group w-full rounded-xl border border-gray-100 bg-white aria-pressed:border-emerald-400 aria-pressed:bg-emerald-50 aria-pressed:ring-2 aria-pressed:ring-emerald-200 p-2.5 sm:p-3 text-center hover:border-emerald-200 hover:shadow-md hover:scale-[1.03] transition-all duration-200 cursor-pointer"
             >
               {/* Number badge */}
               <div className="mx-auto mb-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-[9px] font-bold text-emerald-700">
-                {name.id}
+                {current !== name.arabic ? name.id : loading ? <Loader2 aria-hidden className="h-3 w-3 animate-spin" /> : <Volume2 aria-hidden className="h-3 w-3" />}
               </div>
 
               {/* Arabic name */}

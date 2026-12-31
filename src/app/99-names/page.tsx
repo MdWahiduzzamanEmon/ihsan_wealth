@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, BookOpen, Star, Volume2, Loader2 } from "lucide-react";
 import { staggerContainer, staggerItem, fadeIn } from "@/lib/animations";
@@ -13,6 +13,10 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BismillahBanner } from "@/components/islamic/bismillah-banner";
 import { useArabicSpeech } from "@/hooks/use-arabic-speech";
+import { useRecital } from "@/hooks/use-recital";
+import { useFloatingOffset } from "@/hooks/use-floating-offset";
+import { RecitalBar } from "@/components/names/recital-bar";
+import { NAME_VOICE } from "@/lib/speech-text";
 
 const PAGE_TEXTS: Record<TransLang, {
   title: string;
@@ -31,6 +35,8 @@ const PAGE_TEXTS: Record<TransLang, {
   id: { title: "99 Nama Allah", subtitle: "أسماء الله الحسنى — Nama-Nama Terindah", searchPlaceholder: "Cari berdasarkan nama atau makna...", meaning: "Makna", noResults: "Tidak ada nama yang cocok dengan pencarian Anda.", quranRef: "Referensi Al-Quran" },
 };
 
+const NAME_WORDS = ASMA_UL_HUSNA.map((n) => n.arabic);
+
 export default function NinetyNineNamesPage() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const countryCode = formData.country;
@@ -40,25 +46,23 @@ export default function NinetyNineNamesPage() {
 
   const [search, setSearch] = useState("");
   const [highlightId, setHighlightId] = useState<number | null>(null);
-  const [activeId, setActiveId] = useState<number | null>(null);
-  const { speak, speaking, loading } = useArabicSpeech({ lang: "ar" });
+  const { speak, stop, current, speaking, loading } = useArabicSpeech(NAME_VOICE);
+  const recital = useRecital(NAME_WORDS, speak, stop);
+  const recited = ASMA_UL_HUSNA[recital.index];
+  useFloatingOffset(true, "6.5rem");
 
-  const handleSpeak = useCallback((id: number, arabic: string) => {
-    if (activeId === id && speaking) {
-      speak(arabic); // toggles off
-      setActiveId(null);
-    } else {
-      setActiveId(id);
-      speak(arabic);
-    }
-  }, [speak, speaking, activeId]);
-
-  // Clear activeId when audio finishes
+  // Keep the name being said on screen.
   useEffect(() => {
-    if (!speaking && !loading && activeId !== null) {
-      setActiveId(null);
-    }
-  }, [speaking, loading]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!recital.playing) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(`name-${recited.id}`)?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+  }, [recital.playing, recited.id]);
+
+  /** A tap on one name takes over from the list. */
+  const sayOne = (arabic: string) => {
+    recital.pause();
+    if (current !== arabic) speak(arabic);
+  };
 
   // Handle hash-based scrolling
   useEffect(() => {
@@ -132,16 +136,16 @@ export default function NinetyNineNamesPage() {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
             >
               {filtered.map((name) => {
-                const isActive = activeId === name.id;
-                const isLoading = isActive && loading;
-                const isSpeaking = isActive && speaking;
+                const isActive = current === name.arabic || (recital.playing && recited.id === name.id);
+                const isLoading = current === name.arabic && loading;
+                const isSpeaking = current === name.arabic && speaking;
                 return (
                 <motion.div
                   key={name.id}
                   id={`name-${name.id}`}
                   variants={staggerItem}
-                  onClick={() => handleSpeak(name.id, name.arabic)}
-                  className={`group rounded-xl border bg-white p-4 sm:p-5 transition-all duration-300 cursor-pointer hover:shadow-md hover:border-emerald-200 ${
+                  onClick={() => sayOne(name.arabic)}
+                  className={`group rounded-xl border bg-white p-4 sm:p-5 transition-all duration-300 cursor-pointer scroll-mb-32 hover:shadow-md hover:border-emerald-200 ${
                     highlightId === name.id
                       ? "border-emerald-400 ring-2 ring-emerald-100 shadow-md"
                       : isActive
@@ -166,13 +170,14 @@ export default function NinetyNineNamesPage() {
                         >
                           {name.arabic}
                         </span>
-                        <span className="shrink-0 p-1 rounded-full">
+                        {/* The card's click bubbles up from here, so the button needs none of its own; it makes the card usable by keyboard. */}
+                        <button type="button" className="shrink-0 rounded-full p-1.5" aria-label={name.transliteration} aria-pressed={isActive}>
                           {isLoading ? (
                             <Loader2 className="h-3.5 w-3.5 text-emerald-500 animate-spin" />
                           ) : (
                             <Volume2 className={`h-3.5 w-3.5 transition-all ${isSpeaking ? "text-emerald-600 opacity-100" : "text-emerald-500 opacity-60 group-hover:opacity-100"}`} />
                           )}
-                        </span>
+                        </button>
                       </div>
 
                       {/* Transliteration */}
@@ -204,6 +209,13 @@ export default function NinetyNineNamesPage() {
               })}
             </motion.div>
           )}
+          <RecitalBar
+            recital={{ ...recital, play: () => { setSearch(""); recital.play(); } }}
+            total={ASMA_UL_HUSNA.length}
+            name={recited.arabic}
+            listening={current === null}
+            lang={lang}
+          />
         </div>
       </main>
       <Footer countryCode={countryCode} />
