@@ -1,5 +1,6 @@
 "use client";
 
+import { ACTION_TEXTS } from "@/lib/action-texts";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Send, Square, Mic, MicOff } from "lucide-react";
 import type { ChatFeature } from "@/types/chat";
@@ -33,6 +34,7 @@ export function ChatInput({ onSend, onStop, isStreaming, feature, lang, showSugg
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const t = CHAT_TEXTS[lang];
+  const words = ACTION_TEXTS[lang];
 
   // Check speech recognition support
   useEffect(() => {
@@ -173,7 +175,8 @@ export function ChatInput({ onSend, onStop, isStreaming, feature, lang, showSugg
                 ? "bg-red-500 text-white animate-pulse hover:bg-red-600"
                 : "bg-gray-200 text-gray-500 hover:bg-gray-300 hover:text-gray-700"
             }`}
-            title={isListening ? "Stop listening" : "Voice input"}
+            aria-label={isListening ? words.stopListening : words.voiceInput}
+            title={isListening ? words.stopListening : words.voiceInput}
           >
             {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
           </button>
@@ -183,6 +186,7 @@ export function ChatInput({ onSend, onStop, isStreaming, feature, lang, showSugg
         {isStreaming ? (
           <button
             onClick={onStop}
+            aria-label={words.stop}
             className="shrink-0 h-9 w-9 rounded-xl bg-red-500 text-white flex items-center justify-center hover:bg-red-600 transition-colors"
           >
             <Square className="h-3.5 w-3.5" />
@@ -190,6 +194,7 @@ export function ChatInput({ onSend, onStop, isStreaming, feature, lang, showSugg
         ) : (
           <button
             onClick={handleSubmit}
+            aria-label={words.send}
             disabled={!input.trim()}
             className="shrink-0 h-9 w-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-800 transition-colors disabled:opacity-40 disabled:hover:bg-emerald-700"
           >

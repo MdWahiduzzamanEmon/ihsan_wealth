@@ -1,5 +1,6 @@
 "use client";
 
+import { ACTION_TEXTS } from "@/lib/action-texts";
 import { useState, useRef, useCallback, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -258,7 +259,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
           {t.chooseDesign}
         </h3>
         <div className="relative">
-          <button type="button" onClick={() => scrollDesigns("left")} className="absolute left-0 top-1/2 -translate-y-1/2 z-10 h-8 w-8 flex items-center justify-center rounded-full bg-white/90 shadow-md border border-gray-200 hover:bg-white transition-all">
+          <button type="button" aria-label={ACTION_TEXTS[lang].scrollLeft} onClick={() => scrollDesigns("left")} className="absolute left-0 top-1/2 -translate-y-1/2 z-10 h-8 w-8 flex items-center justify-center rounded-full bg-white/90 shadow-md border border-gray-200 hover:bg-white transition-all">
             <ChevronLeft className="h-4 w-4 text-gray-600" />
           </button>
           <div ref={designScrollRef} className="flex gap-3 overflow-x-auto pb-3 px-10 scrollbar-hide">
@@ -282,7 +283,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => scrollDesigns("right")} className="absolute right-0 top-1/2 -translate-y-1/2 z-10 h-8 w-8 flex items-center justify-center rounded-full bg-white/90 shadow-md border border-gray-200 hover:bg-white transition-all">
+          <button type="button" aria-label={ACTION_TEXTS[lang].scrollRight} onClick={() => scrollDesigns("right")} className="absolute right-0 top-1/2 -translate-y-1/2 z-10 h-8 w-8 flex items-center justify-center rounded-full bg-white/90 shadow-md border border-gray-200 hover:bg-white transition-all">
             <ChevronRight className="h-4 w-4 text-gray-600" />
           </button>
         </div>

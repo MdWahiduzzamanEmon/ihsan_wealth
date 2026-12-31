@@ -62,7 +62,7 @@ export function AuthShell({ lang, title, subtitle, children }: AuthShellProps) {
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
             {t.backHome}
           </Link>
-          <Brand className="text-emerald-900 lg:hidden" />
+          <Brand className="text-emerald-900 lg:hidden [&_span_span]:text-amber-700" />
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-8">
           <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">{title}</h1>

@@ -255,47 +255,46 @@ export function HeroSection({ lang }: HeroSectionProps) {
           animate="animate"
         >
           {/* Brand identity */}
-          <motion.div
-            variants={staggerItem}
-            className="text-center mb-8 sm:mb-10 md:block hidden"
-          >
-            <div className="inline-flex items-center gap-3 mb-4">
-              <div className="relative">
-                <Image
-                  src="/favicon.svg"
-                  alt=""
-                  width={52}
-                  height={52}
-                  className="rounded-2xl shadow-lg shadow-black/30 ring-2 ring-white/10"
-                />
-                <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-400 border-2 border-emerald-950 animate-pulse" />
+          <motion.div variants={staggerItem} className="sr-only md:not-sr-only">
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center gap-3 mb-4">
+                <div className="relative">
+                  <Image
+                    src="/favicon.svg"
+                    alt=""
+                    width={52}
+                    height={52}
+                    className="rounded-2xl shadow-lg shadow-black/30 ring-2 ring-white/10"
+                  />
+                  <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-400 border-2 border-emerald-950 animate-pulse" />
+                </div>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+                  <span className="text-amber-400">Ihsan</span>
+                  <span className="text-white">Wealth</span>
+                </h1>
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-                <span className="text-amber-400">Ihsan</span>
-                <span className="text-white">Wealth</span>
-              </h1>
+
+              <p
+                className="font-arabic text-amber-400/60 text-base sm:text-lg mb-1.5"
+                dir="rtl"
+              >
+                رفيقك الإسلامي الشامل
+              </p>
+              <p className="text-sm sm:text-base font-semibold text-emerald-100/80">
+                {t.tagline}
+              </p>
+
+              {visitorCount !== null && (
+                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/[0.07] border border-white/10 px-4 py-1.5">
+                  <Users className="h-3.5 w-3.5 text-emerald-400/80" />
+                  <span className="text-xs font-medium text-emerald-200/80">
+                    <span className="text-amber-300 font-bold">{visitorCount.toLocaleString()}</span>
+                    {" "}{VISITOR_LABELS[lang]}
+                  </span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                </div>
+              )}
             </div>
-
-            <p
-              className="font-arabic text-amber-400/60 text-base sm:text-lg mb-1.5"
-              dir="rtl"
-            >
-              رفيقك الإسلامي الشامل
-            </p>
-            <p className="text-sm sm:text-base font-semibold text-emerald-100/80">
-              {t.tagline}
-            </p>
-
-            {visitorCount !== null && (
-              <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/[0.07] border border-white/10 px-4 py-1.5">
-                <Users className="h-3.5 w-3.5 text-emerald-400/80" />
-                <span className="text-xs font-medium text-emerald-200/80">
-                  <span className="text-amber-300 font-bold">{visitorCount.toLocaleString()}</span>
-                  {" "}{VISITOR_LABELS[lang]}
-                </span>
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              </div>
-            )}
           </motion.div>
 
           {/* Two-column: About (3) + Quran (2) */}

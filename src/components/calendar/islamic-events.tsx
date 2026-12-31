@@ -240,7 +240,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
                           {getTypeBadge(event.type)}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500 mt-0.5">
+                      <p className="text-xs text-gray-600 mt-0.5">
                         {item.day} {monthName.english} ({monthName.arabic}) —{" "}
                         {gDate.toLocaleDateString("en-US", {
                           month: "short",
