@@ -75,6 +75,8 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
     if (!wanted.current || wanted.current > lastLoadedVerse) return;
     verseRefs.current.get(wanted.current)?.scrollIntoView({ block: "center" });
     wanted.current = 0;
+    // Gone from the address, so that a reload does not come back here past a newer mark.
+    window.history.replaceState(null, "", window.location.pathname);
   }, [lastLoadedVerse]);
 
   // Where the user was in this surah, so "Play Surah" goes on from there.

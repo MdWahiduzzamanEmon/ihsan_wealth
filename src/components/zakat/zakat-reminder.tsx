@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { CalendarClock } from "lucide-react";
 import { useToday } from "@/hooks/use-today";
 import { DAILY_LOCALES } from "@/lib/daily-report-texts";
+import { getLocalDateStr } from "@/lib/date-utils";
 import type { TransLang } from "@/lib/islamic-content";
 import { TOOL_TEXTS } from "@/lib/tool-texts";
 import { calendarFile, googleCalendarUrl, nextZakatDate } from "@/lib/zakat-reminder";
@@ -15,8 +17,8 @@ function download(content: string, name: string) {
     link.download = name;
     link.click();
   } finally {
-    // After the click has been handled.
-    setTimeout(() => URL.revokeObjectURL(url), 0);
+    // Some phones read the file a moment after the click.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 }
 
@@ -24,10 +26,13 @@ function download(content: string, name: string) {
 export function ZakatReminder({ lang, country, paidOn }: { lang: TransLang; country: string; paidOn?: string }) {
   const t = TOOL_TEXTS[lang];
   const today = useToday();
+  // The day zakat was worked out or paid: the visitor knows it better than the record does.
+  const [chosen, setChosen] = useState("");
   if (!today) return null;
 
   const now = new Date(`${today}T12:00:00`);
-  const due = nextZakatDate(paidOn ? new Date(paidOn) : now, now, country);
+  const from = chosen || (paidOn ? getLocalDateStr(new Date(paidOn)) : today);
+  const due = nextZakatDate(new Date(`${from}T12:00:00`), now, country);
   const link = "inline-flex min-h-11 items-center rounded-lg border border-emerald-300 bg-white px-4 text-sm font-medium text-emerald-800 hover:bg-emerald-50";
 
   return (
@@ -36,7 +41,11 @@ export function ZakatReminder({ lang, country, paidOn }: { lang: TransLang; coun
         <CalendarClock className="h-4 w-4" aria-hidden />
         {t.remind}
       </p>
-      <p className="mt-1 text-sm text-gray-700">
+      <label className="mt-2 flex flex-wrap items-center gap-2 text-sm text-gray-700">
+        {t.countedFrom}
+        <input type="date" value={from} max={today} onChange={(e) => setChosen(e.target.value)} className="min-h-11 rounded-lg border border-gray-300 bg-white px-3" />
+      </label>
+      <p className="mt-2 text-sm text-gray-700">
         {t.remindText}: <strong>{due.toLocaleDateString(DAILY_LOCALES[lang], { day: "numeric", month: "long", year: "numeric" })}</strong>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">

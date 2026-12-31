@@ -16,5 +16,5 @@ export function usePrayerSettings() {
   const defaults = defaultPrayerSettings(country);
   const setMethod = useCallback((method: string) => setChosen((now) => ({ ...now, method })), [setChosen]);
   const setAsrJuristic = useCallback((asr: AsrJuristic) => setChosen((now) => ({ ...now, asr })), [setChosen]);
-  return { method: chosen.method ?? defaults.method, asrJuristic: chosen.asr ?? defaults.asr, setMethod, setAsrJuristic, country: formData.country };
+  return { method: chosen.method ?? defaults.method, asrJuristic: chosen.asr ?? defaults.asr, setMethod, setAsrJuristic, country: formData.country, clockCountry: country };
 }

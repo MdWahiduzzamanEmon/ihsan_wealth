@@ -5,6 +5,8 @@
  * which is the most widely used open-source prayer time calculation.
  */
 
+import { gregorianToHijri } from "@/lib/hijri-utils";
+
 export interface PrayerTimes {
   fajr: string;
   sunrise: string;
@@ -21,13 +23,15 @@ export interface CalculationMethod {
   ishaAngle: number;
   /** If set, Isha = Maghrib + ishaMinutes instead of using ishaAngle */
   ishaMinutes?: number;
+  /** The same, during Ramadan */
+  ramadanIshaMinutes?: number;
 }
 
 export const CALCULATION_METHODS: Record<string, CalculationMethod> = {
   MWL: { name: "Muslim World League", fajrAngle: 18, ishaAngle: 17 },
   ISNA: { name: "Islamic Society of North America", fajrAngle: 15, ishaAngle: 15 },
   EGYPT: { name: "Egyptian General Authority", fajrAngle: 19.5, ishaAngle: 17.5 },
-  MAKKAH: { name: "Umm al-Qura, Makkah", fajrAngle: 18.5, ishaAngle: 0, ishaMinutes: 90 },
+  MAKKAH: { name: "Umm al-Qura, Makkah", fajrAngle: 18.5, ishaAngle: 0, ishaMinutes: 90, ramadanIshaMinutes: 120 },
   KARACHI: { name: "University of Islamic Sciences, Karachi", fajrAngle: 18, ishaAngle: 18 },
   KEMENAG: { name: "Kementerian Agama, Indonesia", fajrAngle: 20, ishaAngle: 18 },
 };
@@ -188,7 +192,8 @@ export function calculatePrayerTimes(
   // Isha
   let isha: number;
   if (method.ishaMinutes) {
-    isha = maghrib + method.ishaMinutes / 60;
+    const longer = method.ramadanIshaMinutes && gregorianToHijri(date).month === 9;
+    isha = maghrib + (longer ? method.ramadanIshaMinutes! : method.ishaMinutes) / 60;
   } else {
     isha = dhuhr + timeForAngle(method.ishaAngle, latitude, declination);
     if (!reaches(method.ishaAngle) || isha - maghrib > limit(method.ishaAngle)) isha = maghrib + limit(method.ishaAngle);

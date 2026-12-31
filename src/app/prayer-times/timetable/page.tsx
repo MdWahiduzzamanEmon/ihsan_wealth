@@ -26,10 +26,13 @@ type Column = "fajr" | "sunrise" | "dhuhr" | "asr" | "maghrib" | "isha";
 
 const MONTH_COLUMNS: Column[] = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
 const RAMADAN_COLUMNS: Column[] = ["fajr", "maghrib"];
+/** For a fast, minutes kept in hand: suhoor shown that much before Fajr, iftar that much after sunset.
+ *  The reckoning can be out by up to two minutes. */
+const FAST_MARGIN: Partial<Record<Column, number>> = { fajr: -2, maghrib: 2 };
 
 export default function TimetablePage() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
-  const { method, asrJuristic, setMethod, setAsrJuristic, country } = usePrayerSettings();
+  const { method, asrJuristic, setMethod, setAsrJuristic, country, clockCountry } = usePrayerSettings();
   const { latitude, longitude, error } = useLocation(country);
   const place = useReverseGeocode(latitude, longitude);
   const today = useToday();
@@ -40,7 +43,8 @@ export default function TimetablePage() {
   const t = TOOL_TEXTS[lang];
   const pageText = PRAYER_PAGE_TEXTS[lang];
   const locale = DAILY_LOCALES[lang];
-  const adjustment = getHijriAdjustment(formData.country);
+  // The moon sighting of where the times are for, not of the language chosen.
+  const adjustment = getHijriAdjustment(clockCountry);
 
   // The month shown, counted from today's.
   const month = useMemo(() => {
@@ -58,7 +62,7 @@ export default function TimetablePage() {
   const clock = useMemo(() => new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }), [locale]);
   // As printed timetables do, no AM or PM: the column says which it is.
   const time = (times: PrayerTimes, column: Column) =>
-    clock.formatToParts(new Date(2000, 0, 1, 0, parseTimeToMinutes(times[column]))).filter((part) => part.type !== "dayPeriod").map((part) => part.value).join("").trim();
+    clock.formatToParts(new Date(2000, 0, 1, 0, parseTimeToMinutes(times[column]) + ((ramadan && FAST_MARGIN[column]) || 0))).filter((part) => part.type !== "dayPeriod").map((part) => part.value).join("").trim();
   const number = dailyNumber(lang);
 
   const hijri = (date: Date) => {

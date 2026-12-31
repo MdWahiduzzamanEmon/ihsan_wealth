@@ -1,13 +1,13 @@
 import { SITE_URL } from "@/lib/constants";
 import { getHijriAdjustment, gregorianToHijri, hijriToGregorian } from "@/lib/hijri-utils";
 
-/** The first anniversary, by the lunar calendar, of `paidOn` that is still ahead. */
+/** The first anniversary, by the lunar calendar, of `paidOn` that is today or later. */
 export function nextZakatDate(paidOn: Date, today: Date, country: string): Date {
   const adjustment = getHijriAdjustment(country);
   const hijri = gregorianToHijri(paidOn, adjustment);
   let year = hijri.year + 1;
   let due = hijriToGregorian({ ...hijri, year }, adjustment);
-  while (due <= today) due = hijriToGregorian({ ...hijri, year: ++year }, adjustment);
+  while (due < today) due = hijriToGregorian({ ...hijri, year: ++year }, adjustment);
   return due;
 }
 
