@@ -37,7 +37,8 @@ export function useTasbihHistory() {
         .select("*")
         .eq("user_id", userId)
         .order("completed_at", { ascending: false })
-        .limit(100);
+        // Enough for a year's report.
+        .limit(1000);
 
       if (id !== fetchId.current) return;
       if (error) {

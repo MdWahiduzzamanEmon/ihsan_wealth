@@ -522,7 +522,7 @@ export function useSalatTracker(countryCode?: string) {
 // ─── Streak computation ───
 
 /** Which of the five daily prayers a record stands for. Jumu'ah takes Dhuhr's place. */
-function fardSlot(name: PrayerName): FardPrayer | null {
+export function fardSlot(name: PrayerName): FardPrayer | null {
   const slot = name === "jummah" ? "dhuhr" : name;
   return FARD_PRAYERS.includes(slot as FardPrayer) ? (slot as FardPrayer) : null;
 }

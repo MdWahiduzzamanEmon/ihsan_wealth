@@ -15,9 +15,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { AnimatedCounter } from "@/components/ui/custom/animated-counter";
-import { staggerContainer, staggerItem, fadeIn, slideUp } from "@/lib/animations";
-import { formatCurrency } from "@/lib/format";
+import { fadeIn, slideUp } from "@/lib/animations";
 import { COUNTRIES } from "@/lib/constants";
 import { getLangFromCountry } from "@/lib/islamic-content";
 import { PROFILE_PAGE_TEXTS } from "@/lib/profile-texts";
@@ -26,31 +24,10 @@ import { userProfile } from "@/lib/user-profile";
 import { UserAvatar } from "@/components/auth/user-avatar";
 import { GoogleMark } from "@/components/auth/google-mark";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
-import {
-  ArrowLeft, LogIn, UserCircle, Calculator,
-  Heart, Hash, BookHeart, TrendingUp, CheckCircle, Clock,
-  Star, BookOpen, ClipboardCheck, Flame,
-} from "lucide-react";
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, PieChart, Pie, Cell,
-} from "recharts";
+import { ArrowLeft, LogIn, UserCircle, Calculator, Heart, BookHeart, CheckCircle, Clock, Star, BookOpen } from "lucide-react";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { PageSkeleton, DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
-
-const DHIKR_COLORS: Record<string, string> = {
-  "SubhanAllah": "#10b981",
-  "Alhamdulillah": "#f59e0b",
-  "AllahuAkbar": "#3b82f6",
-  "La ilaha illallah": "#8b5cf6",
-  "Astaghfirullah": "#ef4444",
-  "SubhanAllahi wa bihamdihi": "#06b6d4",
-  "La hawla wala quwwata illa billah": "#ec4899",
-  "custom": "#6366f1",
-};
-
-function getDhikrColor(type: string): string {
-  return DHIKR_COLORS[type] || "#64748b";
-}
+import { MyReport } from "@/components/dashboard/my-report";
 
 export default function ProfilePage() {
   const { user, isAuthenticated, loading: authLoading } = useAuth();
@@ -61,42 +38,22 @@ export default function ProfilePage() {
   const t = PROFILE_PAGE_TEXTS[lang];
 
   // Data hooks
-  const { fetchRecords } = useZakatRecords();
+  const { fetchRecords, fetchPayments } = useZakatRecords();
   const { records: sadaqahRecords, isLoading: sadaqahLoading } = useSadaqahRecords();
-  const { sessions: tasbihSessions, todayTotal: tasbihToday, isLoading: tasbihLoading } = useTasbihHistory();
+  const { sessions: tasbihSessions, isLoading: tasbihLoading } = useTasbihHistory();
   const { favorites: hadithFavorites } = useFavoriteHadiths();
   const { favorites: duaFavorites } = useFavoriteDuas();
   const salatTracker = useSalatTracker(formData.country);
 
-  const [zakatRecords, setZakatRecords] = useState<ZakatRecord[]>([]);
-  const [zakatLoading, setZakatLoading] = useState(false);
+  /** Null until they have been read. */
+  const [loadedZakat, setZakatRecords] = useState<ZakatRecord[] | null>(null);
+  const zakatRecords = useMemo(() => loadedZakat ?? [], [loadedZakat]);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      setZakatLoading(true);
-      fetchRecords().then((data) => {
-        setZakatRecords(data);
-        setZakatLoading(false);
-      });
-    }
+    if (isAuthenticated) fetchRecords().then(setZakatRecords);
   }, [isAuthenticated, fetchRecords]);
 
-  const isLoading = zakatLoading || sadaqahLoading || tasbihLoading;
-
-  // Computed stats
-  const totalZakat = useMemo(
-    () => zakatRecords.reduce((sum, r) => sum + r.zakat_amount, 0),
-    [zakatRecords]
-  );
-  const totalSadaqah = useMemo(
-    () => sadaqahRecords.reduce((sum, r) => sum + r.amount, 0),
-    [sadaqahRecords]
-  );
-  const totalTasbih = useMemo(
-    () => tasbihSessions.reduce((sum, s) => sum + s.completed_count, 0),
-    [tasbihSessions]
-  );
-  const totalFavorites = hadithFavorites.length + duaFavorites.length;
+  const isLoading = loadedZakat === null || sadaqahLoading || tasbihLoading || salatTracker.isLoading;
 
   // Zakat yearly chart data
   const zakatYearlyData = useMemo(() => {
@@ -128,18 +85,6 @@ export default function ProfilePage() {
     }
     return months;
   }, [sadaqahRecords]);
-
-  // Tasbih type breakdown
-  const tasbihBreakdown = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const s of tasbihSessions) {
-      const key = s.dhikr_type;
-      map[key] = (map[key] || 0) + s.completed_count;
-    }
-    return Object.entries(map)
-      .map(([name, value]) => ({ name, value, color: getDhikrColor(name) }))
-      .sort((a, b) => b.value - a.value);
-  }, [tasbihSessions]);
 
   // Member since
   const memberSince = user?.created_at
@@ -186,7 +131,7 @@ export default function ProfilePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20">
-      <Header countryCode={formData.country} />
+      <div className="print:hidden"><Header countryCode={formData.country} /></div>
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 py-10 md:py-14">
@@ -263,108 +208,15 @@ export default function ProfilePage() {
             <DashboardSkeleton label={t.loading} />
           ) : (
             <div className="space-y-8">
-              {/* Quick Stats Cards */}
-              <motion.div variants={staggerContainer} initial="initial" animate="animate">
-                <h2 className="text-lg font-bold text-emerald-800 mb-4 flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-emerald-600" />
-                  {t.quickStats}
-                </h2>
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <motion.div variants={staggerItem}>
-                    <Card className="border-emerald-200/50 bg-gradient-to-br from-emerald-50/80 to-white hover:shadow-md transition-shadow">
-                      <CardContent className="pt-5 pb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="h-11 w-11 rounded-xl bg-emerald-100 flex items-center justify-center">
-                            <Calculator className="h-5 w-5 text-emerald-600" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-[11px] text-muted-foreground font-medium truncate">{t.zakatCalculated}</p>
-                            <AnimatedCounter
-                              value={totalZakat}
-                              prefix={currencySymbol}
-                              decimals={0}
-                              className="text-xl font-bold text-emerald-800"
-                            />
-                          </div>
-                        </div>
-                        <div className="mt-2 text-[10px] text-muted-foreground">
-                          {zakatRecords.length} {t.year}{lang === "en" && zakatRecords.length !== 1 ? "s" : ""}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-
-                  <motion.div variants={staggerItem}>
-                    <Card className="border-rose-200/50 bg-gradient-to-br from-rose-50/80 to-white hover:shadow-md transition-shadow">
-                      <CardContent className="pt-5 pb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="h-11 w-11 rounded-xl bg-rose-100 flex items-center justify-center">
-                            <Heart className="h-5 w-5 text-rose-600" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-[11px] text-muted-foreground font-medium truncate">{t.sadaqahGiven}</p>
-                            <AnimatedCounter
-                              value={totalSadaqah}
-                              prefix={currencySymbol}
-                              decimals={0}
-                              className="text-xl font-bold text-rose-800"
-                            />
-                          </div>
-                        </div>
-                        <div className="mt-2 text-[10px] text-muted-foreground">
-                          {sadaqahRecords.length} {t.donations}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-
-                  <motion.div variants={staggerItem}>
-                    <Card className="border-violet-200/50 bg-gradient-to-br from-violet-50/80 to-white hover:shadow-md transition-shadow">
-                      <CardContent className="pt-5 pb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="h-11 w-11 rounded-xl bg-violet-100 flex items-center justify-center">
-                            <Hash className="h-5 w-5 text-violet-600" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-[11px] text-muted-foreground font-medium truncate">{t.tasbihCount}</p>
-                            <AnimatedCounter
-                              value={totalTasbih}
-                              decimals={0}
-                              className="text-xl font-bold text-violet-800"
-                            />
-                          </div>
-                        </div>
-                        <div className="mt-2 text-[10px] text-muted-foreground">
-                          {tasbihSessions.length} {t.totalSessions.toLowerCase()}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-
-                  <motion.div variants={staggerItem}>
-                    <Card className="border-amber-200/50 bg-gradient-to-br from-amber-50/80 to-white hover:shadow-md transition-shadow">
-                      <CardContent className="pt-5 pb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="h-11 w-11 rounded-xl bg-amber-100 flex items-center justify-center">
-                            <Star className="h-5 w-5 text-amber-600" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-[11px] text-muted-foreground font-medium truncate">{t.favoritesSaved}</p>
-                            <AnimatedCounter
-                              value={totalFavorites}
-                              decimals={0}
-                              className="text-xl font-bold text-amber-800"
-                            />
-                          </div>
-                        </div>
-                        <div className="mt-2 text-[10px] text-muted-foreground">
-                          {hadithFavorites.length} {t.hadith}, {duaFavorites.length} {t.duas}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                </div>
-              </motion.div>
+              <MyReport
+                lang={lang}
+                currency={country.currency}
+                salat={salatTracker.records}
+                sadaqah={sadaqahRecords}
+                tasbih={tasbihSessions}
+                zakat={zakatRecords}
+                fetchPayments={fetchPayments}
+              />
 
               {/* Zakat Overview */}
               <motion.div variants={slideUp} initial="initial" animate="animate">
@@ -436,150 +288,56 @@ export default function ProfilePage() {
                 </Card>
               </motion.div>
 
-              {/* Sadaqah + Tasbih Row */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Sadaqah Summary */}
-                <motion.div variants={slideUp} initial="initial" animate="animate">
-                  <Card className="h-full">
-                    <CardHeader className="pb-3">
-                      <div className="flex items-center justify-between">
-                        <CardTitle className="text-base flex items-center gap-2 text-emerald-800">
-                          <Heart className="h-4 w-4 text-rose-500" />
-                          {t.sadaqahSummary}
-                        </CardTitle>
+              {/* Sadaqah Summary */}
+              <motion.div variants={slideUp} initial="initial" animate="animate">
+                <Card>
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-base flex items-center gap-2 text-emerald-800">
+                        <Heart className="h-4 w-4 text-rose-500" />
+                        {t.sadaqahSummary}
+                      </CardTitle>
+                      <Link href="/sadaqah">
+                        <Button variant="ghost" size="sm" className="text-xs text-emerald-600 hover:text-emerald-700">
+                          {t.viewAll} →
+                        </Button>
+                      </Link>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {sadaqahRecords.length === 0 ? (
+                      <div className="text-center py-8">
+                        <Heart className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
+                        <p className="text-sm text-muted-foreground">{t.noSadaqahYet}</p>
                         <Link href="/sadaqah">
-                          <Button variant="ghost" size="sm" className="text-xs text-emerald-600 hover:text-emerald-700">
-                            {t.viewAll} →
+                          <Button size="sm" className="mt-3 bg-rose-600 hover:bg-rose-700">
+                            <Heart className="h-3.5 w-3.5 mr-1.5" /> {t.startTracking}
                           </Button>
                         </Link>
                       </div>
-                    </CardHeader>
-                    <CardContent>
-                      {sadaqahRecords.length === 0 ? (
-                        <div className="text-center py-8">
-                          <Heart className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
-                          <p className="text-sm text-muted-foreground">{t.noSadaqahYet}</p>
-                          <Link href="/sadaqah">
-                            <Button size="sm" className="mt-3 bg-rose-600 hover:bg-rose-700">
-                              <Heart className="h-3.5 w-3.5 mr-1.5" /> {t.startTracking}
-                            </Button>
-                          </Link>
-                        </div>
-                      ) : (
-                        <div className="h-52">
-                          <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={sadaqahMonthlyData} margin={{ top: 5, right: 5, left: -10, bottom: 5 }}>
-                              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                              <XAxis dataKey="month" tick={{ fontSize: 10 }} stroke="#9ca3af" />
-                              <YAxis tick={{ fontSize: 10 }} stroke="#9ca3af" />
-                              <Tooltip
-                                formatter={(value) => [`${currencySymbol}${Number(value).toFixed(2)}`, "Sadaqah"]}
-                                contentStyle={{
-                                  borderRadius: "8px",
-                                  border: "1px solid #ffe4e6",
-                                  boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
-                                }}
-                              />
-                              <Bar dataKey="total" fill="#f43f5e" radius={[6, 6, 0, 0]} maxBarSize={40} />
-                            </BarChart>
-                          </ResponsiveContainer>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </motion.div>
-
-                {/* Tasbih Summary */}
-                <motion.div variants={slideUp} initial="initial" animate="animate">
-                  <Card className="h-full">
-                    <CardHeader className="pb-3">
-                      <div className="flex items-center justify-between">
-                        <CardTitle className="text-base flex items-center gap-2 text-emerald-800">
-                          <Hash className="h-4 w-4 text-violet-500" />
-                          {t.tasbihSummary}
-                        </CardTitle>
-                        <Link href="/tasbih">
-                          <Button variant="ghost" size="sm" className="text-xs text-emerald-600 hover:text-emerald-700">
-                            {t.viewAll} →
-                          </Button>
-                        </Link>
+                    ) : (
+                      <div className="h-52">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart data={sadaqahMonthlyData} margin={{ top: 5, right: 5, left: -10, bottom: 5 }}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                            <XAxis dataKey="month" tick={{ fontSize: 10 }} stroke="#9ca3af" />
+                            <YAxis tick={{ fontSize: 10 }} stroke="#9ca3af" />
+                            <Tooltip
+                              formatter={(value) => [`${currencySymbol}${Number(value).toFixed(2)}`, "Sadaqah"]}
+                              contentStyle={{
+                                borderRadius: "8px",
+                                border: "1px solid #ffe4e6",
+                                boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
+                              }}
+                            />
+                            <Bar dataKey="total" fill="#f43f5e" radius={[6, 6, 0, 0]} maxBarSize={40} />
+                          </BarChart>
+                        </ResponsiveContainer>
                       </div>
-                    </CardHeader>
-                    <CardContent>
-                      {tasbihSessions.length === 0 ? (
-                        <div className="text-center py-8">
-                          <Hash className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
-                          <p className="text-sm text-muted-foreground">{t.noTasbihYet}</p>
-                          <Link href="/tasbih">
-                            <Button size="sm" className="mt-3 bg-violet-600 hover:bg-violet-700">
-                              <Hash className="h-3.5 w-3.5 mr-1.5" /> {t.startDhikr}
-                            </Button>
-                          </Link>
-                        </div>
-                      ) : (
-                        <div className="space-y-4">
-                          {/* Today's dhikr highlight */}
-                          <div className="flex items-center gap-3 bg-violet-50 rounded-xl p-3">
-                            <div className="h-10 w-10 rounded-full bg-violet-100 flex items-center justify-center">
-                              <Hash className="h-5 w-5 text-violet-600" />
-                            </div>
-                            <div>
-                              <p className="text-xs text-violet-600 font-medium">{t.todaysDhikr}</p>
-                              <p className="text-2xl font-bold text-violet-800">{tasbihToday.toLocaleString()}</p>
-                            </div>
-                          </div>
-
-                          {/* Dhikr type pie chart */}
-                          {tasbihBreakdown.length > 0 && (
-                            <div className="h-40">
-                              <ResponsiveContainer width="100%" height="100%">
-                                <PieChart>
-                                  <Pie
-                                    data={tasbihBreakdown}
-                                    cx="50%"
-                                    cy="50%"
-                                    innerRadius={35}
-                                    outerRadius={60}
-                                    paddingAngle={3}
-                                    dataKey="value"
-                                    nameKey="name"
-                                  >
-                                    {tasbihBreakdown.map((entry, index) => (
-                                      <Cell key={`cell-${index}`} fill={entry.color} />
-                                    ))}
-                                  </Pie>
-                                  <Tooltip
-                                    formatter={(value) => `${Number(value).toLocaleString()} ${t.counts}`}
-                                    contentStyle={{
-                                      borderRadius: "8px",
-                                      border: "1px solid #ede9fe",
-                                      boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
-                                      fontSize: "12px",
-                                    }}
-                                  />
-                                </PieChart>
-                              </ResponsiveContainer>
-                            </div>
-                          )}
-
-                          {/* Top dhikr list */}
-                          <div className="space-y-1.5">
-                            {tasbihBreakdown.slice(0, 4).map((item) => (
-                              <div key={item.name} className="flex items-center justify-between text-sm">
-                                <span className="flex items-center gap-2">
-                                  <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
-                                  <span className="text-muted-foreground truncate max-w-[150px]">{item.name}</span>
-                                </span>
-                                <span className="font-medium text-gray-700">{item.value.toLocaleString()}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </motion.div>
 
               {/* Favorites Summary */}
               <motion.div variants={slideUp} initial="initial" animate="animate">
@@ -615,60 +373,6 @@ export default function ProfilePage() {
                         </div>
                       </Link>
                     </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              {/* Salat Tracker Summary */}
-              <motion.div variants={slideUp} initial="initial" animate="animate">
-                <Card>
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="text-base flex items-center gap-2 text-emerald-800">
-                        <ClipboardCheck className="h-4 w-4 text-green-600" />
-                        {t.salatTracker || "Salat Tracker"}
-                      </CardTitle>
-                      <Link href="/salat-tracker">
-                        <Button variant="ghost" size="sm" className="text-xs text-emerald-600 hover:text-emerald-700">
-                          {t.viewAll} →
-                        </Button>
-                      </Link>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    {salatTracker.records.length === 0 ? (
-                      <div className="text-center py-8">
-                        <ClipboardCheck className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
-                        <p className="text-sm text-muted-foreground">{t.noSalatYet || "No prayer tracking data yet"}</p>
-                        <Link href="/salat-tracker">
-                          <Button size="sm" className="mt-3 bg-green-600 hover:bg-green-700">
-                            <ClipboardCheck className="h-3.5 w-3.5 mr-1.5" /> {t.startTracking}
-                          </Button>
-                        </Link>
-                      </div>
-                    ) : (
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div className="flex flex-col items-center rounded-xl bg-green-50 p-3">
-                          <div className="flex items-center gap-1 mb-1">
-                            <Flame className="h-4 w-4 text-orange-500" />
-                            <span className="text-lg font-bold text-orange-600">{salatTracker.stats.currentStreak}</span>
-                          </div>
-                          <span className="text-[10px] text-gray-500">{t.currentStreak || "Current Streak"}</span>
-                        </div>
-                        <div className="flex flex-col items-center rounded-xl bg-emerald-50 p-3">
-                          <span className="text-lg font-bold text-emerald-700">{salatTracker.stats.completionRate}%</span>
-                          <span className="text-[10px] text-gray-500">{t.completionRate || "Completion"}</span>
-                        </div>
-                        <div className="flex flex-col items-center rounded-xl bg-blue-50 p-3">
-                          <span className="text-lg font-bold text-blue-700">{salatTracker.stats.onTimeRate}%</span>
-                          <span className="text-[10px] text-gray-500">{t.onTimeRate || "On-Time"}</span>
-                        </div>
-                        <div className="flex flex-col items-center rounded-xl bg-purple-50 p-3">
-                          <span className="text-lg font-bold text-purple-700">{salatTracker.stats.jamaahRate}%</span>
-                          <span className="text-[10px] text-gray-500">{t.jamaahRate || "Jamaah"}</span>
-                        </div>
-                      </div>
-                    )}
                   </CardContent>
                 </Card>
               </motion.div>
