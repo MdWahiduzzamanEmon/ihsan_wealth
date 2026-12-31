@@ -57,10 +57,12 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() =>
-          // A saved page answers for any ?query on it
+          // A page saved without a ?query answers for it with one. The path is matched exactly: page
+          // data is kept under the same path with a ?query of its own, and must never be shown as a page.
           caches
-            .match(event.request, event.request.mode === "navigate" ? { ignoreSearch: true, ignoreVary: true } : undefined)
-            .then((r) => r || (event.request.mode === "navigate" ? caches.match("/") : undefined))
+            .match(event.request)
+            .then((r) => r || (event.request.mode === "navigate" ? caches.match(url.pathname, { ignoreVary: true }) : undefined))
+            .then((r) => r || (event.request.mode === "navigate" ? caches.match("/", { ignoreVary: true }) : undefined))
             .then((r) => r || Response.error())
         )
     );
