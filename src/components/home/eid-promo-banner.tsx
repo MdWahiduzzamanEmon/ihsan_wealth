@@ -77,10 +77,10 @@ export function EidPromoBanner({ lang, countryCode }: EidPromoBannerProps) {
                 <PartyPopper className="h-5 w-5 text-amber-400" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-lg font-bold text-white flex items-center gap-2 flex-wrap">
+                <h2 className="text-lg font-bold text-white flex items-center gap-2 flex-wrap">
                   {t.title}
                   {eidName && <span className="text-amber-300/50 text-xs font-normal">— {eidName}</span>}
-                </h3>
+                </h2>
                 <p className="text-emerald-200/60 text-xs mt-0.5 line-clamp-1">
                   {t.subtitle}
                   {hijriStr && <span className="text-emerald-300/40 ml-1.5">• {hijriStr}</span>}

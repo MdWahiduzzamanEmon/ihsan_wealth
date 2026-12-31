@@ -202,9 +202,9 @@ export function OccasionBanner({ lang, countryCode }: OccasionBannerProps) {
                   </p>
 
                   {/* Greeting */}
-                  <h3 className={`text-base font-bold ${t.heading} mb-1.5`}>
+                  <h2 className={`text-base font-bold ${t.heading} mb-1.5`}>
                     {occasion.greeting[lang]}
-                  </h3>
+                  </h2>
 
                   {/* Separator dot line */}
                   <div className="flex items-center gap-1.5 mb-1.5">
