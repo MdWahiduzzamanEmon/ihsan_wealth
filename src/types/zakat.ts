@@ -1,5 +1,6 @@
 export type WeightUnit = "gram" | "tola" | "ounce";
 export type GoldKarat = 24 | 22 | 21 | 18;
+export type SilverGrade = "22" | "21" | "18" | "traditional";
 export type NisabBasis = "silver" | "gold";
 
 export interface ZakatFormData {
@@ -17,6 +18,12 @@ export interface ZakatFormData {
   goldKarat: GoldKarat;
   silverWeight: number;
   silverUnit: WeightUnit;
+  silverGrade?: SilverGrade;
+
+  // The user's own prices per vori, used for the currency they were typed in
+  customPriceCurrency?: string;
+  customGoldVori?: number;
+  customSilverVori?: number;
 
   // Investments
   stocksValue: number;
@@ -55,6 +62,8 @@ export interface ZakatFormData {
   // Zakat al-Fitr
   fitrMembers: number;
   fitrIncluded: boolean;
+  /** 0 or missing: the default for the currency. */
+  fitrPerPerson?: number;
 
   // Settings
   nisabBasis: NisabBasis;
@@ -90,10 +99,11 @@ export const DEFAULT_FORM_DATA: ZakatFormData = {
   bankSavings: 0,
   otherCashEquivalents: 0,
   goldWeight: 0,
-  goldUnit: "gram",
+  goldUnit: "tola",
   goldKarat: 22,
   silverWeight: 0,
-  silverUnit: "gram",
+  silverUnit: "tola",
+  silverGrade: "traditional",
   stocksValue: 0,
   mutualFundsValue: 0,
   otherInvestments: 0,

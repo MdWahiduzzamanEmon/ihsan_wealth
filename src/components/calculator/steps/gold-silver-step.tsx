@@ -5,12 +5,14 @@ import { SectionCard } from "@/components/ui/custom/section-card";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { ZakatFormData, WeightUnit, GoldKarat } from "@/types/zakat";
+import type { ZakatFormData, WeightUnit, GoldKarat, SilverGrade } from "@/types/zakat";
 import type { MetalPrices } from "@/hooks/use-metal-prices";
 import type { TransLang } from "@/lib/islamic-content";
 import { t, biDesc } from "@/lib/form-translations";
 import { toGrams, karatPurity } from "@/lib/weight-converter";
 import { formatCurrency } from "@/lib/format";
+import { GRAMS_PER_TOLA } from "@/lib/constants";
+import { goldPerGram, silverPerGram } from "@/lib/metals/prices";
 import { cn } from "@/lib/utils";
 
 interface GoldSilverStepProps {
@@ -20,18 +22,25 @@ interface GoldSilverStepProps {
   lang: TransLang;
 }
 
+const SILVER_GRADES: SilverGrade[] = ["22", "21", "18", "traditional"];
+
 export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverStepProps) {
   const isLocal = lang !== "en";
   const goldGrams = toGrams(formData.goldWeight, formData.goldUnit);
   const pureGoldGrams = goldGrams * karatPurity(formData.goldKarat);
-  const goldValue = prices ? pureGoldGrams * prices.goldPricePerGram : 0;
+  const goldRate = prices ? goldPerGram(prices, formData.goldKarat) : 0;
+  const goldValue = goldGrams * goldRate;
 
   const silverGrams = toGrams(formData.silverWeight, formData.silverUnit);
-  const silverValue = prices ? silverGrams * prices.silverPricePerGram : 0;
+  const silverGrade = formData.silverGrade ?? "traditional";
+  const silverRate = prices ? silverPerGram(prices, silverGrade) : 0;
+  const silverValue = silverGrams * silverRate;
+
+  const vori = lang === "bn" ? "ভরি" : "vori";
 
   const WEIGHT_UNITS: { value: WeightUnit; label: string; labelLocal?: string }[] = [
     { value: "gram", label: "Grams", labelLocal: isLocal ? t(lang, "grams") : undefined },
-    { value: "tola", label: "Tola", labelLocal: isLocal ? t(lang, "tola") : undefined },
+    { value: "tola", label: "Vori", labelLocal: isLocal ? t(lang, "tola") : undefined },
     { value: "ounce", label: "Troy Oz", labelLocal: isLocal ? t(lang, "troyOz") : undefined },
   ];
 
@@ -134,7 +143,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                   <span className="font-medium">{pureGoldGrams.toFixed(2)}g</span> {isLocal ? t(lang, "pureGold") : "pure gold"}
                   {" = "}
                   <span className="font-bold">{formatCurrency(goldValue, formData.currency)}</span>
-                  <span className="text-xs text-amber-600/60 ml-2">(live: {formatCurrency(prices.goldPricePerGram, formData.currency)}/g)</span>
+                  <span className="text-xs text-amber-600/60 ml-2">({formData.goldKarat}K: {formatCurrency(goldRate * GRAMS_PER_TOLA, formData.currency)}/{vori})</span>
                 </p>
               </motion.div>
             )}
@@ -197,6 +206,28 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
               </div>
             </div>
 
+            {prices?.silverByGrade && (
+              <div className="space-y-2">
+                <Label className="text-sm font-medium">{t(lang, "silverGrade")}</Label>
+                <div className="grid grid-cols-4 gap-2">
+                  {SILVER_GRADES.map((grade) => (
+                    <button
+                      type="button"
+                      key={grade}
+                      aria-pressed={silverGrade === grade}
+                      onClick={() => onChange({ silverGrade: grade })}
+                      className={cn(
+                        "rounded-lg border-2 px-2 py-2 text-sm font-bold transition-all",
+                        silverGrade === grade ? "border-gray-500 bg-gray-50" : "border-muted hover:border-gray-300"
+                      )}
+                    >
+                      {grade === "traditional" ? t(lang, "traditional") : `${grade}K`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {formData.silverWeight > 0 && prices && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
@@ -207,7 +238,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                   <span className="font-medium">{silverGrams.toFixed(2)}g</span> {isLocal ? t(lang, "silver") : "silver"}
                   {" = "}
                   <span className="font-bold">{formatCurrency(silverValue, formData.currency)}</span>
-                  <span className="text-xs text-gray-500 ml-2">(live: {formatCurrency(prices.silverPricePerGram, formData.currency)}/g)</span>
+                  <span className="text-xs text-gray-500 ml-2">({formatCurrency(silverRate * GRAMS_PER_TOLA, formData.currency)}/{vori})</span>
                 </p>
               </motion.div>
             )}

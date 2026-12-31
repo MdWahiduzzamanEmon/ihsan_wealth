@@ -9,13 +9,15 @@ import { PriceSkeleton } from "@/components/ui/custom/loading-skeleton";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import type { ZakatFormData, NisabBasis, GoldKarat } from "@/types/zakat";
+import type { ZakatFormData, NisabBasis, GoldKarat, SilverGrade } from "@/types/zakat";
 import type { MetalPrices } from "@/hooks/use-metal-prices";
 import type { TransLang } from "@/lib/islamic-content";
 import { t, biDesc } from "@/lib/form-translations";
 import { formatCurrency } from "@/lib/format";
 import { NISAB_GOLD_GRAMS, NISAB_SILVER_GRAMS } from "@/lib/constants";
 import { MapPin, Globe, ChevronDown } from "lucide-react";
+import { goldPerGram, silverPerGram } from "@/lib/metals/prices";
+import { PriceCard, PriceSource, OwnPrice } from "./metal-price-card";
 
 interface CountryStepProps {
   formData: ZakatFormData;
@@ -26,12 +28,8 @@ interface CountryStepProps {
   lang: TransLang;
 }
 
-const GOLD_KARATS: { value: GoldKarat; label: string; purity: number }[] = [
-  { value: 22, label: "22K", purity: 22 / 24 },
-  { value: 21, label: "21K", purity: 21 / 24 },
-  { value: 18, label: "18K", purity: 18 / 24 },
-  { value: 24, label: "24K", purity: 1 },
-];
+const GOLD_KARATS: GoldKarat[] = [22, 21, 18, 24];
+const SILVER_GRADES: SilverGrade[] = ["22", "21", "18", "traditional"];
 
 export function CountryStep({ formData, onChange, prices, pricesLoading, detectedCountry, lang }: CountryStepProps) {
   const [countryOpen, setCountryOpen] = useState(false);
@@ -39,6 +37,8 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
   const isLocal = lang !== "en";
   const detectedInfo = detectedCountry ? COUNTRIES.find((c) => c.code === detectedCountry) : null;
   const selectedCountry = COUNTRIES.find((c) => c.code === formData.country);
+  const symbol = selectedCountry?.currencySymbol ?? "";
+  const silverGrade = formData.silverGrade ?? "traditional";
   const nisabGold = prices ? NISAB_GOLD_GRAMS * prices.goldPricePerGram : 0;
   const nisabSilver = prices ? NISAB_SILVER_GRAMS * prices.silverPricePerGram : 0;
   const nisabGoldInKarat = displayKarat < 24 ? (NISAB_GOLD_GRAMS / (displayKarat / 24)).toFixed(2) : null;
@@ -161,88 +161,35 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Gold Prices */}
-              <div className="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-amber-100/30 p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="h-4 w-4 rounded-full bg-gradient-to-br from-amber-400 to-amber-600" />
-                  <span className="font-semibold text-amber-800">Gold</span>
-                  <span className="font-arabic text-xs text-amber-500">{isLocal ? t(lang, "gold") : "الذهب"}</span>
-                </div>
-                {/* Karat selector tabs */}
-                <div className="flex gap-1 mb-3">
-                  {GOLD_KARATS.map((k) => (
-                    <button
-                      key={k.value}
-                      onClick={() => {
-                        setDisplayKarat(k.value);
-                        onChange({ goldKarat: k.value });
-                      }}
-                      className={cn(
-                        "flex-1 rounded-md px-2 py-1 text-xs font-semibold transition-all",
-                        displayKarat === k.value
-                          ? "bg-amber-500 text-white shadow-sm"
-                          : "bg-amber-100 text-amber-700 hover:bg-amber-200"
-                      )}
-                    >
-                      {k.label}
-                    </button>
-                  ))}
-                </div>
-                {(() => {
-                  const karat = GOLD_KARATS.find((k) => k.value === displayKarat)!;
-                  const pricePerGram = prices.goldPricePerGram * karat.purity;
-                  const pricePerTola = prices.goldPricePerTola * karat.purity;
-                  const pricePerOunce = prices.goldPricePerOunce * karat.purity;
-                  const fmt = (v: number) => selectedCountry?.currencySymbol + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                  return (
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between items-center">
-                        <span className="text-amber-700/70">{isLocal ? t(lang, "perGram") : "Per Gram"}</span>
-                        <span className="font-bold text-amber-900 text-base">{fmt(pricePerGram)}</span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-amber-700/70">{isLocal ? t(lang, "perTola") : "Per Tola"}</span>
-                        <span className="font-semibold text-amber-900">{fmt(pricePerTola)}</span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-amber-700/70">{isLocal ? t(lang, "perTroyOz") : "Per Troy Oz"}</span>
-                        <span className="font-semibold text-amber-900">{fmt(pricePerOunce)}</span>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
-
-              {/* Silver Prices */}
-              <div className="rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-gray-100/30 p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="h-4 w-4 rounded-full bg-gradient-to-br from-gray-300 to-gray-500" />
-                  <span className="font-semibold text-gray-700">Silver</span>
-                  <span className="font-arabic text-xs text-gray-400">{isLocal ? t(lang, "silver") : "الفضة"}</span>
-                </div>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-500">{isLocal ? t(lang, "perGram") : "Per Gram"}</span>
-                    <span className="font-bold text-gray-900 text-base">{selectedCountry?.currencySymbol}{prices.silverPricePerGram.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-500">{isLocal ? t(lang, "perTola") : "Per Tola"}</span>
-                    <span className="font-semibold text-gray-900">{selectedCountry?.currencySymbol}{prices.silverPricePerTola.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-500">{isLocal ? t(lang, "perTroyOz") : "Per Troy Oz"}</span>
-                    <span className="font-semibold text-gray-900">{selectedCountry?.currencySymbol}{prices.silverPricePerOunce.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                  </div>
-                </div>
-              </div>
+              <PriceCard
+                lang={lang}
+                metal="gold"
+                symbol={symbol}
+                perGram={goldPerGram(prices, displayKarat)}
+                options={GOLD_KARATS.map((k) => ({ value: k, label: `${k}K` }))}
+                selected={displayKarat}
+                onSelect={(karat) => {
+                  setDisplayKarat(karat);
+                  onChange({ goldKarat: karat });
+                }}
+              />
+              <PriceCard
+                lang={lang}
+                metal="silver"
+                symbol={symbol}
+                perGram={silverPerGram(prices, silverGrade)}
+                options={prices.silverByGrade ? SILVER_GRADES.map((g) => ({ value: g, label: g === "traditional" ? t(lang, "traditional") : `${g}K` })) : []}
+                selected={silverGrade}
+                onSelect={(grade) => onChange({ silverGrade: grade })}
+              />
             </div>
+
+            <PriceSource prices={prices} lang={lang} />
+            <OwnPrice formData={formData} onChange={onChange} prices={prices} lang={lang} />
             </>
           ) : (
             <p className="text-sm text-red-500">{isLocal ? t(lang, "unableToLoadPrices") : "Unable to load prices. Please check your internet connection."}</p>
           )}
-          <p className="mt-3 text-xs text-muted-foreground/60">
-            Prices update every 10 minutes &middot; Showing in <strong>{formData.currency}</strong>
-          </p>
         </SectionCard>
       </motion.div>
 

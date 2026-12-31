@@ -1,10 +1,7 @@
 import type { ZakatFormData, ZakatResult, AssetBreakdown } from "@/types/zakat";
 import { NISAB_GOLD_GRAMS, NISAB_SILVER_GRAMS, ZAKAT_RATE, BREAKDOWN_COLORS } from "./constants";
-import { toGrams, karatPurity } from "./weight-converter";
-
-// Zakat al-Fitr amount per person (in sa' of staple food ≈ 2.5-3kg)
-// Approximate USD value - should be adjusted per country/year
-const FITR_AMOUNT_USD = 12;
+import { toGrams } from "./weight-converter";
+import { defaultFitr, goldPerGram, silverPerGram, type MetalPrices } from "./metals/prices";
 
 // Agricultural Zakat rates
 const USHR_NATURAL = 0.10; // 10% for rain-fed/natural irrigation
@@ -13,17 +10,15 @@ const USHR_MIXED = 0.075; // 7.5% for mixed
 
 export function calculateZakat(
   formData: ZakatFormData,
-  goldPricePerGram: number,
-  silverPricePerGram: number
+  prices: MetalPrices
 ): ZakatResult {
   // Convert gold holdings to currency
   const goldGrams = toGrams(formData.goldWeight, formData.goldUnit);
-  const pureGoldGrams = goldGrams * karatPurity(formData.goldKarat);
-  const goldValue = pureGoldGrams * goldPricePerGram;
+  const goldValue = goldGrams * goldPerGram(prices, formData.goldKarat);
 
   // Convert silver holdings to currency
   const silverGrams = toGrams(formData.silverWeight, formData.silverUnit);
-  const silverValue = silverGrams * silverPricePerGram;
+  const silverValue = silverGrams * silverPerGram(prices, formData.silverGrade ?? "traditional");
 
   // Cash & Savings
   const cashTotal = formData.cashOnHand + formData.bankSavings + formData.otherCashEquivalents;
@@ -59,8 +54,8 @@ export function calculateZakat(
   const netZakatableWealth = Math.max(0, totalAssets - totalDeductions);
 
   // Nisab Thresholds
-  const nisabThresholdGold = NISAB_GOLD_GRAMS * goldPricePerGram;
-  const nisabThresholdSilver = NISAB_SILVER_GRAMS * silverPricePerGram;
+  const nisabThresholdGold = NISAB_GOLD_GRAMS * prices.goldPricePerGram;
+  const nisabThresholdSilver = NISAB_SILVER_GRAMS * prices.silverPricePerGram;
 
   const activeNisab = formData.nisabBasis === "gold" ? nisabThresholdGold : nisabThresholdSilver;
 
@@ -78,7 +73,7 @@ export function calculateZakat(
   }
 
   // Zakat al-Fitr
-  const zakatAlFitr = formData.fitrIncluded ? formData.fitrMembers * FITR_AMOUNT_USD : 0;
+  const zakatAlFitr = formData.fitrIncluded ? formData.fitrMembers * (formData.fitrPerPerson || defaultFitr(prices.currency, prices.usdRate)) : 0;
 
   // Total Zakat Due
   const totalZakatDue = zakatAmount + agriculturalZakat + zakatAlFitr;

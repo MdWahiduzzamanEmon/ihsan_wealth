@@ -6,6 +6,7 @@ import { staggerContainer, staggerItem } from "@/lib/animations";
 import type { ZakatFormData } from "@/types/zakat";
 import type { TransLang } from "@/lib/islamic-content";
 import { t, biDesc } from "@/lib/form-translations";
+import { defaultFitr } from "@/lib/metals/prices";
 import { Heart, Users, BookOpen } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,11 +16,13 @@ interface FitrSettingsStepProps {
   formData: ZakatFormData;
   onChange: (updates: Partial<ZakatFormData>) => void;
   currencySymbol: string;
+  usdRate?: number;
   lang: TransLang;
 }
 
-export function FitrSettingsStep({ formData, onChange, currencySymbol, lang }: FitrSettingsStepProps) {
+export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, lang }: FitrSettingsStepProps) {
   const isLocal = lang !== "en";
+  const perPerson = formData.fitrPerPerson || defaultFitr(formData.currency, usdRate);
 
   const MADHABS = [
     { value: "hanafi" as const, label: "Hanafi", arabic: "حنفي", desc: "Most common in South Asia, Turkey", descLocal: isLocal ? t(lang, "hanafiDesc") : undefined },
@@ -57,7 +60,7 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, lang }: F
                 <strong>{isLocal ? t(lang, "includeFitr") : "Include Zakat al-Fitr in my calculation"}</strong>
                 <br />
                 <span className="text-xs text-rose-600">
-                  {isLocal ? biDesc(lang, "includeFitr_desc") : `Approximately ${currencySymbol}12 per person (1 Sa' ≈ 2.5-3kg of staple food)`}
+                  {t(lang, "includeFitr_desc")}
                 </span>
               </Label>
             </div>
@@ -87,10 +90,28 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, lang }: F
                   </p>
                 </div>
 
+                <div className="space-y-2">
+                  <Label htmlFor="fitrPerPerson" className="text-sm font-medium">
+                    {t(lang, "fitrAmount")} ({currencySymbol})
+                  </Label>
+                  <Input
+                    id="fitrPerPerson"
+                    type="number"
+                    min="1"
+                    value={formData.fitrPerPerson || ""}
+                    onChange={(e) => onChange({ fitrPerPerson: parseFloat(e.target.value) || 0 })}
+                    placeholder={String(defaultFitr(formData.currency, usdRate))}
+                    className="max-w-[200px]"
+                  />
+                  {formData.currency === "BDT" && (
+                    <p className="text-xs text-muted-foreground">{t(lang, "fitrBdNote")}</p>
+                  )}
+                </div>
+
                 <div className="rounded-lg bg-rose-50 border border-rose-200 p-3">
                   <p className="text-sm text-rose-800">
                     Fitr for <strong>{formData.fitrMembers}</strong> {formData.fitrMembers === 1 ? "person" : "people"}:
-                    {" "}<strong>{currencySymbol}{(formData.fitrMembers * 12).toLocaleString()}</strong>
+                    {" "}<strong>{currencySymbol}{(formData.fitrMembers * perPerson).toLocaleString()}</strong>
                   </p>
                 </div>
               </motion.div>

@@ -8,6 +8,9 @@ services:
         NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
         NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
     env_file: ../.env
+    environment:
+      BAJUS_RATES_FILE: /rates/bajus-rates.json
+    volumes: ["../rates:/rates:ro"]
     restart: unless-stopped
     init: true
     # Only this machine can reach it. The web server in front gives it HTTPS.

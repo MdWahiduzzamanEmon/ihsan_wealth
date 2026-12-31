@@ -4,6 +4,7 @@ import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useMetalPrices } from "@/hooks/use-metal-prices";
+import { withUserPrices } from "@/lib/metals/prices";
 import { useGeolocation } from "@/hooks/use-geolocation";
 import { calculateZakat } from "@/lib/zakat-calculator";
 import { COUNTRIES, TOTAL_STEPS, STEP_LABEL_KEYS } from "@/lib/constants";
@@ -36,7 +37,9 @@ export function CalculatorWizard() {
   const [direction, setDirection] = useState<"left" | "right">("right");
   const hasAutoSelected = useRef(false);
 
-  const { prices, loading: pricesLoading, error: pricesError, refetch } = useMetalPrices(formData.currency);
+  const { prices: published, loading: pricesLoading, error: pricesError, refetch } = useMetalPrices(formData.currency);
+  // Published prices, with the user's own in place of them where given.
+  const prices = useMemo(() => (published ? withUserPrices(published, formData) : null), [published, formData]);
   const { detectedCountry, detectedCurrency, loading: geoLoading } = useGeolocation();
 
   useEffect(() => {
@@ -74,7 +77,7 @@ export function CalculatorWizard() {
 
   const result: ZakatResult | null = useMemo(() => {
     if (!showResults || !prices) return null;
-    return calculateZakat(formData, prices.goldPricePerGram, prices.silverPricePerGram);
+    return calculateZakat(formData, prices);
   }, [showResults, formData, prices]);
 
   const totalSteps = TOTAL_STEPS;
@@ -185,7 +188,7 @@ export function CalculatorWizard() {
         <LoansDebtsStep formData={formData} onChange={handleChange} currencySymbol={currencySymbol} lang={lang} />
       )}
       {currentStep === 8 && (
-        <FitrSettingsStep formData={formData} onChange={handleChange} currencySymbol={currencySymbol} lang={lang} />
+        <FitrSettingsStep formData={formData} onChange={handleChange} currencySymbol={currencySymbol} usdRate={prices?.usdRate} lang={lang} />
       )}
     </>
   );

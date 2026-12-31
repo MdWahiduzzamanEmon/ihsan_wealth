@@ -2,7 +2,7 @@ import { tool } from "@langchain/core/tools";
 import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getLocalDateStr } from "@/lib/date-utils";
-import { GRAMS_PER_OUNCE, NISAB_GOLD_GRAMS, NISAB_SILVER_GRAMS } from "@/lib/constants";
+import { describePrices } from "@/lib/metals/prices";
 
 /**
  * Tool to fetch live gold/silver prices — available to all users (no auth needed).
@@ -17,23 +17,9 @@ export function createMetalPriceTool(baseUrl: string) {
         if (!res.ok) throw new Error("Failed to fetch");
         const data = await res.json();
 
-        const goldNisab = data.goldPricePerGram * NISAB_GOLD_GRAMS;
-        const silverNisab = data.silverPricePerGram * NISAB_SILVER_GRAMS;
-
-        return [
-          `Live Metal Prices (${data.currency}):`,
-          `  Gold: ${data.goldPricePerGram.toFixed(2)} per gram | ${data.goldPricePerOunce.toFixed(2)} per troy ounce`,
-          `  Silver: ${data.silverPricePerGram.toFixed(2)} per gram | ${data.silverPricePerOunce.toFixed(2)} per troy ounce`,
-          ``,
-          `Nisab Thresholds (${data.currency}):`,
-          `  Gold Nisab (${NISAB_GOLD_GRAMS}g): ${goldNisab.toFixed(2)}`,
-          `  Silver Nisab (${NISAB_SILVER_GRAMS}g): ${silverNisab.toFixed(2)}`,
-          ``,
-          `Source: ${data.live ? "Live market data" : "Estimated (offline fallback)"}`,
-          `Updated: ${data.timestamp}`,
-        ].join("\n");
+        return describePrices(data);
       } catch {
-        return `Unable to fetch live prices. Approximate nisab: Gold (87.48g) ≈ $7,400 USD, Silver (612.36g) ≈ $550 USD. Check the calculator for accurate local prices.`;
+        return "Prices could not be fetched. Do not guess a figure; ask the user to check the calculator.";
       }
     },
     {

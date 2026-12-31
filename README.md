@@ -160,7 +160,7 @@ src/
 | Route | Description |
 |---|---|
 | `POST /api/chat` | Streaming AI assistant (SSE) |
-| `GET /api/metals?currency=BDT` | Live gold & silver prices |
+| `GET /api/metals?currency=BDT` | Gold & silver prices (BAJUS for BDT, market price for others) |
 
 ---
 
@@ -184,6 +184,8 @@ ihsanwealth.dakway.com {
 	reverse_proxy 127.0.0.1:8791
 }
 ```
+
+**Gold and silver prices:** Bangladesh (BDT) uses the BAJUS rates; BAJUS does not serve its page to servers, so they are kept by hand. When they change, edit `/opt/ihsan/rates/bajus-rates.json` on the server (BDT per gram, and the date they were published); it is read on the next request, no build needed. Other currencies use the international market price, live.
 
 **Keeping Supabase awake:** a free project pauses after 7 days without activity. The deploy installs `/etc/cron.d/ihsan`, which reads one row every 6 hours and logs to `/var/log/ihsan-keepalive.log`. Each line should end with `200`.
 
