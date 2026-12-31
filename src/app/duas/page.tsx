@@ -6,6 +6,7 @@ import { useFavoriteDuas } from "@/hooks/use-favorite-duas";
 import { DUAS, type DuaCategory } from "@/lib/duas-data";
 import { DuaCard } from "@/components/duas/dua-card";
 import { DuasFilter } from "@/components/duas/duas-filter";
+import { Pager, usePaged } from "@/components/ui/custom/pager";
 import { staggerContainer } from "@/lib/animations";
 import {
   getLangFromCountry,
@@ -60,6 +61,7 @@ export default function DuasPage() {
 
     return result;
   }, [activeCategory, showFavorites, searchQuery, favoriteDuas]);
+  const { page, pages, go, shown } = usePaged(filteredDuas, 10, `${activeCategory}-${showFavorites}-${searchQuery}`);
 
   const isRtl = lang === "ar" || lang === "ur";
 
@@ -81,7 +83,7 @@ export default function DuasPage() {
             <h1 className="text-3xl font-bold text-emerald-900 mb-1">
               {t.pageTitle}
             </h1>
-            <p className="font-arabic text-xl text-amber-600/70 mb-2" dir="rtl">
+            <p className="font-arabic text-xl text-amber-700 mb-2" dir="rtl">
               مجموعة الأدعية
             </p>
             <p className="text-sm text-gray-500 max-w-lg mx-auto">
@@ -104,7 +106,7 @@ export default function DuasPage() {
           </div>
 
           {/* Results count */}
-          <p className="text-xs text-gray-400 mb-4">
+          <p id="duas-list" className="scroll-mt-20 text-xs text-gray-500 mb-4">
             {t.showing} {filteredDuas.length} {t.of} {DUAS.length} {t.duas}
           </p>
 
@@ -115,9 +117,9 @@ export default function DuasPage() {
               variants={staggerContainer}
               initial="initial"
               animate="animate"
-              key={`${activeCategory}-${showFavorites}-${searchQuery}`}
+              key={`${activeCategory}-${showFavorites}-${searchQuery}-${page}`}
             >
-              {filteredDuas.map((dua) => (
+              {shown.map((dua) => (
                 <DuaCard
                   key={dua.id}
                   dua={dua}
@@ -132,11 +134,12 @@ export default function DuasPage() {
               <p className="font-arabic text-4xl text-emerald-200 mb-3">
                 {lang === "ar" ? "لا نتائج" : t.noResultsTitle}
               </p>
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-500 text-sm">
                 {showFavorites ? t.noFavorites : t.noSearchResults}
               </p>
             </div>
           )}
+          <Pager page={page} pages={pages} go={go} topId="duas-list" />
         </div>
       </main>
 

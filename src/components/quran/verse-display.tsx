@@ -235,14 +235,14 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white text-xs font-bold shadow-sm">
           {verse.verse_number}
         </span>
-        <span className="text-[11px] text-gray-400">{verse.verse_key}</span>
+        <span className="text-[11px] text-gray-500">{verse.verse_key}</span>
         {onPlayVerse && (
           <button
             onClick={() => onPlayVerse(verse.verse_number)}
             className={`ml-auto rounded-full p-2 transition-all ${
               isCurrentlyPlaying
-                ? "text-emerald-600 bg-emerald-100 shadow-sm"
-                : "text-gray-400 hover:text-emerald-600 hover:bg-emerald-50"
+                ? "text-emerald-700 bg-emerald-100 shadow-sm"
+                : "text-gray-500 hover:text-emerald-700 hover:bg-emerald-50"
             }`}
             aria-label={isCurrentlyPlaying ? t.pause : t.play}
             title={isCurrentlyPlaying ? t.pause : t.play}
@@ -309,7 +309,7 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }
                       {t.tafsir}
                     </span>
                     {hasMaududiFootnotes && (
-                      <span className="text-[10px] text-amber-600/70 ml-1">
+                      <span className="text-[10px] text-amber-700 ml-1">
                         — Tafhimul Quran
                       </span>
                     )}

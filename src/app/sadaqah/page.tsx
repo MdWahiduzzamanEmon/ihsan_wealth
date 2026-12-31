@@ -42,9 +42,9 @@ export default function SadaqahPage() {
               </Link>
             </div>
             <h1 className="text-3xl font-bold text-emerald-800 flex items-center gap-3">
-              <Heart className="h-8 w-8 text-emerald-600" />
+              <Heart className="h-8 w-8 text-emerald-700" />
               {t.title}
-              <span className="font-arabic text-xl text-emerald-600/50">متتبع الصدقات</span>
+              <span className="font-arabic text-xl text-emerald-700">متتبع الصدقات</span>
             </h1>
             <p className="text-muted-foreground mt-1">
               {t.subtitle}
@@ -93,7 +93,7 @@ export default function SadaqahPage() {
               className="text-center py-16"
             >
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 mb-4">
-                <LogIn className="h-8 w-8 text-emerald-600" />
+                <LogIn className="h-8 w-8 text-emerald-700" />
               </div>
               <h2 className="text-xl font-bold text-gray-900 mb-2">{t.signInTitle}</h2>
               <p className="text-sm text-gray-500 max-w-md mx-auto mb-6">
@@ -101,7 +101,7 @@ export default function SadaqahPage() {
               </p>
               <div className="flex items-center justify-center gap-3">
                 <Link href="/auth/login">
-                  <Button className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2">
+                  <Button className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2">
                     <LogIn className="h-4 w-4" />
                     {t.signIn}
                   </Button>
@@ -132,7 +132,7 @@ export default function SadaqahPage() {
                   initial="initial"
                   animate="animate"
                 >
-                  <p className="font-arabic text-lg text-amber-600/60 mb-1">
+                  <p className="font-arabic text-lg text-amber-700 mb-1">
                     مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ
                   </p>
                   <p className="text-sm text-muted-foreground">

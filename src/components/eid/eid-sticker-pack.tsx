@@ -202,8 +202,8 @@ export function EidStickerPack({ lang, trackAction }: EidStickerPackProps) {
                 onClick={() => handleDownload(sticker)}
                 className={`flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-medium transition-all ${
                   downloadedId === sticker.id
-                    ? "bg-emerald-100 text-emerald-600"
-                    : "bg-gray-100 text-gray-500 hover:bg-emerald-50 hover:text-emerald-600"
+                    ? "bg-emerald-100 text-emerald-700"
+                    : "bg-gray-100 text-gray-500 hover:bg-emerald-50 hover:text-emerald-700"
                 }`}
               >
                 {downloadedId === sticker.id ? <Check className="h-3 w-3" /> : <Download className="h-3 w-3" />}

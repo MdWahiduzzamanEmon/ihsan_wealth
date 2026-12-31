@@ -1,5 +1,6 @@
 "use client";
 
+import { Pager, usePaged } from "@/components/ui/custom/pager";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, BookOpen, Star, Volume2, Loader2 } from "lucide-react";
@@ -34,6 +35,7 @@ const PAGE_TEXTS: Record<TransLang, {
   id: { title: "99 Nama Allah", subtitle: "أسماء الله الحسنى — Nama-Nama Terindah", searchPlaceholder: "Cari berdasarkan nama atau makna...", meaning: "Makna", noResults: "Tidak ada nama yang cocok dengan pencarian Anda.", quranRef: "Referensi Al-Quran" },
 };
 
+const PAGE_SIZE = 25;
 const NAME_WORDS = ASMA_UL_HUSNA.map((n) => n.arabic);
 
 export default function NinetyNineNamesPage() {
@@ -50,12 +52,6 @@ export default function NinetyNineNamesPage() {
   const recited = ASMA_UL_HUSNA[recital.index];
   useFloatingOffset(true, "9rem");
 
-  // Keep the name being said on screen.
-  useEffect(() => {
-    if (!recital.playing) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(`name-${recited.id}`)?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
-  }, [recital.playing, recited.id]);
 
   /** A tap on one name takes over from the list. */
   const sayOne = (arabic: string) => {
@@ -88,6 +84,23 @@ export default function NinetyNineNamesPage() {
         );
       })
     : ASMA_UL_HUSNA;
+  const { page, pages, go, shown } = usePaged(filtered, PAGE_SIZE, search);
+  const pageOf = (id: number) => Math.ceil(id / PAGE_SIZE);
+
+  // The recital and a link to one name turn to the page it is on.
+  const wanted = recital.playing ? recited.id : highlightId;
+  const [turnedTo, setTurnedTo] = useState<number | null>(null);
+  if (wanted !== turnedTo) {
+    setTurnedTo(wanted);
+    if (wanted && !search) go(pageOf(wanted));
+  }
+
+  // Keep the name being said on screen.
+  useEffect(() => {
+    if (!recital.playing) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(`name-${recited.id}`)?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+  }, [recital.playing, recited.id, page]);
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20" dir={isRTL ? "rtl" : undefined}>
@@ -102,7 +115,7 @@ export default function NinetyNineNamesPage() {
           className="mx-auto max-w-5xl px-4 pt-6 pb-4 text-center"
         >
           <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 mb-3">
-            <Star className="h-3 w-3 text-emerald-600" />
+            <Star className="h-3 w-3 text-emerald-700" />
             <span className="font-arabic text-emerald-700 text-xs">أسماء الله الحسنى</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">{t.title}</h1>
@@ -112,13 +125,13 @@ export default function NinetyNineNamesPage() {
         {/* Search */}
         <div className="mx-auto max-w-5xl px-4 mb-6">
           <div className="relative max-w-md mx-auto">
-            <Search className={`absolute top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 ${isRTL ? "right-3" : "left-3"}`} />
+            <Search className={`absolute top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 ${isRTL ? "right-3" : "left-3"}`} />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className={`w-full rounded-xl border border-gray-200 bg-white py-2.5 text-sm text-gray-700 placeholder:text-gray-400 focus:border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-100 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"}`}
+              className={`w-full rounded-xl border border-gray-200 bg-white py-2.5 text-sm text-gray-700 placeholder:text-gray-500 focus:border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-100 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"}`}
             />
           </div>
         </div>
@@ -138,17 +151,18 @@ export default function NinetyNineNamesPage() {
         </div>
 
         {/* Names Grid */}
-        <div className="mx-auto max-w-5xl px-4 pb-8">
+        <div id="names-list" className="mx-auto max-w-5xl scroll-mt-20 px-4 pb-8">
           {filtered.length === 0 ? (
-            <p className="text-center text-sm text-gray-400 py-12">{t.noResults}</p>
+            <p className="text-center text-sm text-gray-500 py-12">{t.noResults}</p>
           ) : (
             <motion.div
+              key={page}
               variants={staggerContainer}
               initial="initial"
               animate="animate"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
             >
-              {filtered.map((name) => {
+              {shown.map((name) => {
                 const isActive = current === name.arabic || (recital.playing && recited.id === name.id);
                 const isLoading = current === name.arabic && loading;
                 const isSpeaking = current === name.arabic && speaking;
@@ -169,7 +183,7 @@ export default function NinetyNineNamesPage() {
                   <div className="flex items-start gap-3">
                     {/* Number badge */}
                     <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold border transition-colors ${
-                      isActive ? "bg-emerald-600 text-white border-emerald-600" : "bg-emerald-50 text-emerald-700 border-emerald-100"
+                      isActive ? "bg-emerald-700 text-white border-emerald-600" : "bg-emerald-50 text-emerald-700 border-emerald-100"
                     }`}>
                       {name.id}
                     </div>
@@ -188,7 +202,7 @@ export default function NinetyNineNamesPage() {
                           {isLoading ? (
                             <Loader2 className="h-3.5 w-3.5 text-emerald-500 animate-spin" />
                           ) : (
-                            <Volume2 className={`h-3.5 w-3.5 transition-all ${isSpeaking ? "text-emerald-600 opacity-100" : "text-emerald-500 opacity-60 group-hover:opacity-100"}`} />
+                            <Volume2 className={`h-3.5 w-3.5 transition-all ${isSpeaking ? "text-emerald-700 opacity-100" : "text-emerald-500 opacity-60 group-hover:opacity-100"}`} />
                           )}
                         </button>
                       </div>
@@ -210,7 +224,7 @@ export default function NinetyNineNamesPage() {
 
                       {/* Quran reference */}
                       {name.quranReference && (
-                        <div className="mt-2 inline-flex items-center gap-1 text-[10px] text-emerald-600 bg-emerald-50 rounded-full px-2 py-0.5">
+                        <div className="mt-2 inline-flex items-center gap-1 text-[10px] text-emerald-700 bg-emerald-50 rounded-full px-2 py-0.5">
                           <BookOpen className="h-2.5 w-2.5" />
                           <span>{t.quranRef}: {name.quranReference}</span>
                         </div>
@@ -222,6 +236,7 @@ export default function NinetyNineNamesPage() {
               })}
             </motion.div>
           )}
+          <Pager page={page} pages={pages} go={go} topId="names-list" />
           <RecitalBar
             recital={{ ...recital, play: () => { setSearch(""); recital.play(); } }}
             total={ASMA_UL_HUSNA.length}

@@ -103,7 +103,7 @@ export function TasbihCounter({ lang, onSessionComplete }: TasbihCounterProps) {
               <p className="text-xs text-gray-500">{selectedPreset.translations[lang]}</p>
             </div>
           </div>
-          {showPresets ? <ChevronUp className="h-4 w-4 text-gray-400" /> : <ChevronDown className="h-4 w-4 text-gray-400" />}
+          {showPresets ? <ChevronUp className="h-4 w-4 text-gray-500" /> : <ChevronDown className="h-4 w-4 text-gray-500" />}
         </button>
 
         <AnimatePresence>
@@ -134,7 +134,7 @@ export function TasbihCounter({ lang, onSessionComplete }: TasbihCounterProps) {
                         {preset.translations[lang]}
                       </p>
                     </div>
-                    <span className="text-xs text-gray-400 shrink-0">{preset.defaultTarget}x</span>
+                    <span className="text-xs text-gray-500 shrink-0">{preset.defaultTarget}x</span>
                   </button>
                 ))}
               </div>
@@ -185,9 +185,9 @@ export function TasbihCounter({ lang, onSessionComplete }: TasbihCounterProps) {
                   className="flex flex-col items-center gap-2"
                 >
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-                    <Check className="h-8 w-8 text-emerald-600" />
+                    <Check className="h-8 w-8 text-emerald-700" />
                   </div>
-                  <p className="text-sm font-medium text-emerald-600">{t.completed}</p>
+                  <p className="text-sm font-medium text-emerald-700">{t.completed}</p>
                 </motion.div>
               ) : (
                 <motion.div
@@ -197,8 +197,8 @@ export function TasbihCounter({ lang, onSessionComplete }: TasbihCounterProps) {
                   transition={{ duration: 0.15 }}
                 >
                   <span className="text-5xl font-bold text-gray-800 tabular-nums">{count}</span>
-                  <span className="text-sm text-gray-400 mt-1">/ {target}</span>
-                  <span className="text-xs text-gray-400 mt-2">{t.tapToCount}</span>
+                  <span className="text-sm text-gray-500 mt-1">/ {target}</span>
+                  <span className="text-xs text-gray-500 mt-2">{t.tapToCount}</span>
                 </motion.div>
               )}
             </AnimatePresence>

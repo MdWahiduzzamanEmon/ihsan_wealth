@@ -101,12 +101,12 @@ export function InvestmentsStep({ formData, onChange, currencySymbol, lang }: In
                 id="retirementAccessible"
                 checked={formData.retirementAccessible}
                 onChange={(e) => onChange({ retirementAccessible: e.target.checked })}
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                className="mt-1 h-4 w-4 rounded border-gray-300 text-emerald-700 focus:ring-emerald-500"
               />
               <Label htmlFor="retirementAccessible" className="text-sm text-amber-800 cursor-pointer">
                 <strong>{isLocal ? t(lang, "canWithdraw") : "I can withdraw from this fund"}</strong>
                 <br />
-                <span className="text-xs text-amber-600">
+                <span className="text-xs text-amber-700">
                   {isLocal ? biDesc(lang, "canWithdraw_desc") : "If you can access these funds (with or without penalty), they are zakatable. If locked until retirement age, most scholars say Zakat is deferred."}
                 </span>
               </Label>

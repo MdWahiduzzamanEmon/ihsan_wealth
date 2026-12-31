@@ -49,7 +49,7 @@ export default function QuranPage() {
               <BookOpenText className="h-6 w-6 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-emerald-900 mb-1">{t.pageTitle}</h1>
-            <p className="font-arabic text-lg text-amber-600/70 mb-1.5" dir="rtl">
+            <p className="font-arabic text-lg text-amber-700 mb-1.5" dir="rtl">
               القرآن الكريم
             </p>
             <p className="text-sm text-gray-500 max-w-lg mx-auto">{t.subtitle}</p>
@@ -57,13 +57,13 @@ export default function QuranPage() {
 
           {/* Search */}
           <div className="relative max-w-md mx-auto mb-6">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="w-full rounded-xl border border-emerald-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-700 placeholder:text-gray-400 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-100 transition-all"
+              className="w-full rounded-xl border border-emerald-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-700 placeholder:text-gray-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-100 transition-all"
             />
           </div>
 
@@ -89,7 +89,7 @@ export default function QuranPage() {
           {!loading && filteredChapters.length === 0 && (
             <div className="text-center py-16">
               <p className="font-arabic text-4xl text-emerald-200 mb-3">لا نتائج</p>
-              <p className="text-gray-400 text-sm">{t.noResults}</p>
+              <p className="text-gray-500 text-sm">{t.noResults}</p>
             </div>
           )}
         </div>

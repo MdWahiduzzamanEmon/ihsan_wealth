@@ -83,7 +83,7 @@ export function Leaderboard({ t, lang }: LeaderboardProps) {
               }`}
             >
               <Icon className="h-3 w-3" />
-              <span className="hidden sm:inline">{t[cat.labelKey] as string}</span>
+              <span className="sr-only sm:not-sr-only">{t[cat.labelKey] as string}</span>
             </button>
           );
         })}
@@ -106,7 +106,7 @@ export function Leaderboard({ t, lang }: LeaderboardProps) {
         <ListSkeleton rows={5} />
       ) : ranking.length === 0 ? (
         <div className="text-center py-8">
-          <p className="text-gray-400 text-sm">{t.noData}</p>
+          <p className="text-gray-500 text-sm">{t.noData}</p>
         </div>
       ) : (
         <motion.div
@@ -134,7 +134,7 @@ export function Leaderboard({ t, lang }: LeaderboardProps) {
                   {i < 3 ? (
                     <span className="text-lg">{MEDALS[i]}</span>
                   ) : (
-                    <span className="text-sm font-bold text-gray-400">#{i + 1}</span>
+                    <span className="text-sm font-bold text-gray-500">#{i + 1}</span>
                   )}
                 </div>
 
@@ -148,7 +148,7 @@ export function Leaderboard({ t, lang }: LeaderboardProps) {
                 {/* Score */}
                 <div className="text-right shrink-0">
                   <span className="text-lg font-bold text-emerald-700">{value}</span>
-                  <span className="text-[10px] text-gray-400 ml-1">{catConfig.unit}</span>
+                  <span className="text-[10px] text-gray-500 ml-1">{catConfig.unit}</span>
                 </div>
               </motion.div>
             );

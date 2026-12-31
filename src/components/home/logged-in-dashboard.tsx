@@ -166,7 +166,7 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
                   className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/15 px-2.5 py-1.5 text-[10px] font-medium text-white transition-colors"
                 >
                   <Calculator className="h-3 w-3" />
-                  <span className="hidden sm:inline">{t.continueCalc}</span>
+                  <span className="sr-only sm:not-sr-only">{t.continueCalc}</span>
                   <ChevronRight className="h-2.5 w-2.5 sm:hidden" />
                 </Link>
               )}
@@ -175,7 +175,7 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
                 className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 px-2.5 py-1.5 text-[10px] font-medium text-amber-300 transition-colors"
               >
                 <BookOpen className="h-3 w-3" />
-                <span className="hidden sm:inline">{t.exploreDuas}</span>
+                <span className="sr-only sm:not-sr-only">{t.exploreDuas}</span>
               </Link>
             </div>
           </div>
@@ -188,21 +188,21 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
               <Flame className="h-3.5 w-3.5 text-orange-500" />
               {figure(stats.currentStreak)}
             </div>
-            <span className="text-[9px] text-gray-400 text-center">{t.prayerStreak}</span>
+            <span className="text-[9px] text-gray-500 text-center">{t.prayerStreak}</span>
           </div>
           <div className="flex flex-col items-center py-3 px-2">
             <div className="flex items-center gap-1 mb-0.5">
               <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
               {figure(`${stats.completionRate}%`)}
             </div>
-            <span className="text-[9px] text-gray-400 text-center">{t.completionRate}</span>
+            <span className="text-[9px] text-gray-500 text-center">{t.completionRate}</span>
           </div>
           <div className="flex flex-col items-center py-3 px-2">
             <div className="flex items-center gap-1 mb-0.5">
               <Star className="h-3.5 w-3.5 text-amber-500" />
               {figure(stats.totalFardPrayed)}
             </div>
-            <span className="text-[9px] text-gray-400 text-center">{t.daysTracked}</span>
+            <span className="text-[9px] text-gray-500 text-center">{t.daysTracked}</span>
           </div>
         </motion.div>
         {tracker.loadFailed && <p role="alert" className="border-t border-gray-100 px-3 py-2 text-center text-xs text-red-700">{ACTION_TEXTS[lang].loadFailed}</p>}

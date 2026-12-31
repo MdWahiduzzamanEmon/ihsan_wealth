@@ -114,9 +114,9 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
 
             {result.isAboveNisab ? (
               <div className="relative">
-                <p className="font-arabic text-xl text-emerald-600/60 mb-2">الزكاة واجبة عليك</p>
+                <p className="font-arabic text-xl text-emerald-700 mb-2">الزكاة واجبة عليك</p>
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-1.5">
-                  <CheckCircle className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle className="h-4 w-4 text-emerald-700" />
                   <span className="text-sm font-medium text-emerald-700">{texts.zakatObligatory}</span>
                 </div>
                 <p className="text-sm text-muted-foreground mb-2">{texts.yourZakatAmount}</p>
@@ -124,14 +124,14 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                   <AnimatedCounter value={result.zakatAmount} prefix={getCurrencyPrefix(currency)} decimals={2} />
                 </div>
 
-                <p className="mt-4 font-arabic text-base text-amber-600/70" dir="rtl">
+                <p className="mt-4 font-arabic text-base text-amber-700" dir="rtl">
                   تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground italic">{texts.mayAllahAccept}</p>
               </div>
             ) : (
               <>
-                <p className="font-arabic text-xl text-gray-400 mb-2">الحمد لله</p>
+                <p className="font-arabic text-xl text-gray-500 mb-2">الحمد لله</p>
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-1.5">
                   <XCircle className="h-4 w-4 text-gray-500" />
                   <span className="text-sm font-medium text-gray-600">{texts.belowNisab}</span>
@@ -355,7 +355,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 8 Categories of Zakat Recipients
-                <span className="font-arabic text-sm text-emerald-600/50">مصارف الزكاة</span>
+                <span className="font-arabic text-sm text-emerald-700">مصارف الزكاة</span>
               </CardTitle>
               <p className="text-xs text-muted-foreground">
                 Surah At-Tawbah 9:60 &mdash; &quot;Zakah expenditures are only for the poor and for the needy and for those employed for it and for bringing hearts together and for freeing captives and for those in debt and for the cause of Allah and for the traveler...&quot;
@@ -389,7 +389,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
             onClick={handleSave}
             disabled={saving || saved}
             className={saved
-              ? "gap-2 bg-emerald-600 hover:bg-emerald-700"
+              ? "gap-2 bg-emerald-700 hover:bg-emerald-800"
               : "gap-2 bg-blue-600 hover:bg-blue-700"
             }
           >

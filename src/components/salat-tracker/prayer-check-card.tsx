@@ -85,13 +85,13 @@ export function PrayerCheckCard({
               {displayName}
             </span>
             {!compact && arabicName && (
-              <span className="font-arabic text-[10px] text-gray-300 hidden sm:inline" dir="rtl">
+              <span className="font-arabic text-[10px] text-gray-300 sr-only sm:not-sr-only" dir="rtl">
                 {arabicName}
               </span>
             )}
           </div>
           {prayerTime && (
-            <p className="text-[10px] text-gray-400 mt-0.5 font-medium">{prayerTime}</p>
+            <p className="text-[10px] text-gray-500 mt-0.5 font-medium">{prayerTime}</p>
           )}
         </div>
 
@@ -102,11 +102,11 @@ export function PrayerCheckCard({
             className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-semibold transition-all active:scale-95 ${
               status === "prayed"
                 ? "bg-emerald-500 text-white shadow-sm shadow-emerald-500/25"
-                : "bg-gray-50 border border-gray-200 text-gray-400 hover:border-emerald-300 hover:text-emerald-600 hover:bg-emerald-50"
+                : "bg-gray-50 border border-gray-200 text-gray-500 hover:border-emerald-300 hover:text-emerald-700 hover:bg-emerald-50"
             }`}
           >
             <Check className="h-3 w-3" />
-            <span className="hidden sm:inline">{t.prayed}</span>
+            <span className="sr-only sm:not-sr-only">{t.prayed}</span>
           </button>
 
           <button
@@ -114,11 +114,11 @@ export function PrayerCheckCard({
             className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-semibold transition-all active:scale-95 ${
               status === "late"
                 ? "bg-amber-500 text-white shadow-sm shadow-amber-500/25"
-                : "bg-gray-50 border border-gray-200 text-gray-400 hover:border-amber-300 hover:text-amber-600 hover:bg-amber-50"
+                : "bg-gray-50 border border-gray-200 text-gray-500 hover:border-amber-300 hover:text-amber-700 hover:bg-amber-50"
             }`}
           >
             <Clock className="h-3 w-3" />
-            <span className="hidden sm:inline">{t.late}</span>
+            <span className="sr-only sm:not-sr-only">{t.late}</span>
           </button>
 
           <button
@@ -126,11 +126,11 @@ export function PrayerCheckCard({
             className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-semibold transition-all active:scale-95 ${
               status === "missed"
                 ? "bg-red-500 text-white shadow-sm shadow-red-500/25"
-                : "bg-gray-50 border border-gray-200 text-gray-400 hover:border-red-300 hover:text-red-600 hover:bg-red-50"
+                : "bg-gray-50 border border-gray-200 text-gray-500 hover:border-red-300 hover:text-red-600 hover:bg-red-50"
             }`}
           >
             <X className="h-3 w-3" />
-            <span className="hidden sm:inline">{t.missed}</span>
+            <span className="sr-only sm:not-sr-only">{t.missed}</span>
           </button>
         </div>
 
@@ -142,12 +142,12 @@ export function PrayerCheckCard({
               title={t.inJamaah}
               className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-semibold transition-all active:scale-95 ${
                 inJamaah
-                  ? "bg-emerald-600 text-white shadow-sm shadow-emerald-600/25"
-                  : "bg-gray-50 border border-gray-200 text-gray-400 hover:border-emerald-300 hover:text-emerald-600"
+                  ? "bg-emerald-700 text-white shadow-sm shadow-emerald-600/25"
+                  : "bg-gray-50 border border-gray-200 text-gray-500 hover:border-emerald-300 hover:text-emerald-700"
               }`}
             >
               <Users className="h-3 w-3" />
-              <span className="hidden sm:inline">{t.jamaah}</span>
+              <span className="sr-only sm:not-sr-only">{t.jamaah}</span>
             </button>
           )}
 

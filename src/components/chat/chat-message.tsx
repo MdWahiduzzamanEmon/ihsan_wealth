@@ -37,7 +37,7 @@ function ChatMessageInner({ message, isStreaming }: ChatMessageProps) {
       <div
         className={`min-w-0 max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed overflow-x-auto ${
           isUser
-            ? "bg-emerald-600 text-white rounded-tr-sm"
+            ? "bg-emerald-700 text-white rounded-tr-sm"
             : "bg-gray-50 text-gray-800 rounded-tl-sm border border-gray-200/80"
         }`}
       >
@@ -123,7 +123,7 @@ function ChatMessageInner({ message, isStreaming }: ChatMessageProps) {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-emerald-600 underline decoration-emerald-300 hover:text-emerald-800 hover:decoration-emerald-500 transition-colors"
+                      className="text-emerald-700 underline decoration-emerald-300 hover:text-emerald-800 hover:decoration-emerald-500 transition-colors"
                     >
                       {children}
                     </a>

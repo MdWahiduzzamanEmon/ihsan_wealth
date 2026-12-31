@@ -52,7 +52,7 @@ export function PrayerCard({ prayer, lang, isRtl }: PrayerCardProps) {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-lg font-bold text-emerald-900">{prayer.name[lang]}</h3>
-              <span className="font-arabic text-sm text-emerald-600/70">{prayer.arabicName}</span>
+              <span className="font-arabic text-sm text-emerald-700">{prayer.arabicName}</span>
             </div>
             <div className="flex flex-wrap gap-3 mt-1.5">
               <span className="inline-flex items-center gap-1 text-xs text-gray-500">
@@ -86,7 +86,7 @@ export function PrayerCard({ prayer, lang, isRtl }: PrayerCardProps) {
           {prayer.specialNotes?.[lang] && (
             <div className="mx-5 mb-5 sm:mx-6 rounded-xl bg-amber-50 border border-amber-200/60 p-4">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                <AlertCircle className="h-4 w-4 text-amber-700 mt-0.5 shrink-0" />
                 <div>
                   <h4 className="text-sm font-semibold text-amber-800">{HOW_TO_PRAY_TEXTS.notes[lang]}</h4>
                   <p className="text-xs text-amber-700/80 mt-1 leading-relaxed">{prayer.specialNotes[lang]}</p>

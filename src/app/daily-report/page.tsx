@@ -167,7 +167,7 @@ export default function DailyReportPage() {
                   <div key={f.key} className="flex flex-col justify-between gap-2 rounded-xl border border-gray-200 bg-white p-3">
                     <label htmlFor={id} className="text-sm font-medium text-gray-800">{t.fields[f.key][0]}</label>
                     {f.kind === "check" ? (
-                      <button id={id} type="button" aria-pressed={Boolean(values[f.key])} onClick={() => setValue(f.key, values[f.key] ? 0 : 1)} className={cn("flex h-11 items-center justify-center rounded-lg border", values[f.key] ? "border-emerald-700 bg-emerald-700 text-white" : "border-gray-300 text-gray-400")}>
+                      <button id={id} type="button" aria-pressed={Boolean(values[f.key])} onClick={() => setValue(f.key, values[f.key] ? 0 : 1)} className={cn("flex h-11 items-center justify-center rounded-lg border", values[f.key] ? "border-emerald-700 bg-emerald-700 text-white" : "border-gray-300 text-gray-500")}>
                         <Check className="h-5 w-5" aria-hidden />
                       </button>
                     ) : (

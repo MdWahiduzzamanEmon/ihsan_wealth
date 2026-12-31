@@ -126,7 +126,7 @@ export function CalculatorWizard() {
         animate="animate"
       >
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent" />
-        <p className="font-arabic text-lg text-emerald-600/50">جاري التحميل...</p>
+        <p className="font-arabic text-lg text-emerald-700">جاري التحميل...</p>
         <p className="text-xs text-muted-foreground">Loading your data...</p>
       </motion.div>
     );
@@ -238,7 +238,7 @@ export function CalculatorWizard() {
             <Button
               onClick={handleNext}
               disabled={!prices}
-              className="gap-2 bg-emerald-600 hover:bg-emerald-700"
+              className="gap-2 bg-emerald-700 hover:bg-emerald-800"
             >
               <Calculator className="h-4 w-4" />
               {lang !== "en" ? t(lang, "calculateZakat") : "Calculate Zakat"}
@@ -246,7 +246,7 @@ export function CalculatorWizard() {
           ) : (
             <Button
               onClick={handleNext}
-              className="gap-2 bg-emerald-600 hover:bg-emerald-700"
+              className="gap-2 bg-emerald-700 hover:bg-emerald-800"
             >
               {lang !== "en" ? t(lang, "next") : "Next"}
               <ChevronRight className="h-4 w-4" />

@@ -58,7 +58,7 @@ export function ConfirmDialog({
 
   const colors = variant === "danger"
     ? { icon: "bg-red-100 text-red-600", btn: "bg-red-600 hover:bg-red-700" }
-    : { icon: "bg-amber-100 text-amber-600", btn: "bg-amber-600 hover:bg-amber-700" };
+    : { icon: "bg-amber-100 text-amber-700", btn: "bg-amber-600 hover:bg-amber-700" };
 
   return (
     <AnimatePresence>

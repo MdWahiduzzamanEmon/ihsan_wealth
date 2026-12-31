@@ -166,13 +166,13 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
       <div className="text-center py-12" dir={isRTL ? "rtl" : "ltr"}>
         <div className="mx-auto max-w-sm bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
           <div className="h-14 w-14 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
-            <LogIn className="h-6 w-6 text-emerald-600" />
+            <LogIn className="h-6 w-6 text-emerald-700" />
           </div>
           <h3 className="text-lg font-bold text-gray-800 mb-2">{lt.title}</h3>
           <p className="text-sm text-gray-500 mb-6">{lt.desc}</p>
           <div className="flex gap-3">
             <Link href="/auth/login" className="flex-1">
-              <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl">{lt.login}</Button>
+              <Button className="w-full bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl">{lt.login}</Button>
             </Link>
             <Link href="/auth/register" className="flex-1">
               <Button variant="outline" className="w-full rounded-xl border-emerald-300 text-emerald-700">{lt.register}</Button>
@@ -207,7 +207,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
               exit={{ opacity: 0, x: -20 }}
               className="flex items-center gap-2"
             >
-              <span className="text-xs text-gray-400 w-5 shrink-0">{i + 1}</span>
+              <span className="text-xs text-gray-500 w-5 shrink-0">{i + 1}</span>
               <input
                 type="text"
                 value={entry.name}
@@ -243,7 +243,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
       <Button
         onClick={addEntry}
         variant="outline"
-        className="w-full rounded-xl gap-2 border-dashed border-emerald-300 text-emerald-600 hover:bg-emerald-50 mb-6"
+        className="w-full rounded-xl gap-2 border-dashed border-emerald-300 text-emerald-700 hover:bg-emerald-50 mb-6"
       >
         <Plus className="h-4 w-4" />
         {t.addRelative}
@@ -269,7 +269,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
 
       {total > 0 && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-center gap-3 mt-4">
-          <Button onClick={handleDownload} disabled={downloading} className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 rounded-xl">
+          <Button onClick={handleDownload} disabled={downloading} className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2 rounded-xl">
             {downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
             {t.shareResult}
           </Button>

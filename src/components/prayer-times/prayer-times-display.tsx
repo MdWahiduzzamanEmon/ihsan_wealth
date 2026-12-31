@@ -105,7 +105,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
         )}
 
         {error && (
-          <p className="text-center text-xs text-amber-600 bg-amber-50 rounded-lg px-3 py-1.5">
+          <p className="text-center text-xs text-amber-700 bg-amber-50 rounded-lg px-3 py-1.5">
             {error}
           </p>
         )}
@@ -167,7 +167,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
           <span>{t.method}</span>
         </div>
         <Select value={method} onValueChange={(v) => v && setMethod(v)}>
-          <SelectTrigger className="h-8 text-xs min-w-[180px]">
+          <SelectTrigger aria-label={t.method} className="h-8 text-xs min-w-[180px]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -189,7 +189,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
             onClick={() => setAsrJuristic("standard")}
             className={`px-3 py-1.5 transition-colors ${
               asrJuristic === "standard"
-                ? "bg-emerald-600 text-white"
+                ? "bg-emerald-700 text-white"
                 : "bg-white text-gray-600 hover:bg-gray-50"
             }`}
           >
@@ -201,7 +201,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
             onClick={() => setAsrJuristic("hanafi")}
             className={`px-3 py-1.5 transition-colors ${
               asrJuristic === "hanafi"
-                ? "bg-emerald-600 text-white"
+                ? "bg-emerald-700 text-white"
                 : "bg-white text-gray-600 hover:bg-gray-50"
             }`}
           >

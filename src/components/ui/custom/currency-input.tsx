@@ -74,12 +74,12 @@ export function CurrencyInput({
       <Label htmlFor={id} className="flex items-center gap-2 text-sm font-medium text-gray-700">
         {Icon && (
           <span className={`flex h-5 w-5 items-center justify-center rounded-md ${hasValue ? "bg-emerald-100" : "bg-gray-100"} transition-colors`}>
-            <Icon className={`h-3.5 w-3.5 ${hasValue ? "text-emerald-600" : "text-gray-400"} transition-colors`} />
+            <Icon className={`h-3.5 w-3.5 ${hasValue ? "text-emerald-700" : "text-gray-500"} transition-colors`} />
           </span>
         )}
         <span>{label}</span>
         {labelLocal && (
-          <span className="text-xs font-normal text-emerald-600/60">{labelLocal}</span>
+          <span className="text-xs font-normal text-emerald-700">{labelLocal}</span>
         )}
       </Label>
 
@@ -97,7 +97,7 @@ export function CurrencyInput({
         {/* Currency symbol */}
         <span className={`
           flex-shrink-0 pl-4 pr-1 text-sm font-semibold select-none
-          ${isFocused ? "text-emerald-600" : hasValue ? "text-emerald-500" : "text-gray-400"}
+          ${isFocused ? "text-emerald-700" : hasValue ? "text-emerald-500" : "text-gray-500"}
           transition-colors
         `}>
           {currencySymbol}
@@ -137,7 +137,7 @@ export function CurrencyInput({
       </div>
 
       {(descriptionLocal || description) && (
-        <p className="text-xs text-gray-400 pl-1">{descriptionLocal || description}</p>
+        <p className="text-xs text-gray-500 pl-1">{descriptionLocal || description}</p>
       )}
     </div>
   );

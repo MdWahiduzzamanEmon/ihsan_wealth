@@ -125,7 +125,7 @@ export function TodayView({
                     day: "numeric",
                   })}
             </p>
-            <p className="text-[10px] text-gray-400 font-arabic" dir="rtl">
+            <p className="text-[10px] text-gray-500 font-arabic" dir="rtl">
               {dateContext.hijri.day}/{dateContext.hijri.month}/{dateContext.hijri.year}
             </p>
           </div>
@@ -137,7 +137,7 @@ export function TodayView({
                 className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors active:scale-95"
                 title={t.goToToday}
               >
-                <CalendarDays className="h-4 w-4 text-emerald-600" />
+                <CalendarDays className="h-4 w-4 text-emerald-700" />
               </button>
             )}
             <button
@@ -173,13 +173,13 @@ export function TodayView({
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="text-base font-bold text-gray-900">
                 {stats.todayFardCompleted}
-                <span className="text-xs text-gray-400">/5</span>
+                <span className="text-xs text-gray-500">/5</span>
               </span>
             </div>
           </div>
           <div>
             <p className="text-sm font-semibold text-gray-900">{t.todayProgress}</p>
-            <p className="text-xs text-gray-400">{t.fardCompleted}</p>
+            <p className="text-xs text-gray-500">{t.fardCompleted}</p>
           </div>
         </motion.div>
 
@@ -190,7 +190,7 @@ export function TodayView({
         >
           <div>
             <p className="text-xs text-orange-500 font-medium">{t.dayStreak}</p>
-            <p className="text-[10px] text-gray-400 mt-0.5">
+            <p className="text-[10px] text-gray-500 mt-0.5">
               {t.longestStreak}: {stats.longestStreak}
             </p>
           </div>
@@ -259,15 +259,15 @@ export function TodayView({
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-xl border border-emerald-100 bg-white p-3 text-center shadow-sm">
               <p className="text-lg font-bold text-emerald-700">{stats.completionRate}%</p>
-              <p className="text-[10px] text-gray-400">{t.completionRate}</p>
+              <p className="text-[10px] text-gray-500">{t.completionRate}</p>
             </div>
             <div className="rounded-xl border border-emerald-100 bg-white p-3 text-center shadow-sm">
               <p className="text-lg font-bold text-emerald-700">{stats.onTimeRate}%</p>
-              <p className="text-[10px] text-gray-400">{t.onTimeRate}</p>
+              <p className="text-[10px] text-gray-500">{t.onTimeRate}</p>
             </div>
             <div className="rounded-xl border border-emerald-100 bg-white p-3 text-center shadow-sm">
               <p className="text-lg font-bold text-emerald-700">{stats.jamaahRate}%</p>
-              <p className="text-[10px] text-gray-400">{t.jamaahRate}</p>
+              <p className="text-[10px] text-gray-500">{t.jamaahRate}</p>
             </div>
           </div>
 

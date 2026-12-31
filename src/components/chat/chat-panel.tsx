@@ -49,7 +49,7 @@ export function ChatPanel({ lang, zakatSummary, metalPrices, fullPage = false, o
             <IhsanLogo size={20} />
           </div>
           <div>
-            <h3 className="text-[13px] font-semibold text-white leading-tight">{t.title}</h3>
+            <h2 className="text-[13px] font-semibold text-white leading-tight">{t.title}</h2>
             <p className="text-[9px] text-emerald-400/50">Powered by IhsanWealth</p>
           </div>
         </div>

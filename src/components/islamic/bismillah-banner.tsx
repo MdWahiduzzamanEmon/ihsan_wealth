@@ -12,7 +12,7 @@ export function BismillahBanner({ countryCode = "BD" }: BismillahBannerProps) {
   const translation = BISMILLAH.translations[lang] || BISMILLAH.translations.en;
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 py-5">
+    <section aria-label="Bismillah" className="relative overflow-hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 py-5">
       {/* Geometric pattern */}
       <div className="absolute inset-0 opacity-[0.07]">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -35,6 +35,6 @@ export function BismillahBanner({ countryCode = "BD" }: BismillahBannerProps) {
           {translation}
         </p>
       </div>
-    </div>
+    </section>
   );
 }

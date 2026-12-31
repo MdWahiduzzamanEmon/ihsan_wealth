@@ -78,7 +78,7 @@ export function DonationAppeal({ lang }: { lang: TransLang }) {
 
             {/* Payment methods */}
             <div className="mt-3 flex items-center gap-3 flex-wrap">
-              <span className="text-[10px] text-gray-400 font-medium">{t.via}:</span>
+              <span className="text-[10px] text-gray-500 font-medium">{t.via}:</span>
               <div className="flex items-center gap-2">
                 <div className="flex items-center rounded-full bg-[#E2136E]/8 border border-[#E2136E]/15 px-2.5 py-1">
                   <Image src="/bkash-logo.png" alt="bKash" width={56} height={20} className="h-5 w-auto object-contain" />

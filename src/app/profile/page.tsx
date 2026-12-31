@@ -107,13 +107,13 @@ export default function ProfilePage() {
         <main className="flex-1 flex items-center justify-center px-4 py-16">
           <motion.div className="text-center space-y-5 max-w-md" variants={fadeIn} initial="initial" animate="animate">
             <div className="h-20 w-20 mx-auto rounded-full bg-emerald-100 flex items-center justify-center">
-              <LogIn className="h-10 w-10 text-emerald-600" />
+              <LogIn className="h-10 w-10 text-emerald-700" />
             </div>
             <h2 className="text-2xl font-bold text-emerald-800">{t.signInTitle}</h2>
             <p className="text-sm text-gray-500 max-w-md mx-auto">{t.signInDesc}</p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <Link href="/auth/login">
-                <Button className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 h-11 px-6">
+                <Button className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2 h-11 px-6">
                   <LogIn className="h-4 w-4" /> {t.signIn}
                 </Button>
               </Link>
@@ -226,11 +226,11 @@ export default function ProfilePage() {
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-base flex items-center gap-2 text-emerald-800">
-                        <Calculator className="h-4 w-4 text-emerald-600" />
+                        <Calculator className="h-4 w-4 text-emerald-700" />
                         {t.zakatOverview}
                       </CardTitle>
                       <Link href="/history">
-                        <Button variant="ghost" size="sm" className="text-xs text-emerald-600 hover:text-emerald-700">
+                        <Button variant="ghost" size="sm" className="text-xs text-emerald-700 hover:text-emerald-700">
                           {t.viewAll} →
                         </Button>
                       </Link>
@@ -242,7 +242,7 @@ export default function ProfilePage() {
                         <Calculator className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
                         <p className="text-sm text-muted-foreground">{t.noZakatYet}</p>
                         <Link href="/">
-                          <Button size="sm" className="mt-3 bg-emerald-600 hover:bg-emerald-700">
+                          <Button size="sm" className="mt-3 bg-emerald-700 hover:bg-emerald-800">
                             <Calculator className="h-3.5 w-3.5 mr-1.5" /> {t.goToCalculator}
                           </Button>
                         </Link>
@@ -300,7 +300,7 @@ export default function ProfilePage() {
                         {t.sadaqahSummary}
                       </CardTitle>
                       <Link href="/sadaqah">
-                        <Button variant="ghost" size="sm" className="text-xs text-emerald-600 hover:text-emerald-700">
+                        <Button variant="ghost" size="sm" className="text-xs text-emerald-700 hover:text-emerald-700">
                           {t.viewAll} →
                         </Button>
                       </Link>
@@ -381,7 +381,7 @@ export default function ProfilePage() {
 
               {/* Motivational footer */}
               <motion.div className="text-center py-6" variants={fadeIn} initial="initial" animate="animate">
-                <p className="font-arabic text-lg text-amber-600/50 mb-1">
+                <p className="font-arabic text-lg text-amber-700 mb-1">
                   إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ
                 </p>
                 <p className="text-sm text-muted-foreground">

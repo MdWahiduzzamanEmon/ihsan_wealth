@@ -202,7 +202,7 @@ export function PWAInstallGuide({ lang }: PWAInstallGuideProps) {
             <div className="relative">
               <Image
                 src="/favicon.svg"
-                alt="IhsanWealth"
+                alt=""
                 width={56}
                 height={56}
                 className="rounded-2xl shadow-lg shadow-emerald-500/20"
@@ -240,7 +240,7 @@ export function PWAInstallGuide({ lang }: PWAInstallGuideProps) {
             {/* Manual steps — shown only when there's no native prompt AND user expands */}
             {!deferredPrompt && showSteps && (
               <div className="mt-4">
-                <p className="text-[11px] text-gray-400 uppercase tracking-wider mb-2 font-medium">{t.followSteps}</p>
+                <p className="text-[11px] text-gray-500 uppercase tracking-wider mb-2 font-medium">{t.followSteps}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div className="flex items-start gap-2 rounded-lg bg-emerald-50/60 border border-emerald-100/80 p-2.5">
                     <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">1</span>
@@ -256,7 +256,7 @@ export function PWAInstallGuide({ lang }: PWAInstallGuideProps) {
                       )}
                       <div>
                         <p className="text-[11px] text-gray-600 leading-relaxed">{isIOS ? t.step2ios : t.step2android}</p>
-                        <span className="inline-flex items-center gap-1 mt-1 text-[9px] text-gray-400">
+                        <span className="inline-flex items-center gap-1 mt-1 text-[9px] text-gray-500">
                           {isIOS ? <Apple className="h-2.5 w-2.5" /> : <Monitor className="h-2.5 w-2.5" />}
                           {isIOS ? t.iosLabel : t.androidLabel}
                         </span>

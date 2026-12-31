@@ -45,7 +45,7 @@ export default function PrayerTimesPage() {
             <Link href="/" className="flex items-center gap-3 group">
               <Image
                 src="/favicon.svg"
-                alt="IhsanWealth"
+                alt=""
                 width={44}
                 height={44}
                 className="rounded-xl shadow-lg shadow-emerald-900/50 group-hover:scale-105 transition-transform"
@@ -55,7 +55,7 @@ export default function PrayerTimesPage() {
                   <h1 className="text-2xl font-bold tracking-tight text-white group-hover:text-white/90 transition-colors">
                     <span className="text-amber-400">Ihsan</span>Wealth
                   </h1>
-                  <span className="font-arabic text-base text-amber-300/60 hidden sm:inline">
+                  <span className="font-arabic text-base text-amber-300/60 sr-only sm:not-sr-only">
                     إحسان الثروة
                   </span>
                 </div>
@@ -72,7 +72,7 @@ export default function PrayerTimesPage() {
                 className="text-emerald-100 hover:text-white hover:bg-white/10 gap-1.5"
               >
                 <ArrowLeft className="h-4 w-4" />
-                <span className="hidden sm:inline">{t.backToCalculator}</span>
+                <span className="sr-only sm:not-sr-only">{t.backToCalculator}</span>
               </Button>
             </Link>
           </div>
@@ -96,7 +96,7 @@ export default function PrayerTimesPage() {
             <h2 className="text-2xl font-bold text-emerald-900 sm:text-3xl">
               {t.dailyPrayerSchedule}
             </h2>
-            <p className="font-arabic text-lg text-amber-600/60 mt-1">
+            <p className="font-arabic text-lg text-amber-700 mt-1">
               {t.dailyPrayerScheduleAr}
             </p>
             <p className="mt-2 text-sm text-gray-500 max-w-md mx-auto">

@@ -106,6 +106,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
               <div className="flex gap-2">
                 <Input
                   type="date"
+                  aria-label="Gregorian date"
                   value={gregorianInput}
                   onChange={(e) => setGregorianInput(e.target.value)}
                   className="flex-1 border-emerald-200 focus-visible:border-emerald-400 focus-visible:ring-emerald-200"
@@ -125,7 +126,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                 animate={{ opacity: 1, scale: 1 }}
                 className="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-emerald-50 p-5 text-center"
               >
-                <p className="text-xs text-amber-600 font-medium uppercase tracking-wider mb-2">
+                <p className="text-xs text-amber-700 font-medium uppercase tracking-wider mb-2">
                   Hijri Date
                 </p>
                 <p className="font-arabic text-2xl text-emerald-900 mb-1">
@@ -133,7 +134,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                 </p>
                 <p className="text-3xl font-bold text-emerald-800">
                   {hijriResult.day}{" "}
-                  <span className="text-lg font-normal text-emerald-600">
+                  <span className="text-lg font-normal text-emerald-700">
                     {getHijriMonthName(hijriResult.month).english}
                   </span>{" "}
                   {hijriResult.year}
@@ -181,7 +182,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                 </div>
               </div>
               {hijriMonth && parseInt(hijriMonth) >= 1 && parseInt(hijriMonth) <= 12 && (
-                <p className="text-xs text-emerald-600 mb-3">
+                <p className="text-xs text-emerald-700 mb-3">
                   <Calendar className="h-3 w-3 inline mr-1" />
                   {getHijriMonthName(parseInt(hijriMonth)).english} (
                   {getHijriMonthName(parseInt(hijriMonth)).arabic})
@@ -201,7 +202,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                 animate={{ opacity: 1, scale: 1 }}
                 className="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-emerald-50 p-5 text-center"
               >
-                <p className="text-xs text-amber-600 font-medium uppercase tracking-wider mb-2">
+                <p className="text-xs text-amber-700 font-medium uppercase tracking-wider mb-2">
                   Gregorian Date
                 </p>
                 <p className="text-3xl font-bold text-emerald-800">

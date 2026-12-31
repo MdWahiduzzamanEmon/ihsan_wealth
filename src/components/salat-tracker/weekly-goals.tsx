@@ -54,7 +54,7 @@ export function WeeklyGoals({ stats, t }: WeeklyGoalsProps) {
   return (
     <div className="rounded-xl border border-emerald-100 bg-white p-4">
       <div className="flex items-center gap-2 mb-3">
-        <Target className="h-4 w-4 text-emerald-600" />
+        <Target className="h-4 w-4 text-emerald-700" />
         <h3 className="font-semibold text-emerald-800 text-sm">{t.weeklyGoals}</h3>
       </div>
 
@@ -71,7 +71,7 @@ export function WeeklyGoals({ stats, t }: WeeklyGoalsProps) {
                   {isCompleted && <Check className="inline h-3 w-3 mr-1" />}
                   {t[goal.labelKey] as string}
                 </span>
-                <span className="text-gray-400">
+                <span className="text-gray-500">
                   {current}/{goal.target}
                 </span>
               </div>

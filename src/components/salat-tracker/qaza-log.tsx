@@ -44,20 +44,20 @@ export function QazaLog({ qazaLog, qazaMadeUp, totalQazaRemaining, totalQazaMade
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/30 p-4">
           <div className="flex items-center gap-2 mb-1.5">
-            <AlertCircle className="h-4 w-4 text-amber-600" />
+            <AlertCircle className="h-4 w-4 text-amber-700" />
             <h3 className="font-semibold text-amber-800 text-sm">{t.qazaOverview}</h3>
           </div>
           <p className="text-2xl font-bold text-amber-700">{totalQazaRemaining}</p>
-          <p className="text-[10px] text-amber-600/70">{t.totalOwed}</p>
+          <p className="text-[10px] text-amber-700">{t.totalOwed}</p>
         </div>
 
         <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-green-50/30 p-4">
           <div className="flex items-center gap-2 mb-1.5">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-700" />
             <h3 className="font-semibold text-emerald-800 text-sm">{t.qazaMadeUp}</h3>
           </div>
           <p className="text-2xl font-bold text-emerald-700">{totalQazaMadeUp}</p>
-          <p className="text-[10px] text-emerald-600/70">{t.qazaCompleted}</p>
+          <p className="text-[10px] text-emerald-700">{t.qazaCompleted}</p>
         </div>
       </div>
 
@@ -88,17 +88,17 @@ export function QazaLog({ qazaLog, qazaMadeUp, totalQazaRemaining, totalQazaMade
                   </span>
                   <div className="flex items-center gap-3 mt-0.5">
                     {remaining > 0 && (
-                      <span className="text-[10px] text-amber-600 font-medium">
+                      <span className="text-[10px] text-amber-700 font-medium">
                         {remaining} {t.qazaRemaining}
                       </span>
                     )}
                     {madeUp > 0 && (
-                      <span className="text-[10px] text-emerald-600 font-medium">
+                      <span className="text-[10px] text-emerald-700 font-medium">
                         {madeUp} {t.qazaCompleted}
                       </span>
                     )}
                     {remaining === 0 && madeUp === 0 && (
-                      <span className="text-[10px] text-gray-400">—</span>
+                      <span className="text-[10px] text-gray-500">—</span>
                     )}
                   </div>
                 </div>

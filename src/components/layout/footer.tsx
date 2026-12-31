@@ -134,7 +134,7 @@ export function Footer({ countryCode = "BD" }: FooterProps) {
             <Link href="/" className="inline-flex items-center gap-2.5 mb-3">
               <Image
                 src="/favicon.svg"
-                alt="IhsanWealth"
+                alt=""
                 width={28}
                 height={28}
                 className="rounded-lg"
@@ -150,9 +150,9 @@ export function Footer({ countryCode = "BD" }: FooterProps) {
 
           {/* Quick links column */}
           <div className="text-center md:text-left">
-            <h3 className="text-xs font-semibold text-emerald-200/70 uppercase tracking-wider mb-3">
+            <h2 className="text-xs font-semibold text-emerald-200/70 uppercase tracking-wider mb-3">
               {extra.features}
-            </h3>
+            </h2>
             <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
               {GRID_FEATURES.slice(0, 8).map((f) => (
                 <Link
@@ -168,9 +168,9 @@ export function Footer({ countryCode = "BD" }: FooterProps) {
 
           {/* Legal column */}
           <div className="text-center md:text-left">
-            <h3 className="text-xs font-semibold text-emerald-200/70 uppercase tracking-wider mb-3">
+            <h2 className="text-xs font-semibold text-emerald-200/70 uppercase tracking-wider mb-3">
               {extra.legal}
-            </h3>
+            </h2>
             <div className="flex flex-col gap-1.5">
               <Link
                 href="/site-map"

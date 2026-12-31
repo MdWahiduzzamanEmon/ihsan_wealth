@@ -38,7 +38,7 @@ export function ChatFeatureTabs({ active, onChange, lang }: ChatFeatureTabsProps
             onClick={() => onChange(id)}
             className={`shrink-0 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
               isActive
-                ? "bg-emerald-600 text-white shadow-sm"
+                ? "bg-emerald-700 text-white shadow-sm"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >

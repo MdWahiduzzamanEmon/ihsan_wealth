@@ -50,7 +50,7 @@ export function RamadanSection({
         </div>
         <div>
           <h3 className="font-bold text-emerald-800 text-sm">{t.ramadanMubarak}</h3>
-          <p className="text-[10px] text-emerald-600">
+          <p className="text-[10px] text-emerald-700">
             {t.ramadanDay} {dayNumber} {t.of} 30
           </p>
         </div>
@@ -64,7 +64,7 @@ export function RamadanSection({
 
       {/* Progress bar */}
       <div className="mb-4">
-        <div className="flex items-center justify-between text-xs text-emerald-600 mb-1">
+        <div className="flex items-center justify-between text-xs text-emerald-700 mb-1">
           <span>{t.ramadanDay} {dayNumber}</span>
           <span>{30 - dayNumber} {t.daysRemaining}</span>
         </div>
@@ -113,7 +113,7 @@ export function RamadanSection({
 
       {/* Quran pages */}
       <div className="mt-3 flex items-center gap-3 rounded-lg bg-white/60 px-3 py-2">
-        <BookOpen className="h-4 w-4 text-emerald-600 shrink-0" />
+        <BookOpen className="h-4 w-4 text-emerald-700 shrink-0" />
         <span className="text-sm text-emerald-700">{t.quranPages}</span>
         <NumberField
           value={data.quran_pages}
@@ -125,7 +125,7 @@ export function RamadanSection({
       </div>
 
       {/* Khatam progress */}
-      <div className="mt-2 flex items-center gap-2 text-xs text-emerald-600">
+      <div className="mt-2 flex items-center gap-2 text-xs text-emerald-700">
         <span>{t.khatamProgress}:</span>
         <span className="font-medium">{data.quran_pages} / 604</span>
       </div>
@@ -135,7 +135,7 @@ export function RamadanSection({
         <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50/50 p-3">
           <h4 className="text-xs font-bold text-amber-700 mb-2">{t.lastTenNights}</h4>
           {isLaylatalQadr && (
-            <p className="text-[10px] text-amber-600 mb-2">{t.seekLaylatalQadr}</p>
+            <p className="text-[10px] text-amber-700 mb-2">{t.seekLaylatalQadr}</p>
           )}
           <div className="flex gap-2">
             <ToggleItem

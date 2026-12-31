@@ -166,6 +166,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
           variant="ghost"
           size="icon"
           onClick={goToPrevMonth}
+          aria-label="Previous month"
           className="text-emerald-700 hover:bg-emerald-100 hover:text-emerald-900 h-10 w-10 rounded-full"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -191,6 +192,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
           variant="ghost"
           size="icon"
           onClick={goToNextMonth}
+          aria-label="Next month"
           className="text-emerald-700 hover:bg-emerald-100 hover:text-emerald-900 h-10 w-10 rounded-full"
         >
           <ChevronRight className="h-5 w-5" />
@@ -216,9 +218,9 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
           return (
             <div
               key={d}
-              className="text-center py-2 text-xs font-medium text-emerald-600"
+              className="text-center py-2 text-xs font-medium text-emerald-700"
             >
-              <span className="hidden sm:inline">{dayName.english.slice(0, 3)}</span>
+              <span className="sr-only sm:not-sr-only">{dayName.english.slice(0, 3)}</span>
               <span className="sm:hidden">{dayName.english.slice(0, 2)}</span>
             </div>
           );
@@ -269,7 +271,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
                 <span
                   className={`
                     text-[10px] block leading-none mt-0.5
-                    ${day.isCurrentMonth ? "text-gray-400" : "text-gray-200"}
+                    ${day.isCurrentMonth ? "text-gray-500" : "text-gray-200"}
                   `}
                 >
                   {day.gregorianDate.getDate()}/{day.gregorianDate.getMonth() + 1}

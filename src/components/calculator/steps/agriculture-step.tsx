@@ -58,7 +58,7 @@ export function AgricultureStep({ formData, onChange, currencySymbol, lang }: Ag
               <Label className="text-sm font-medium flex items-center gap-2">
                 <Droplets className="h-4 w-4 text-blue-500" />
                 Irrigation Method
-                {isLocal && <span className="text-xs font-normal text-emerald-600/60">{t(lang, "irrigationMethod")}</span>}
+                {isLocal && <span className="text-xs font-normal text-emerald-700">{t(lang, "irrigationMethod")}</span>}
               </Label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {IRRIGATION_OPTIONS.map((opt) => (
@@ -83,7 +83,7 @@ export function AgricultureStep({ formData, onChange, currencySymbol, lang }: Ag
                         {opt.rate}
                       </span>
                     </div>
-                    {opt.labelLocal && <p className="text-xs text-emerald-600/60 mb-0.5">{opt.labelLocal}</p>}
+                    {opt.labelLocal && <p className="text-xs text-emerald-700 mb-0.5">{opt.labelLocal}</p>}
                     <p className="text-xs text-muted-foreground">{opt.descLocal || opt.desc}</p>
                   </button>
                 ))}

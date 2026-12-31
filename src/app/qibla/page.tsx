@@ -116,7 +116,7 @@ export default function QiblaPage() {
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20">
       {/* Header banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 py-5">
+      <section aria-label={t.qiblaFinder} className="relative overflow-hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 py-5">
         <div className="absolute inset-0 opacity-[0.07]">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -164,10 +164,10 @@ export default function QiblaPage() {
             {t.headerSubtitle}
           </p>
         </div>
-      </div>
+      </section>
 
       {/* Top navigation bar */}
-      <div className="border-b bg-white/80 backdrop-blur-sm">
+      <nav aria-label={t.backToHome} className="border-b bg-white/80 backdrop-blur-sm">
         <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
           <Link href="/">
             <Button
@@ -179,12 +179,12 @@ export default function QiblaPage() {
               {t.backToHome}
             </Button>
           </Link>
-          <div className="flex items-center gap-2 text-emerald-600">
+          <div className="flex items-center gap-2 text-emerald-700">
             <Compass className="h-4 w-4" />
             <span className="text-sm font-medium">{t.qiblaFinder}</span>
           </div>
         </div>
-      </div>
+      </nav>
 
       <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-8">
         <h1 className="sr-only">{PAGES["/qibla"].title}</h1>
@@ -208,12 +208,12 @@ export default function QiblaPage() {
                       ease: "linear",
                     }}
                   >
-                    <Locate className="h-6 w-6 text-emerald-600" />
+                    <Locate className="h-6 w-6 text-emerald-700" />
                   </motion.div>
-                  <h3 className="text-lg font-semibold text-emerald-800 mb-1">
+                  <h2 className="text-lg font-semibold text-emerald-800 mb-1">
                     {t.findingLocation}
-                  </h3>
-                  <p className="text-sm text-emerald-600/70">
+                  </h2>
+                  <p className="text-sm text-emerald-700">
                     {t.allowLocation}
                   </p>
                 </CardContent>
@@ -229,15 +229,15 @@ export default function QiblaPage() {
                   <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-red-100 flex items-center justify-center">
                     <AlertCircle className="h-6 w-6 text-red-500" />
                   </div>
-                  <h3 className="text-lg font-semibold text-red-800 mb-2">
+                  <h2 className="text-lg font-semibold text-red-800 mb-2">
                     {t.locationError}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-red-600/80 mb-4 max-w-md mx-auto">
                     {locationError}
                   </p>
                   <Button
                     onClick={requestLocation}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2"
+                    className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2"
                   >
                     <Locate className="h-4 w-4" />
                     {t.tryAgain}
@@ -253,17 +253,17 @@ export default function QiblaPage() {
               <Card className="border-emerald-200">
                 <CardContent className="py-10 text-center">
                   <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-emerald-100 flex items-center justify-center">
-                    <MapPin className="h-6 w-6 text-emerald-600" />
+                    <MapPin className="h-6 w-6 text-emerald-700" />
                   </div>
-                  <h3 className="text-lg font-semibold text-emerald-800 mb-2">
+                  <h2 className="text-lg font-semibold text-emerald-800 mb-2">
                     {t.findQiblaDirection}
-                  </h3>
-                  <p className="text-sm text-emerald-600/70 mb-4 max-w-md mx-auto">
+                  </h2>
+                  <p className="text-sm text-emerald-700 mb-4 max-w-md mx-auto">
                     {t.allowLocationDesc}
                   </p>
                   <Button
                     onClick={requestLocation}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2"
+                    className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2"
                   >
                     <Locate className="h-4 w-4" />
                     {t.enableLocation}
@@ -286,7 +286,7 @@ export default function QiblaPage() {
                       <CardContent className="py-5">
                         <div className="flex items-start gap-3">
                           <div className="h-9 w-9 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
-                            <Smartphone className="h-4 w-4 text-amber-600" />
+                            <Smartphone className="h-4 w-4 text-amber-700" />
                           </div>
                           <div className="flex-1">
                             <h4 className="text-sm font-semibold text-amber-800 mb-1">
@@ -331,15 +331,15 @@ export default function QiblaPage() {
                   <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-white">
                     <CardContent className="py-4 text-center">
                       <div className="mx-auto mb-2 h-8 w-8 rounded-full bg-amber-100 flex items-center justify-center">
-                        <Navigation className="h-4 w-4 text-amber-600" />
+                        <Navigation className="h-4 w-4 text-amber-700" />
                       </div>
-                      <p className="text-xs text-emerald-600/70 mb-0.5">
+                      <p className="text-xs text-emerald-700 mb-0.5">
                         {t.qiblaDirection}
                       </p>
                       <p className="text-2xl font-bold text-emerald-800">
                         {qiblaBearing.toFixed(1)}°
                       </p>
-                      <p className="text-xs text-emerald-600/60">
+                      <p className="text-xs text-emerald-700">
                         {formatBearing(qiblaBearing)} {t.fromNorth}
                       </p>
                     </CardContent>
@@ -349,15 +349,15 @@ export default function QiblaPage() {
                   <Card className="border-emerald-200 bg-gradient-to-br from-amber-50/50 to-white">
                     <CardContent className="py-4 text-center">
                       <div className="mx-auto mb-2 h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
-                        <MapPin className="h-4 w-4 text-emerald-600" />
+                        <MapPin className="h-4 w-4 text-emerald-700" />
                       </div>
-                      <p className="text-xs text-emerald-600/70 mb-0.5">
+                      <p className="text-xs text-emerald-700 mb-0.5">
                         {t.distanceToKaaba}
                       </p>
                       <p className="text-2xl font-bold text-emerald-800">
                         {formatDistance(distanceToKaaba)}
                       </p>
-                      <p className="text-xs text-emerald-600/60">
+                      <p className="text-xs text-emerald-700">
                         Masjid al-Haram
                       </p>
                     </CardContent>
@@ -375,7 +375,7 @@ export default function QiblaPage() {
                             {locationName || t.yourLocation}
                           </span>
                         </div>
-                        <span className="text-xs font-mono text-emerald-600/60">
+                        <span className="text-xs font-mono text-emerald-700">
                           {location.lat.toFixed(4)}°,{" "}
                           {location.lon.toFixed(4)}°
                         </span>
@@ -391,13 +391,13 @@ export default function QiblaPage() {
                       <CardContent className="py-5">
                         <div className="flex items-start gap-3">
                           <div className="h-9 w-9 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
-                            <Compass className="h-4 w-4 text-emerald-600" />
+                            <Compass className="h-4 w-4 text-emerald-700" />
                           </div>
                           <div>
                             <h4 className="text-sm font-semibold text-emerald-800 mb-1">
                               {t.usingDesktop}
                             </h4>
-                            <p className="text-xs text-emerald-600/70 leading-relaxed">
+                            <p className="text-xs text-emerald-700 leading-relaxed">
                               {t.desktopDesc.replace("{bearing}", `${qiblaBearing.toFixed(1)}° ${formatBearing(qiblaBearing)}`)}
                             </p>
                           </div>
@@ -434,12 +434,12 @@ export default function QiblaPage() {
                       <div className="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-300/40 to-transparent" />
                     </div>
                     <p
-                      className="font-arabic text-lg text-amber-600/60 mb-1"
+                      className="font-arabic text-lg text-amber-700 mb-1"
                       dir="rtl"
                     >
                       فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ
                     </p>
-                    <p className="text-xs text-emerald-600/50 italic max-w-sm mx-auto">
+                    <p className="text-xs text-emerald-700 italic max-w-sm mx-auto">
                       &ldquo;{t.quranVerse}&rdquo;
                       &mdash; Quran 2:144
                     </p>

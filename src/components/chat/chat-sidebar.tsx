@@ -157,10 +157,10 @@ export function ChatSidebar({ lang, activeFeature, onFeatureChange }: ChatSideba
           </div>
           <div>
             <h2 className="text-sm font-bold text-gray-900">{t.title}</h2>
-            <p className="text-[10px] text-gray-400">Powered by IhsanWealth</p>
+            <p className="text-[10px] text-gray-500">Powered by IhsanWealth</p>
           </div>
         </div>
-        <p className="font-arabic text-xs text-amber-600/60 mt-1">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+        <p className="font-arabic text-xs text-amber-700 mt-1">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
       </div>
 
       {/* Feature buttons */}
@@ -188,7 +188,7 @@ export function ChatSidebar({ lang, activeFeature, onFeatureChange }: ChatSideba
 
       {/* Capabilities */}
       <div className="px-4 py-4 border-b border-gray-100">
-        <h4 className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2.5">
+        <h4 className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-2.5">
           {st.capabilities}
         </h4>
         <ul className="space-y-1.5">
@@ -203,7 +203,7 @@ export function ChatSidebar({ lang, activeFeature, onFeatureChange }: ChatSideba
 
       {/* Limitations */}
       <div className="px-4 py-4">
-        <h4 className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2.5 flex items-center gap-1">
+        <h4 className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-2.5 flex items-center gap-1">
           <AlertCircle className="h-3 w-3" />
           {st.limitations}
         </h4>

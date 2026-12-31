@@ -210,7 +210,7 @@ export default function HistoryPage() {
         <main className="flex-1 flex items-center justify-center px-4 py-16">
           <motion.div className="text-center space-y-5 max-w-md" variants={fadeIn} initial="initial" animate="animate">
             <div className="h-20 w-20 mx-auto rounded-full bg-emerald-100 flex items-center justify-center">
-              <LogIn className="h-10 w-10 text-emerald-600" />
+              <LogIn className="h-10 w-10 text-emerald-700" />
             </div>
             <h1 className="text-2xl font-bold text-emerald-800">{t.signInRequired}</h1>
             <p className="text-gray-500 leading-relaxed">
@@ -218,7 +218,7 @@ export default function HistoryPage() {
             </p>
             <div className="flex gap-3 justify-center pt-2">
               <Link href="/auth/login">
-                <Button className="bg-emerald-600 hover:bg-emerald-700 gap-2 h-11 px-6">
+                <Button className="bg-emerald-700 hover:bg-emerald-800 gap-2 h-11 px-6">
                   <LogIn className="h-4 w-4" /> {t.signIn}
                 </Button>
               </Link>
@@ -253,7 +253,7 @@ export default function HistoryPage() {
             <h1 className="text-3xl font-bold text-emerald-800 flex items-center gap-3">
               <Calendar className="h-8 w-8" />
               {t.zakatHistory}
-              <span className="font-arabic text-xl text-emerald-600/50">{t.zakatHistoryAr}</span>
+              <span className="font-arabic text-xl text-emerald-700">{t.zakatHistoryAr}</span>
             </h1>
             <p className="text-gray-500 mt-1.5">{t.trackSubtitle}</p>
           </motion.div>
@@ -264,7 +264,7 @@ export default function HistoryPage() {
               <button
                 onClick={() => setSelectedYear(null)}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
-                  !selectedYear ? "bg-emerald-600 text-white" : "bg-muted hover:bg-emerald-100"
+                  !selectedYear ? "bg-emerald-700 text-white" : "bg-muted hover:bg-emerald-100"
                 }`}
               >
                 {t.allYears}
@@ -274,7 +274,7 @@ export default function HistoryPage() {
                   key={y}
                   onClick={() => setSelectedYear(selectedYear === y ? null : y)}
                   className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
-                    selectedYear === y ? "bg-emerald-600 text-white" : "bg-muted hover:bg-emerald-100"
+                    selectedYear === y ? "bg-emerald-700 text-white" : "bg-muted hover:bg-emerald-100"
                   }`}
                 >
                   {y}
@@ -289,7 +289,7 @@ export default function HistoryPage() {
               <Card>
                 <CardHeader className="pb-3">
                   <CardTitle className="text-base flex items-center gap-2">
-                    <BarChart3 className="h-4 w-4 text-emerald-600" />
+                    <BarChart3 className="h-4 w-4 text-emerald-700" />
                     {t.compareYears}
                   </CardTitle>
                 </CardHeader>
@@ -365,7 +365,7 @@ export default function HistoryPage() {
                 {t.noRecordsDesc}
               </p>
               <Link href="/">
-                <Button className="bg-emerald-600 hover:bg-emerald-700 mt-2 h-11 px-6">{t.goToCalculator}</Button>
+                <Button className="bg-emerald-700 hover:bg-emerald-800 mt-2 h-11 px-6">{t.goToCalculator}</Button>
               </Link>
             </motion.div>
           ) : (
@@ -440,7 +440,7 @@ export default function HistoryPage() {
                               size="sm"
                               variant="outline"
                               onClick={() => handleMarkPaid(record.id)}
-                              className="gap-1 text-emerald-600 border-emerald-200 hover:bg-emerald-50"
+                              className="gap-1 text-emerald-700 border-emerald-200 hover:bg-emerald-50"
                             >
                               <CheckCircle className="h-3.5 w-3.5" /> {t.markPaid}
                             </Button>
@@ -483,7 +483,7 @@ export default function HistoryPage() {
                       {showPaymentForm === record.id && (
                         <div className="mt-4 pt-4 border-t space-y-3">
                           <h4 className="text-sm font-semibold flex items-center gap-2">
-                            <DollarSign className="h-4 w-4 text-emerald-600" />
+                            <DollarSign className="h-4 w-4 text-emerald-700" />
                             {t.paymentTracker}
                           </h4>
 
@@ -524,7 +524,7 @@ export default function HistoryPage() {
                                         <Button
                                           size="sm"
                                           onClick={() => handleSaveEditPayment(p, record.id)}
-                                          className="bg-emerald-600 hover:bg-emerald-700 h-8 flex-1"
+                                          className="bg-emerald-700 hover:bg-emerald-800 h-8 flex-1"
                                         >
                                           <Check className="h-3.5 w-3.5" />
                                         </Button>
@@ -552,14 +552,14 @@ export default function HistoryPage() {
                                       <div className="flex items-center gap-1 shrink-0 ml-2">
                                         <button
                                           onClick={() => handleStartEditPayment(p)}
-                                          className="p-1.5 rounded-md text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                                          className="p-1.5 rounded-md text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
                                           title="Edit"
                                         >
                                           <Pencil className="h-3.5 w-3.5" />
                                         </button>
                                         <button
                                           onClick={() => setDeletePaymentTarget({ payment: p, recordId: record.id })}
-                                          className="p-1.5 rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                                          className="p-1.5 rounded-md text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors"
                                           title="Delete"
                                         >
                                           <Trash2 className="h-3.5 w-3.5" />
@@ -615,7 +615,7 @@ export default function HistoryPage() {
                                 size="sm"
                                 onClick={() => handleAddPayment(record.id)}
                                 disabled={!(parseFloat(paymentData.amount) > 0) || !paymentData.recipient}
-                                className="bg-emerald-600 hover:bg-emerald-700 gap-1 h-8 w-full"
+                                className="bg-emerald-700 hover:bg-emerald-800 gap-1 h-8 w-full"
                               >
                                 <Plus className="h-3.5 w-3.5" /> {t.add}
                               </Button>

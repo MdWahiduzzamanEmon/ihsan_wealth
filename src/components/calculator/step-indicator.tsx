@@ -42,7 +42,7 @@ export function StepIndicator({ currentStep, lang }: StepIndicatorProps) {
                 className={cn(
                   "flex h-9 w-9 items-center justify-center rounded-full border-2 text-sm font-semibold",
                   index < currentStep &&
-                    "border-emerald-600 bg-emerald-600 text-white",
+                    "border-emerald-600 bg-emerald-700 text-white",
                   index === currentStep &&
                     "border-emerald-600 bg-emerald-50 text-emerald-700",
                   index > currentStep &&

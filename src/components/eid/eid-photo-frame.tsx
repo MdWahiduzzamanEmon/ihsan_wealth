@@ -226,7 +226,7 @@ export function EidPhotoFrame({ lang, trackAction }: EidPhotoFrameProps) {
   const placeholder = (
     <div className="w-full aspect-[4/3] bg-gray-800/50 flex flex-col items-center justify-center gap-2">
       <ImagePlus className="h-10 w-10 text-gray-500" />
-      <p className="text-gray-400 text-xs">{t.uploadPhoto}</p>
+      <p className="text-gray-500 text-xs">{t.uploadPhoto}</p>
     </div>
   );
 
@@ -270,7 +270,7 @@ export function EidPhotoFrame({ lang, trackAction }: EidPhotoFrameProps) {
               onClick={() => setSelectedFrame(frame)}
               className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
                 selectedFrame.id === frame.id
-                  ? "bg-emerald-600 text-white"
+                  ? "bg-emerald-700 text-white"
                   : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"
               }`}
             >
@@ -292,7 +292,7 @@ export function EidPhotoFrame({ lang, trackAction }: EidPhotoFrameProps) {
         <Button
           onClick={handleDownload}
           disabled={downloading}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 rounded-xl px-6 h-11"
+          className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2 rounded-xl px-6 h-11"
         >
           {downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
           {t.downloadFrame}

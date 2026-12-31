@@ -72,12 +72,12 @@ export function EidStatsBanner({ lang, globalStats, myStats, isAuthenticated }: 
               {st.communityStats}
             </h3>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-              <StatBox icon={Download} value={globalStats.total_downloads} label={st.downloads} color="bg-emerald-100 text-emerald-600" />
+              <StatBox icon={Download} value={globalStats.total_downloads} label={st.downloads} color="bg-emerald-100 text-emerald-700" />
               <StatBox icon={Share2} value={globalStats.total_shares} label={st.shares} color="bg-blue-100 text-blue-600" />
               <StatBox icon={MessageCircle} value={globalStats.total_whatsapp} label={st.whatsapp} color="bg-green-100 text-green-600" />
               <StatBox icon={Sticker} value={globalStats.total_stickers} label={st.stickers} color="bg-violet-100 text-violet-600" />
               <StatBox icon={ImagePlus} value={globalStats.total_frames} label={st.frames} color="bg-rose-100 text-rose-600" />
-              <StatBox icon={Users} value={globalStats.unique_users} label={st.users} color="bg-amber-100 text-amber-600" />
+              <StatBox icon={Users} value={globalStats.unique_users} label={st.users} color="bg-amber-100 text-amber-700" />
             </div>
           </div>
         )}
@@ -94,7 +94,7 @@ export function EidStatsBanner({ lang, globalStats, myStats, isAuthenticated }: 
               <div className="flex flex-wrap gap-4 justify-center">
                 {myStats.download > 0 && (
                   <div className="flex items-center gap-1.5 text-sm">
-                    <Download className="h-3.5 w-3.5 text-emerald-600" />
+                    <Download className="h-3.5 w-3.5 text-emerald-700" />
                     <span className="font-bold text-gray-800">{myStats.download}</span>
                     <span className="text-gray-500 text-xs">{st.downloads}</span>
                   </div>

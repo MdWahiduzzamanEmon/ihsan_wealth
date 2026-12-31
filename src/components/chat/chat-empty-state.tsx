@@ -86,7 +86,7 @@ export function ChatEmptyState({ lang, feature, onSend, onFeatureChange }: ChatE
       <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center p-2.5 mb-4 shadow-sm">
         <IhsanLogo size={44} />
       </div>
-      <p className="font-arabic text-amber-600/70 text-sm mb-1">بِسْمِ اللَّهِ</p>
+      <p className="font-arabic text-amber-700 text-sm mb-1">بِسْمِ اللَّهِ</p>
       <h3 className="text-base font-semibold text-gray-800 mb-1">{t.title}</h3>
       <p className="text-xs text-gray-500 mb-5">{GREETING[lang]}</p>
 
@@ -110,7 +110,7 @@ export function ChatEmptyState({ lang, feature, onSend, onFeatureChange }: ChatE
                 <Icon className="h-3.5 w-3.5" />
                 <span className="text-xs font-semibold">{label}</span>
               </div>
-              <p className="text-[10px] text-gray-400 leading-snug line-clamp-2">
+              <p className="text-[10px] text-gray-500 leading-snug line-clamp-2">
                 {FEATURE_DESCRIPTIONS[lang][f]}
               </p>
             </button>
@@ -120,7 +120,7 @@ export function ChatEmptyState({ lang, feature, onSend, onFeatureChange }: ChatE
 
       {/* Suggested prompts for active feature */}
       <div className="w-full max-w-sm space-y-1.5">
-        <p className="text-[10px] text-gray-400 font-medium uppercase tracking-wider px-1">
+        <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider px-1">
           {isRtl ? "جرّب هذه الأسئلة" : lang === "bn" ? "এই প্রশ্নগুলো চেষ্টা করুন" : "Try asking"}
         </p>
         {prompts.map((prompt, i) => (

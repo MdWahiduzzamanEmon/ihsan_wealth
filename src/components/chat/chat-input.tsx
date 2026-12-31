@@ -155,7 +155,7 @@ export function ChatInput({ onSend, onStop, isStreaming, feature, lang, showSugg
           onKeyDown={handleKeyDown}
           placeholder={isListening ? "Listening..." : t.placeholder}
           rows={1}
-          className="flex-1 resize-none bg-transparent text-sm outline-none placeholder:text-gray-400 max-h-24 min-h-[36px] py-1.5 px-2"
+          className="flex-1 resize-none bg-transparent text-sm outline-none placeholder:text-gray-500 max-h-24 min-h-[36px] py-1.5 px-2"
           style={{ height: "auto", overflow: "hidden" }}
           onInput={(e) => {
             const target = e.target as HTMLTextAreaElement;
@@ -191,7 +191,7 @@ export function ChatInput({ onSend, onStop, isStreaming, feature, lang, showSugg
           <button
             onClick={handleSubmit}
             disabled={!input.trim()}
-            className="shrink-0 h-9 w-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-40 disabled:hover:bg-emerald-600"
+            className="shrink-0 h-9 w-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-40 disabled:hover:bg-emerald-600"
           >
             <Send className="h-3.5 w-3.5" />
           </button>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Amiri, Hind_Siliguri } from "next/font/google";
+import { HtmlLang } from "@/components/layout/html-lang";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { ServiceWorkerRegister } from "@/components/providers/sw-register";
 import { ChatFloatingWidget } from "@/components/chat/chat-floating-widget";
@@ -146,6 +147,7 @@ export default function RootLayout({
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }} />
         <AuthProvider>
+          <HtmlLang />
           <FloatingIslamicDecor />
           {children}
           <ChatFloatingWidget />

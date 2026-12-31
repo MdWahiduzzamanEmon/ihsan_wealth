@@ -108,7 +108,7 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
             <div className="relative">
               <Image
                 src="/favicon.svg"
-                alt="IhsanWealth"
+                alt=""
                 width={32}
                 height={32}
                 className="rounded-lg group-hover:scale-105 transition-transform"
@@ -198,7 +198,7 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
                 className="flex items-center gap-1 rounded-full bg-white/8 hover:bg-white/14 px-2 py-1 text-[11px] text-emerald-200/70 hover:text-emerald-100 transition-colors cursor-pointer"
               >
                 <span className="text-xs leading-none">{currentCountry?.flag || "🌐"}</span>
-                <span className="hidden sm:inline">{getLangLabel(lang)}</span>
+                <span className="sr-only sm:not-sr-only">{getLangLabel(lang)}</span>
                 <Globe className="h-2.5 w-2.5 sm:hidden" />
                 <ChevronDown className={`h-2 w-2 transition-transform ${langOpen ? "rotate-180" : ""}`} />
               </button>
@@ -235,10 +235,11 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
                   closeMenus();
                   document.getElementById("support-sadaqah")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="flex items-center gap-1 rounded-full bg-amber-400/10 hover:bg-amber-400/20 px-2 py-1 text-[11px] text-amber-300/80 hover:text-amber-300 transition-colors"
+                aria-label="সদকা — Support this app"
+                className="flex min-h-6 min-w-6 items-center justify-center gap-1 rounded-full bg-amber-400/10 hover:bg-amber-400/20 px-2 py-1 text-[11px] text-amber-300/80 hover:text-amber-300 transition-colors"
               >
                 <HeartHandshake className="h-3 w-3" />
-                <span className="hidden sm:inline">সদকা</span>
+                <span className="sr-only sm:not-sr-only">সদকা</span>
               </button>
             )}
 
@@ -247,7 +248,7 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
                 <Link href="/profile" onClick={closeMenus} aria-label={account.name}>
                   <div className="flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-white/14 px-2 py-1 transition-colors cursor-pointer">
                     <UserAvatar photo={account.photo} size={20} className="h-5 w-5 bg-emerald-500/60" fallback={<User className="h-3 w-3 text-white" aria-hidden />} />
-                    <span className="hidden sm:inline text-[11px] text-emerald-200/70 max-w-[70px] truncate">
+                    <span className="sr-only sm:not-sr-only text-[11px] text-emerald-200/70 max-w-[70px] truncate">
                       {account.name}
                     </span>
                   </div>
@@ -261,10 +262,10 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
                 </button>
               </div>
             ) : (
-              <Link href="/auth/login">
+              <Link href="/auth/login" aria-label={ht.signIn}>
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 hover:bg-amber-400/20 px-2.5 py-1 text-[11px] text-amber-300/80 hover:text-amber-300 transition-colors">
                   <LogIn className="h-3 w-3" />
-                  <span className="hidden sm:inline">{ht.signIn}</span>
+                  <span className="sr-only sm:not-sr-only">{ht.signIn}</span>
                 </span>
               </Link>
             )}
@@ -273,6 +274,9 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
             <button
               className="md:hidden flex items-center justify-center h-7 w-7 rounded-full text-emerald-200/60 hover:text-white hover:bg-white/10 transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              type="button"
+              aria-label="Menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>

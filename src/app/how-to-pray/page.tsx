@@ -79,7 +79,7 @@ export default function HowToPrayPage() {
             className="rounded-2xl border border-amber-200/60 bg-gradient-to-br from-amber-50/80 to-white p-5 sm:p-6"
             dir={isRtl ? "rtl" : "ltr"}
           >
-            <h3 className="text-sm font-bold text-amber-800 mb-2">{HOW_TO_PRAY_TEXTS.prerequisites[lang]}</h3>
+            <h2 className="text-sm font-bold text-amber-800 mb-2">{HOW_TO_PRAY_TEXTS.prerequisites[lang]}</h2>
             <p className="text-sm text-gray-600">{HOW_TO_PRAY_TEXTS.prerequisitesList[lang]}</p>
           </motion.div>
         </section>

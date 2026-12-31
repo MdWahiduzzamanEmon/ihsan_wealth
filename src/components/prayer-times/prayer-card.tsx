@@ -50,7 +50,7 @@ const PRAYER_INFO: Record<PrayerName, PrayerInfo> = {
     arabic: "العصر",
     icon: CloudSun,
     gradient: "from-amber-500/10 to-orange-500/10",
-    iconColor: "text-amber-600",
+    iconColor: "text-amber-700",
   },
   maghrib: {
     english: "Maghrib",
@@ -157,17 +157,17 @@ export function PrayerCard({
             >
               {displayEnglish}
             </span>
-            <span className="font-arabic text-xs text-gray-400">{displayArabic}</span>
+            <span className="font-arabic text-xs text-gray-500">{displayArabic}</span>
           </div>
 
           {/* Status label */}
           {isCurrent && (
-            <span className="text-[10px] font-medium uppercase tracking-wider text-emerald-600">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-emerald-700">
               {currentPrayerLabel || "Current Prayer"}
             </span>
           )}
           {isNext && countdown && (
-            <div className="flex items-center gap-1 text-[10px] font-medium text-amber-600">
+            <div className="flex items-center gap-1 text-[10px] font-medium text-amber-700">
               <Clock className="h-3 w-3" />
               <span>{countdown}</span>
             </div>

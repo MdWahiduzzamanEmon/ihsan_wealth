@@ -57,9 +57,9 @@ export default function TasbihPage() {
               </Link>
             </div>
             <h1 className="text-3xl font-bold text-emerald-800 flex items-center gap-3">
-              <Hash className="h-8 w-8 text-emerald-600" />
+              <Hash className="h-8 w-8 text-emerald-700" />
               {t.title}
-              <span className="font-arabic text-xl text-emerald-600/50">تسبيح</span>
+              <span className="font-arabic text-xl text-emerald-700">تسبيح</span>
             </h1>
             <p className="text-muted-foreground mt-1">{t.subtitle}</p>
           </motion.div>
@@ -91,7 +91,7 @@ export default function TasbihPage() {
               className="text-center py-16"
             >
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 mb-4">
-                <LogIn className="h-8 w-8 text-emerald-600" />
+                <LogIn className="h-8 w-8 text-emerald-700" />
               </div>
               <h2 className="text-xl font-bold text-gray-900 mb-2">{t.signInTitle}</h2>
               <p className="text-sm text-gray-500 max-w-md mx-auto mb-6">
@@ -99,7 +99,7 @@ export default function TasbihPage() {
               </p>
               <div className="flex items-center justify-center gap-3">
                 <Link href="/auth/login">
-                  <Button className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2">
+                  <Button className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2">
                     <LogIn className="h-4 w-4" />
                     {t.signIn}
                   </Button>
@@ -128,11 +128,11 @@ export default function TasbihPage() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-4 text-center">
                       <p className="text-3xl font-bold text-emerald-700">{todaySessions.length}</p>
-                      <p className="text-sm text-emerald-600">{t.sessions}</p>
+                      <p className="text-sm text-emerald-700">{t.sessions}</p>
                     </div>
                     <div className="rounded-xl bg-amber-50 border border-amber-100 p-4 text-center">
                       <p className="text-3xl font-bold text-amber-700">{todayTotal}</p>
-                      <p className="text-sm text-amber-600">{t.totalDhikr}</p>
+                      <p className="text-sm text-amber-700">{t.totalDhikr}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -142,7 +142,7 @@ export default function TasbihPage() {
               <motion.div variants={fadeIn} initial="initial" animate="animate">
                 <h2 className="text-lg font-semibold text-gray-800 mb-4">{t.history}</h2>
                 {sessions.length === 0 ? (
-                  <p className="text-center py-8 text-gray-400 text-sm">{t.noHistory}</p>
+                  <p className="text-center py-8 text-gray-500 text-sm">{t.noHistory}</p>
                 ) : (
                   <motion.div className="space-y-2" variants={staggerContainer} initial="initial" animate="animate">
                     {sessions.slice(0, 20).map((session) => (
@@ -152,12 +152,12 @@ export default function TasbihPage() {
                         className="flex items-center justify-between rounded-lg border border-gray-100 bg-white px-4 py-3 shadow-sm"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 font-bold text-sm">
+                          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 font-bold text-sm">
                             {session.completed_count}
                           </div>
                           <div>
                             <p className="text-sm font-medium text-gray-800">{getPresetLabel(session.dhikr_type)}</p>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-gray-500">
                               {new Date(session.completed_at).toLocaleDateString()} · {t.target}: {session.target_count}
                             </p>
                           </div>

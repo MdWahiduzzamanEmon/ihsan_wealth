@@ -17,13 +17,13 @@ const EVENT_TYPE_CONFIG: Record<
 > = {
   celebration: {
     icon: Sparkles,
-    color: "text-amber-600",
+    color: "text-amber-700",
     bgColor: "bg-amber-50",
     borderColor: "border-amber-200",
   },
   observance: {
     icon: Moon,
-    color: "text-emerald-600",
+    color: "text-emerald-700",
     bgColor: "bg-emerald-50",
     borderColor: "border-emerald-200",
   },
@@ -190,7 +190,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
       {/* Upcoming events */}
       {upcoming.length > 0 && (
         <div className="mb-6">
-          <h3 className="text-sm font-medium text-emerald-600 mb-3 uppercase tracking-wider">
+          <h3 className="text-sm font-medium text-emerald-700 mb-3 uppercase tracking-wider">
             {t.upcoming}
           </h3>
           <motion.div
@@ -263,7 +263,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
       {/* Past events (collapsed) */}
       {past.length > 0 && (
         <div>
-          <h3 className="text-sm font-medium text-gray-400 mb-3 uppercase tracking-wider">
+          <h3 className="text-sm font-medium text-gray-500 mb-3 uppercase tracking-wider">
             {t.earlier}
           </h3>
           <div className="space-y-1.5">
@@ -274,7 +274,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
               return (
                 <div
                   key={`past-${idx}`}
-                  className="flex items-center gap-3 rounded-lg border border-gray-100 bg-gray-50/50 px-3 py-2 text-gray-400"
+                  className="flex items-center gap-3 rounded-lg border border-gray-100 bg-gray-50/50 px-3 py-2 text-gray-500"
                 >
                   <div className="h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
                   <span className="text-xs flex-1 truncate">{event.name[lang]}</span>

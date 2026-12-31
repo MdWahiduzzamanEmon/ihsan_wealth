@@ -56,9 +56,9 @@ export default function HadithPage() {
               </Link>
             </div>
             <h1 className="text-3xl font-bold text-emerald-800 flex items-center gap-3">
-              <BookHeart className="h-8 w-8 text-emerald-600" />
+              <BookHeart className="h-8 w-8 text-emerald-700" />
               {t.title}
-              <span className="font-arabic text-xl text-emerald-600/50">حديث اليوم</span>
+              <span className="font-arabic text-xl text-emerald-700">حديث اليوم</span>
             </h1>
             <p className="text-muted-foreground mt-1">{t.subtitle}</p>
           </motion.div>
@@ -104,7 +104,7 @@ export default function HadithPage() {
 
           {/* Hadith List */}
           {showFavorites && displayedHadiths.length === 0 ? (
-            <motion.p className="text-center py-12 text-gray-400 text-sm" variants={fadeIn} initial="initial" animate="animate">
+            <motion.p className="text-center py-12 text-gray-500 text-sm" variants={fadeIn} initial="initial" animate="animate">
               {t.noFavorites}
             </motion.p>
           ) : (

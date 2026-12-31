@@ -40,7 +40,7 @@ export function EidChecklist({ lang }: EidChecklistProps) {
       <div className="mb-6">
         <div className="flex items-center justify-between text-xs font-medium text-gray-500 mb-1.5">
           <span>{t.progress}</span>
-          <span className="text-emerald-600">{completedCount}/{total}</span>
+          <span className="text-emerald-700">{completedCount}/{total}</span>
         </div>
         <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
           <motion.div
@@ -54,7 +54,7 @@ export function EidChecklist({ lang }: EidChecklistProps) {
           <motion.p
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center text-sm font-semibold text-emerald-600 mt-2"
+            className="text-center text-sm font-semibold text-emerald-700 mt-2"
           >
             &#127881; {t.eidMubarak}! &#127881;
           </motion.p>

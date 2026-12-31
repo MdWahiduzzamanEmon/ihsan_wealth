@@ -21,7 +21,7 @@ export function WuduStepCard({ step, lang, isRtl }: WuduStepCardProps) {
           <div className="mt-2 rounded-lg bg-emerald-50 p-3">
             <p className="font-arabic text-base text-emerald-800 text-center" dir="rtl">{step.arabic}</p>
             {step.transliteration && (
-              <p className="text-xs text-emerald-600 text-center mt-1 italic">{step.transliteration}</p>
+              <p className="text-xs text-emerald-700 text-center mt-1 italic">{step.transliteration}</p>
             )}
           </div>
         )}

@@ -77,7 +77,7 @@ export function EidMessagesList({ lang, onSelectMessage }: EidMessagesListProps)
     formal: "bg-blue-600 text-white",
     family: "bg-rose-600 text-white",
     friend: "bg-orange-600 text-white",
-    religious: "bg-emerald-600 text-white",
+    religious: "bg-emerald-700 text-white",
     heartfelt: "bg-purple-600 text-white",
     fun: "bg-amber-600 text-white",
   };
@@ -155,8 +155,8 @@ export function EidMessagesList({ lang, onSelectMessage }: EidMessagesListProps)
                 {/* Use this message indicator */}
                 <span className={`flex items-center gap-1 text-[10px] font-medium transition-all ${
                   isSelected
-                    ? "text-emerald-600"
-                    : "text-gray-400 opacity-0 group-hover:opacity-100"
+                    ? "text-emerald-700"
+                    : "text-gray-500 opacity-0 group-hover:opacity-100"
                 }`}>
                   {isSelected ? (
                     <>
@@ -175,7 +175,7 @@ export function EidMessagesList({ lang, onSelectMessage }: EidMessagesListProps)
               {/* Arabic text if available */}
               {msg.arabic && (
                 <p
-                  className="font-arabic text-sm text-gray-400 mb-1.5 leading-relaxed"
+                  className="font-arabic text-sm text-gray-500 mb-1.5 leading-relaxed"
                   dir="rtl"
                 >
                   {msg.arabic}
@@ -193,8 +193,8 @@ export function EidMessagesList({ lang, onSelectMessage }: EidMessagesListProps)
                 onClick={(e) => handleCopy(msg, e)}
                 className={`absolute bottom-3 ${isRTL ? "left-3" : "right-3"} p-1.5 rounded-lg transition-all ${
                   copiedId === msg.id
-                    ? "bg-emerald-100 text-emerald-600"
-                    : "bg-gray-100 text-gray-400 opacity-0 group-hover:opacity-100 hover:bg-gray-200 hover:text-gray-600"
+                    ? "bg-emerald-100 text-emerald-700"
+                    : "bg-gray-100 text-gray-500 opacity-0 group-hover:opacity-100 hover:bg-gray-200 hover:text-gray-600"
                 }`}
                 title={copiedId === msg.id ? t.copied : t.copyMessage}
               >

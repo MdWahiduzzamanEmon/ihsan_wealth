@@ -171,7 +171,7 @@ function GuideSectionCard({
           {/* Steps - How to use */}
           <div className="px-5 pt-5 sm:px-6">
             <h4 className="flex items-center gap-2 text-sm font-semibold text-emerald-800 mb-3">
-              <BookOpen className="h-4 w-4 text-emerald-600" />
+              <BookOpen className="h-4 w-4 text-emerald-700" />
               {GUIDE_PAGE_TEXTS.labels.howToUse[lang]}
             </h4>
             <ol className="space-y-2.5">
@@ -334,7 +334,7 @@ export default function GuidePage() {
                   <p className="font-arabic text-sm text-emerald-700 text-center" dir="rtl">
                     أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ
                   </p>
-                  <p className="text-xs text-emerald-600/80 text-center mt-1 italic">
+                  <p className="text-xs text-emerald-700 text-center mt-1 italic">
                     {lang === "bn" ? "\"আল্লাহর ইবাদত করো যেন তুমি তাঁকে দেখছো, আর যদি তাঁকে না দেখো তবে জেনে রাখো তিনি তোমাকে দেখছেন\" — সহীহ মুসলিম"
                       : lang === "ur" ? "\"اللہ کی عبادت ایسے کرو جیسے تم اسے دیکھ رہے ہو، اگر نہیں دیکھ سکتے تو جان لو وہ تمہیں دیکھ رہے ہیں\" — صحیح مسلم"
                       : lang === "ar" ? "\"أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك\" — صحيح مسلم"
@@ -477,7 +477,7 @@ export default function GuidePage() {
             dir={isRtl ? "rtl" : "ltr"}
           >
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100">
-              <HelpCircle className="h-7 w-7 text-emerald-600" />
+              <HelpCircle className="h-7 w-7 text-emerald-700" />
             </div>
             <h2 className="text-xl font-bold text-emerald-900 mb-3">
               {GUIDE_PAGE_TEXTS.needHelp.title[lang]}

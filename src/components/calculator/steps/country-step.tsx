@@ -72,20 +72,20 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                   <span className="text-xl">{selectedCountry.flag}</span>
                   <div className="text-left">
                     <p className="text-sm font-semibold text-emerald-800">{selectedCountry.name}</p>
-                    <p className="text-xs text-emerald-600">{selectedCountry.currency} ({selectedCountry.currencySymbol})</p>
+                    <p className="text-xs text-emerald-700">{selectedCountry.currency} ({selectedCountry.currencySymbol})</p>
                   </div>
                 </>
               )}
             </div>
             <div className="flex items-center gap-2">
               {detectedInfo && formData.country === detectedCountry && (
-                <span className="flex items-center gap-1 text-[10px] text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded-full">
+                <span className="flex items-center gap-1 text-[10px] text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">
                   <MapPin className="h-2.5 w-2.5" />
-                  <span className="hidden sm:inline">{t(lang, "autoSelected")}</span>
+                  <span className="sr-only sm:not-sr-only">{t(lang, "autoSelected")}</span>
                 </span>
               )}
               <ChevronDown className={cn(
-                "h-4 w-4 text-emerald-600 transition-transform duration-200",
+                "h-4 w-4 text-emerald-700 transition-transform duration-200",
                 countryOpen && "rotate-180"
               )} />
             </div>
@@ -215,7 +215,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                   Gold Nisab <span className="font-arabic text-xs text-amber-400">{isLocal ? t(lang, "goldNisab") : "نصاب الذهب"}</span>
                 </Label>
                 {formData.nisabBasis === "gold" && (
-                  <span className="ml-auto text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">
+                  <span className="ml-auto text-xs font-medium text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                     {isLocal ? t(lang, "selected") : "Selected"}
                   </span>
                 )}
@@ -254,10 +254,10 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
               <div className="flex items-center gap-2 mb-2">
                 <div className="h-3 w-3 rounded-full bg-gray-400" />
                 <Label className="font-semibold text-gray-700">
-                  Silver Nisab <span className="font-arabic text-xs text-gray-400">{isLocal ? t(lang, "silverNisab") : "نصاب الفضة"}</span>
+                  Silver Nisab <span className="font-arabic text-xs text-gray-500">{isLocal ? t(lang, "silverNisab") : "نصاب الفضة"}</span>
                 </Label>
                 {formData.nisabBasis === "silver" && (
-                  <span className="ml-auto text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">
+                  <span className="ml-auto text-xs font-medium text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                     {isLocal ? t(lang, "selected") : "Selected"}
                   </span>
                 )}

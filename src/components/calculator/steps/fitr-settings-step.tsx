@@ -75,7 +75,7 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
                   <Label className="text-sm font-medium flex items-center gap-2">
                     <Users className="h-4 w-4 text-rose-500" />
                     Number of Family Members
-                    {isLocal && <span className="text-xs font-normal text-emerald-600/60">{t(lang, "familyMembers")}</span>}
+                    {isLocal && <span className="text-xs font-normal text-emerald-700">{t(lang, "familyMembers")}</span>}
                   </Label>
                   <NumberField
                     value={formData.fitrMembers || undefined}
@@ -141,7 +141,7 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
                   <span className="font-arabic text-sm text-indigo-400">{m.arabic}</span>
                 </div>
                 <p className="text-xs text-muted-foreground">{m.desc}</p>
-                {m.descLocal && <p className="text-[10px] text-emerald-600/60">{m.descLocal}</p>}
+                {m.descLocal && <p className="text-[10px] text-emerald-700">{m.descLocal}</p>}
                 {formData.madhab === m.value && (
                   <span className="mt-2 inline-block text-xs font-medium text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">
                     {isLocal ? t(lang, "selected") : "Selected"}

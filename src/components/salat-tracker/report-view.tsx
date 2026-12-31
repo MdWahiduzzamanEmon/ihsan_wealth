@@ -206,7 +206,7 @@ export function ReportView({ records, stats, t, getRecordsForRange }: ReportView
               {/* Header row */}
               <div />
               {Array.from(new Set(heatmapData.map((h) => h.day))).map((day) => (
-                <div key={day} className="text-center text-gray-400 font-medium">
+                <div key={day} className="text-center text-gray-500 font-medium">
                   {day}
                 </div>
               ))}
@@ -317,7 +317,7 @@ export function ReportView({ records, stats, t, getRecordsForRange }: ReportView
                   style={{ width: `${p.rate}%` }}
                 />
               </div>
-              <p className="text-[10px] text-gray-400 mt-1">{p.prayed}/{p.total} {t.prayed}</p>
+              <p className="text-[10px] text-gray-500 mt-1">{p.prayed}/{p.total} {t.prayed}</p>
             </div>
           ))}
         </div>
@@ -330,7 +330,7 @@ function StatCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-emerald-100 bg-white p-3 text-center">
       <p className="text-lg font-bold text-emerald-700">{value}</p>
-      <p className="text-[10px] text-gray-400">{label}</p>
+      <p className="text-[10px] text-gray-500">{label}</p>
     </div>
   );
 }

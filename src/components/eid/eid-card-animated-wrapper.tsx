@@ -112,7 +112,7 @@ export function EidCardAnimatedWrapper({
       <button
         type="button"
         onClick={handleReplay}
-        className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 px-3 py-1 rounded-full bg-white shadow-md border border-gray-200 text-xs text-gray-500 hover:text-emerald-600 hover:border-emerald-300 transition-all z-10"
+        className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 px-3 py-1 rounded-full bg-white shadow-md border border-gray-200 text-xs text-gray-500 hover:text-emerald-700 hover:border-emerald-300 transition-all z-10"
       >
         <RotateCcw className="h-3 w-3" />
         {replayLabel}

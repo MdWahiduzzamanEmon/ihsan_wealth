@@ -47,7 +47,7 @@ export function JummahCard({ record, t, lang, onToggleStatus, onToggleJamaah, on
         </div>
         <div>
           <h3 className="font-bold text-amber-800 text-sm">{t.jummahMubarak}</h3>
-          <p className="text-[10px] text-amber-600/70">{t.fridayBlessing}</p>
+          <p className="text-[10px] text-amber-700">{t.fridayBlessing}</p>
         </div>
       </div>
 
@@ -67,7 +67,7 @@ export function JummahCard({ record, t, lang, onToggleStatus, onToggleJamaah, on
           </button>
           <div>
             <span className="font-semibold text-gray-900">{name === "dhuhr" ? t.dhuhr : t.jummah}</span>
-            <span className="font-arabic text-sm text-gray-400 ml-2" dir="rtl">{t.jummahAr}</span>
+            <span className="font-arabic text-sm text-gray-500 ml-2" dir="rtl">{t.jummahAr}</span>
           </div>
         </div>
 
@@ -98,7 +98,7 @@ export function JummahCard({ record, t, lang, onToggleStatus, onToggleJamaah, on
                 aria-pressed={inJamaah}
                 className={`flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium transition-all active:scale-95 ${
                   inJamaah
-                    ? "bg-emerald-600 text-white"
+                    ? "bg-emerald-700 text-white"
                     : "bg-gray-100 text-gray-500 hover:bg-gray-200"
                 }`}
               >

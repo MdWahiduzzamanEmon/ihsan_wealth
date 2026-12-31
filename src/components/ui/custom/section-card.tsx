@@ -22,7 +22,7 @@ export function SectionCard({
   titleAr,
   description,
   icon: Icon,
-  iconColor = "text-emerald-600",
+  iconColor = "text-emerald-700",
   iconBg,
   badge,
   children,
@@ -46,7 +46,7 @@ export function SectionCard({
               <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2">
                 <span>{title}</span>
                 {titleAr && (
-                  <span className="font-arabic text-sm sm:text-base text-emerald-600/50 font-normal">
+                  <span className="font-arabic text-sm sm:text-base text-emerald-700 font-normal">
                     {titleAr}
                   </span>
                 )}
@@ -55,7 +55,7 @@ export function SectionCard({
             {badge}
           </div>
           {description && (
-            <CardDescription className="text-gray-400 mt-1 leading-relaxed">
+            <CardDescription className="text-gray-500 mt-1 leading-relaxed">
               {description}
             </CardDescription>
           )}

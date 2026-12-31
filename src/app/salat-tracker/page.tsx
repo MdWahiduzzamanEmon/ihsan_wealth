@@ -105,7 +105,7 @@ export default function SalatTrackerPage() {
               <h2 className="text-lg font-semibold text-gray-800 mb-2">{t.loginRequired}</h2>
               <p className="text-sm text-gray-500 mb-4">{t.loginToTrack}</p>
               <Link href="/auth/login">
-                <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                <Button className="bg-emerald-700 hover:bg-emerald-800 text-white">
                   <LogIn className="h-4 w-4 mr-2" />
                   Login
                 </Button>

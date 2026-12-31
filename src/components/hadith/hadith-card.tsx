@@ -105,7 +105,7 @@ export function HadithCard({ hadith, isFavorite, onToggleFavorite, lang, isHighl
           <div className="mt-4 flex items-center justify-center gap-1 relative">
             <button
               onClick={handleShare}
-              className="rounded-full p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+              className="rounded-full p-2 text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
               aria-label={t.share}
               title={t.share}
             >
@@ -113,7 +113,7 @@ export function HadithCard({ hadith, isFavorite, onToggleFavorite, lang, isHighl
             </button>
             <button
               onClick={handleCopy}
-              className="rounded-full p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+              className="rounded-full p-2 text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
               aria-label={t.copy}
               title={t.copy}
             >
@@ -126,7 +126,7 @@ export function HadithCard({ hadith, isFavorite, onToggleFavorite, lang, isHighl
                   "rounded-full p-2 transition-colors",
                   isFavorite
                     ? "text-rose-500 hover:bg-rose-50"
-                    : "text-gray-400 hover:text-rose-500 hover:bg-rose-50"
+                    : "text-gray-500 hover:text-rose-500 hover:bg-rose-50"
                 )}
                 aria-label={isFavorite ? t.removeFromFavorites : t.addToFavorites}
               >

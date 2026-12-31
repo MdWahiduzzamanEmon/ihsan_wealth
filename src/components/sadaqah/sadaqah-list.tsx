@@ -92,7 +92,7 @@ export function SadaqahList({ records, onDelete, lang }: SadaqahListProps) {
             <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-3">
               {lt.noDonationsDesc}
             </p>
-            <p className="font-arabic text-base text-amber-600/70">
+            <p className="font-arabic text-base text-amber-700">
               مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ
             </p>
             <p className="text-xs text-muted-foreground mt-1">
@@ -110,9 +110,9 @@ export function SadaqahList({ records, onDelete, lang }: SadaqahListProps) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-emerald-800">
-              <ListChecks className="h-5 w-5 text-emerald-600" />
+              <ListChecks className="h-5 w-5 text-emerald-700" />
               {lt.donationHistory}
-              <span className="font-arabic text-base text-emerald-600/50 font-normal">
+              <span className="font-arabic text-base text-emerald-700 font-normal">
                 سجل التبرعات
               </span>
             </CardTitle>

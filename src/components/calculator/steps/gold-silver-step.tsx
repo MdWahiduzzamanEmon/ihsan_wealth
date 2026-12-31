@@ -72,7 +72,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
               <div className="space-y-2">
                 <Label htmlFor="gold-weight" className="text-sm font-medium">
                   Weight
-                  {isLocal && <span className="text-xs font-normal text-emerald-600/60 ml-1">{t(lang, "weight")}</span>}
+                  {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "weight")}</span>}
                 </Label>
                 <NumberField
                   id="gold-weight"
@@ -84,7 +84,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
               <div className="space-y-2">
                 <Label className="text-sm font-medium">
                   Unit
-                  {isLocal && <span className="text-xs font-normal text-emerald-600/60 ml-1">{t(lang, "unit")}</span>}
+                  {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "unit")}</span>}
                 </Label>
                 <div className="flex gap-2">
                   {WEIGHT_UNITS.map((unit) => (
@@ -99,7 +99,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                       )}
                     >
                       {unit.label}
-                      {unit.labelLocal && <span className="block text-[10px] font-normal text-amber-600/60">{unit.labelLocal}</span>}
+                      {unit.labelLocal && <span className="block text-[10px] font-normal text-amber-700">{unit.labelLocal}</span>}
                     </button>
                   ))}
                 </div>
@@ -109,7 +109,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
             <div className="space-y-2">
               <Label className="text-sm font-medium">
                 Karat (Purity)
-                {isLocal && <span className="text-xs font-normal text-emerald-600/60 ml-1">{t(lang, "karatPurity")}</span>}
+                {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "karatPurity")}</span>}
               </Label>
               <div className="grid grid-cols-4 gap-2">
                 {KARATS.map((k) => (
@@ -125,7 +125,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                   >
                     <p className="text-sm font-bold">{k.label}</p>
                     <p className="text-xs text-muted-foreground">{k.desc}</p>
-                    {k.descLocal && <p className="text-[10px] text-emerald-600/60">{k.descLocal}</p>}
+                    {k.descLocal && <p className="text-[10px] text-emerald-700">{k.descLocal}</p>}
                   </button>
                 ))}
               </div>
@@ -141,7 +141,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                   <span className="font-medium">{pureGoldGrams.toFixed(2)}g</span> {isLocal ? t(lang, "pureGold") : "pure gold"}
                   {" = "}
                   <span className="font-bold">{formatCurrency(goldValue, formData.currency)}</span>
-                  <span className="text-xs text-amber-600/60 ml-2">({formData.goldKarat}K: {formatCurrency(goldRate * GRAMS_PER_TOLA, formData.currency)}/{vori})</span>
+                  <span className="text-xs text-amber-700 ml-2">({formData.goldKarat}K: {formatCurrency(goldRate * GRAMS_PER_TOLA, formData.currency)}/{vori})</span>
                 </p>
               </motion.div>
             )}
@@ -168,7 +168,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
               <div className="space-y-2">
                 <Label htmlFor="silver-weight" className="text-sm font-medium">
                   Weight
-                  {isLocal && <span className="text-xs font-normal text-emerald-600/60 ml-1">{t(lang, "weight")}</span>}
+                  {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "weight")}</span>}
                 </Label>
                 <NumberField
                   id="silver-weight"
@@ -180,7 +180,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
               <div className="space-y-2">
                 <Label className="text-sm font-medium">
                   Unit
-                  {isLocal && <span className="text-xs font-normal text-emerald-600/60 ml-1">{t(lang, "unit")}</span>}
+                  {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "unit")}</span>}
                 </Label>
                 <div className="flex gap-2">
                   {WEIGHT_UNITS.map((unit) => (

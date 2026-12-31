@@ -263,7 +263,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
               <div className="relative">
                 <Image
                   src="/favicon.svg"
-                  alt="IhsanWealth"
+                  alt=""
                   width={52}
                   height={52}
                   className="rounded-2xl shadow-lg shadow-black/30 ring-2 ring-white/10"

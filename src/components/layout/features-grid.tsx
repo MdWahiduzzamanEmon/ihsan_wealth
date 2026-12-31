@@ -30,9 +30,9 @@ export function FeaturesGrid() {
       {/* Section Header */}
       <div className="text-center mb-6 sm:mb-8">
         <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 mb-3">
-          <span className="font-arabic text-amber-600/60 text-xs">{t.bismillah}</span>
+          <span className="font-arabic text-amber-700 text-xs">{t.bismillah}</span>
           <div className="h-3 w-px bg-emerald-200" />
-          <span className="text-[10px] font-medium text-emerald-600 tracking-wide uppercase">IhsanWealth</span>
+          <span className="text-[10px] font-medium text-emerald-700 tracking-wide uppercase">IhsanWealth</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
           {t.title}{" "}
@@ -74,7 +74,7 @@ export function FeaturesGrid() {
                     <div className={`rounded-lg p-2 ${iconBg} group-hover:scale-110 transition-transform duration-300`}>
                       <Icon className="h-4 w-4" />
                     </div>
-                    <span className="font-arabic text-[10px] text-gray-300 group-hover:text-gray-400 transition-colors mt-1">{arabic}</span>
+                    <span className="font-arabic text-[10px] text-gray-300 group-hover:text-gray-500 transition-colors mt-1">{arabic}</span>
                   </div>
 
                   {/* Label */}
@@ -83,7 +83,7 @@ export function FeaturesGrid() {
                   </h3>
 
                   {/* Description */}
-                  <p className="text-[10px] text-gray-400 leading-relaxed mt-1 flex-1 line-clamp-2">
+                  <p className="text-[10px] text-gray-500 leading-relaxed mt-1 flex-1 line-clamp-2">
                     {description[lang]}
                   </p>
 

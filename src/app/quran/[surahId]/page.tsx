@@ -82,7 +82,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
           {/* Back link */}
           <Link
             href="/quran"
-            className="inline-flex items-center gap-1.5 text-sm text-emerald-600 hover:text-emerald-800 transition-colors mb-4"
+            className="inline-flex items-center gap-1.5 text-sm text-emerald-700 hover:text-emerald-800 transition-colors mb-4"
           >
             <ArrowLeft className="h-4 w-4" />
             {t.backToList}
@@ -94,14 +94,14 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
               <h1 className="text-xl font-bold text-emerald-900 mb-1">
                 {chapter.name_simple}
               </h1>
-              <p className="font-arabic text-2xl text-amber-600/80 mb-2" dir="rtl">
+              <p className="font-arabic text-2xl text-amber-700 mb-2" dir="rtl">
                 {chapter.name_arabic}
               </p>
-              <div className="flex items-center justify-center gap-3 text-xs text-gray-400">
+              <div className="flex items-center justify-center gap-3 text-xs text-gray-500">
                 <span className={`inline-flex items-center rounded-full px-2 py-0.5 font-medium ${
                   chapter.revelation_place === "makkah"
-                    ? "bg-amber-50 text-amber-600"
-                    : "bg-emerald-50 text-emerald-600"
+                    ? "bg-amber-50 text-amber-700"
+                    : "bg-emerald-50 text-emerald-700"
                 }`}>
                   {chapter.revelation_place === "makkah" ? t.meccan : t.medinan}
                 </span>
@@ -178,14 +178,14 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
           {/* Pagination */}
           {!loading && (hasMore || totalPages > 1) && (
             <div className="mt-8 text-center space-y-3">
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-500">
                 {t.page} {currentPage} {t.of} {totalPages}
               </p>
               {hasMore && (
                 <Button
                   onClick={loadMore}
                   disabled={loadingMore}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                  className="bg-emerald-700 hover:bg-emerald-800 text-white"
                 >
                   {loadingMore ? (
                     <>

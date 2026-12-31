@@ -86,7 +86,7 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
           {isLong && (
             <button
               onClick={() => setExpanded(!expanded)}
-              className="flex items-center gap-1 mx-auto mt-1 text-xs text-emerald-600 hover:text-emerald-800 transition-colors"
+              className="flex items-center gap-1 mx-auto mt-1 text-xs text-emerald-700 hover:text-emerald-800 transition-colors"
             >
               {expanded ? (
                 <>
@@ -131,8 +131,8 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
                 className={cn(
                   "rounded-full p-2 transition-colors",
                   speaking
-                    ? "text-emerald-600 bg-emerald-50"
-                    : "text-gray-400 hover:text-emerald-600 hover:bg-emerald-50"
+                    ? "text-emerald-700 bg-emerald-50"
+                    : "text-gray-500 hover:text-emerald-700 hover:bg-emerald-50"
                 )}
                 aria-label={speaking ? "Stop reading" : "Listen to dua"}
                 title={speaking ? "Stop reading" : "Listen to dua"}
@@ -147,7 +147,7 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
               </button>
               <button
                 onClick={handleCopy}
-                className="rounded-full p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+                className="rounded-full p-2 text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
                 aria-label="Copy dua"
                 title="Copy to clipboard"
               >
@@ -164,7 +164,7 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
                     "rounded-full p-2 transition-colors",
                     isFavorite
                       ? "text-rose-500 hover:bg-rose-50"
-                      : "text-gray-400 hover:text-rose-500 hover:bg-rose-50"
+                      : "text-gray-500 hover:text-rose-500 hover:bg-rose-50"
                   )}
                   aria-label={isFavorite ? dt.removeFromFavorites : dt.addToFavorites}
                   title={isFavorite ? dt.removeFromFavorites : dt.addToFavorites}

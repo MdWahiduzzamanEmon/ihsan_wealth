@@ -92,10 +92,10 @@ export function SadaqahForm({ onAdd, currencySymbol = "$", currencyCode = "USD",
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-emerald-800">
             <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
-              <Heart className="h-4 w-4 text-emerald-600" />
+              <Heart className="h-4 w-4 text-emerald-700" />
             </div>
             {ft.addSadaqah}
-            <span className="font-arabic text-base text-emerald-600/50 font-normal">
+            <span className="font-arabic text-base text-emerald-700 font-normal">
               تسجيل صدقة
             </span>
           </CardTitle>

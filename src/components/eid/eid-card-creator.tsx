@@ -239,7 +239,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
                 onClick={() => setLayout(l)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                   layout === l
-                    ? "bg-emerald-600 text-white shadow-sm"
+                    ? "bg-emerald-700 text-white shadow-sm"
                     : "bg-white text-gray-600 border border-gray-200 hover:border-emerald-300 hover:bg-emerald-50"
                 }`}
               >
@@ -301,7 +301,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
             placeholder={t.yourMessage + "..."}
             dir={isRTL ? "rtl" : "ltr"}
             rows={4}
-            className={`w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-200 focus:outline-none resize-none transition-all ${isRTL ? "pl-28" : "pr-28"}`}
+            className={`w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 placeholder:text-gray-500 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-200 focus:outline-none resize-none transition-all ${isRTL ? "pl-28" : "pr-28"}`}
           />
           <button
             type="button"
@@ -327,7 +327,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
           onChange={(e) => setName(e.target.value)}
           placeholder={t.yourName + "..."}
           dir={isRTL ? "rtl" : "ltr"}
-          className="w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-200 focus:outline-none transition-all"
+          className="w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-500 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-200 focus:outline-none transition-all"
         />
       </div>
 
@@ -358,7 +358,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
                       onClick={() => setFontStyle(fs)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                         fontStyle.id === fs.id
-                          ? "bg-emerald-600 text-white"
+                          ? "bg-emerald-700 text-white"
                           : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"
                       }`}
                     >
@@ -375,7 +375,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
                   </label>
                   <div className="flex gap-1">
                     {(["small", "medium", "large"] as TextSize[]).map((s) => (
-                      <button key={s} type="button" onClick={() => setMessageSize(s)} className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${messageSize === s ? "bg-emerald-600 text-white" : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"}`}>{t[s]}</button>
+                      <button key={s} type="button" onClick={() => setMessageSize(s)} className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${messageSize === s ? "bg-emerald-700 text-white" : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"}`}>{t[s]}</button>
                     ))}
                   </div>
                 </div>
@@ -385,7 +385,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
                   </label>
                   <div className="flex gap-1">
                     {(["small", "medium", "large"] as TextSize[]).map((s) => (
-                      <button key={s} type="button" onClick={() => setNameSize(s)} className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${nameSize === s ? "bg-emerald-600 text-white" : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"}`}>{t[s]}</button>
+                      <button key={s} type="button" onClick={() => setNameSize(s)} className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${nameSize === s ? "bg-emerald-700 text-white" : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"}`}>{t[s]}</button>
                     ))}
                   </div>
                 </div>
@@ -397,7 +397,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
 
       {/* Action Buttons (bottom) */}
       <div className="flex flex-wrap gap-2 justify-center pt-4">
-        <Button onClick={handleDownload} disabled={downloading} className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 rounded-xl px-5 h-10">
+        <Button onClick={handleDownload} disabled={downloading} className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2 rounded-xl px-5 h-10">
           {downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
           {t.download}
         </Button>
@@ -410,7 +410,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
           {t.shareWhatsApp}
         </Button>
         {canCopyImage && (
-          <Button onClick={handleCopyClipboard} variant="outline" className={`gap-2 rounded-xl px-5 h-10 ${copiedClipboard ? "border-emerald-400 text-emerald-600 bg-emerald-50" : "border-gray-300 text-gray-600 hover:bg-gray-50"}`}>
+          <Button onClick={handleCopyClipboard} variant="outline" className={`gap-2 rounded-xl px-5 h-10 ${copiedClipboard ? "border-emerald-400 text-emerald-700 bg-emerald-50" : "border-gray-300 text-gray-600 hover:bg-gray-50"}`}>
             {copiedClipboard ? <Check className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
             {copiedClipboard ? t.copiedToClipboard : t.copyToClipboard}
           </Button>
@@ -471,10 +471,10 @@ function EmailCaptchaModal({ lang, t, message, eidMubarak, onClose, onSent }: {
         <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-emerald-600" />
+              <ShieldCheck className="h-5 w-5 text-emerald-700" />
               {t.verifyTitle}
             </h3>
-            <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600"><X className="h-5 w-5" /></button>
+            <button type="button" onClick={onClose} className="text-gray-500 hover:text-gray-600"><X className="h-5 w-5" /></button>
           </div>
           <div>
             <label className="text-sm font-medium text-gray-700 block mb-1">{t.recipientEmail}</label>
@@ -490,7 +490,7 @@ function EmailCaptchaModal({ lang, t, message, eidMubarak, onClose, onSent }: {
           </div>
           <div className="flex gap-3">
             <Button variant="outline" onClick={onClose} className="flex-1 rounded-xl">{t.cancel}</Button>
-            <Button onClick={handleSend} disabled={!email || !captchaAnswer} className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl gap-2">
+            <Button onClick={handleSend} disabled={!email || !captchaAnswer} className="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl gap-2">
               <Mail className="h-4 w-4" />{t.verify}
             </Button>
           </div>

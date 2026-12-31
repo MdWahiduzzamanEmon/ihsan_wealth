@@ -104,10 +104,10 @@ export function EidCountdown({ lang, countryCode, variant = "full" }: EidCountdo
         <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-6 text-center">
           <div className="flex items-center justify-center gap-3 mb-2">
             <PartyPopper className="h-8 w-8 text-amber-500" />
-            <h3 className="text-2xl font-bold text-amber-800">{t.eidToday}</h3>
+            <h2 className="text-2xl font-bold text-amber-800">{t.eidToday}</h2>
             <PartyPopper className="h-8 w-8 text-amber-500 scale-x-[-1]" />
           </div>
-          <p className="font-arabic text-lg text-amber-600/70" dir="rtl">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</p>
+          <p className="font-arabic text-lg text-amber-700" dir="rtl">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</p>
         </div>
       </motion.div>
     );
@@ -123,12 +123,12 @@ export function EidCountdown({ lang, countryCode, variant = "full" }: EidCountdo
     >
       <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-5">
         <div className="flex items-center justify-center gap-2 mb-3 flex-wrap">
-          <Clock className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold text-emerald-800">
-            {t.countdown} {eidName && <span className="text-emerald-600/60 font-normal">— {eidName}</span>}
-          </h3>
+          <Clock className="h-4 w-4 text-emerald-700" />
+          <h2 className="text-sm font-semibold text-emerald-800">
+            {t.countdown} {eidName && <span className="text-emerald-700 font-normal">— {eidName}</span>}
+          </h2>
           {hijriDateStr && (
-            <span className="text-[10px] text-emerald-600/60">• {hijriDateStr}</span>
+            <span className="text-[10px] text-emerald-700">• {hijriDateStr}</span>
           )}
         </div>
 
@@ -145,7 +145,7 @@ export function EidCountdown({ lang, countryCode, variant = "full" }: EidCountdo
                   {String(unit.value).padStart(2, "0")}
                 </motion.span>
               </div>
-              <p className="text-[10px] sm:text-xs text-emerald-600 mt-1 font-medium">{unit.label}</p>
+              <p className="text-[10px] sm:text-xs text-emerald-700 mt-1 font-medium">{unit.label}</p>
             </div>
           ))}
         </div>

@@ -866,7 +866,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
     <section className="mx-auto max-w-4xl px-3 sm:px-4 py-8 sm:py-10" dir={isRtl ? "rtl" : "ltr"}>
       {/* Section Header */}
       <div className="text-center mb-6 sm:mb-8 px-2">
-        <p className="font-arabic text-xl sm:text-2xl text-amber-600/80 mb-1">
+        <p className="font-arabic text-xl sm:text-2xl text-amber-700 mb-1">
           أحكام الزكاة
         </p>
         <h2 className="text-xl sm:text-2xl font-bold text-emerald-900">
@@ -890,7 +890,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
         >
           <HandHeart className="h-4 w-4" />
           <span>{T.tabRecipients[lang]}</span>
-          <span className="font-arabic text-[10px] sm:text-xs opacity-70 hidden sm:inline">مستحقون</span>
+          <span className="font-arabic text-[10px] sm:text-xs opacity-70 sr-only sm:not-sr-only">مستحقون</span>
         </button>
         <button
           onClick={() => setActiveTab("givers")}
@@ -903,7 +903,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
         >
           <Scale className="h-4 w-4" />
           <span>{T.tabGivers[lang]}</span>
-          <span className="font-arabic text-[10px] sm:text-xs opacity-70 hidden sm:inline">واجب</span>
+          <span className="font-arabic text-[10px] sm:text-xs opacity-70 sr-only sm:not-sr-only">واجب</span>
         </button>
         <button
           onClick={() => setActiveTab("evidence")}
@@ -916,7 +916,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
         >
           <BookOpen className="h-4 w-4" />
           <span>{T.tabEvidence[lang]}</span>
-          <span className="font-arabic text-[10px] sm:text-xs opacity-70 hidden sm:inline">أدلة</span>
+          <span className="font-arabic text-[10px] sm:text-xs opacity-70 sr-only sm:not-sr-only">أدلة</span>
         </button>
         <button
           onClick={() => setActiveTab("exclusions")}
@@ -929,7 +929,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
         >
           <XCircle className="h-4 w-4" />
           <span>{T.tabExclusions[lang]}</span>
-          <span className="font-arabic text-[10px] sm:text-xs opacity-70 hidden sm:inline">مستثنیٰ</span>
+          <span className="font-arabic text-[10px] sm:text-xs opacity-70 sr-only sm:not-sr-only">مستثنیٰ</span>
         </button>
       </div>
 
@@ -1005,9 +1005,9 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
                         </div>
                         <div className="shrink-0 mt-1">
                           {expandedCard === i ? (
-                            <ChevronUp className="h-4 w-4 text-gray-400" />
+                            <ChevronUp className="h-4 w-4 text-gray-500" />
                           ) : (
-                            <ChevronDown className="h-4 w-4 text-gray-400" />
+                            <ChevronDown className="h-4 w-4 text-gray-500" />
                           )}
                         </div>
                       </div>
@@ -1026,7 +1026,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
                               {recipient.arabicEvidence}
                             </p>
                             {recipient.evidenceSource && (
-                              <p className="text-[10px] text-amber-600/50 mt-1 font-medium">
+                              <p className="text-[10px] text-amber-700 mt-1 font-medium">
                                 — {recipient.evidenceSource[lang]}
                               </p>
                             )}
@@ -1140,7 +1140,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 text-xs text-emerald-600/80 italic">
+                <p className="mt-3 text-xs text-emerald-700 italic">
                   {T.selfCheckFooter[lang]}
                 </p>
               </CardContent>
@@ -1159,7 +1159,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
           {/* Section heading */}
           <motion.div variants={staggerItem} className="mb-5">
             <div className="rounded-xl bg-gradient-to-br from-amber-50 to-white border border-amber-200 p-4 sm:p-5 text-center">
-              <BookOpen className="h-5 w-5 text-amber-600 mx-auto mb-2" />
+              <BookOpen className="h-5 w-5 text-amber-700 mx-auto mb-2" />
               <h3 className="text-sm font-bold text-amber-900">{T.scholarlyEvidence[lang]}</h3>
             </div>
           </motion.div>
@@ -1179,7 +1179,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
                   <p className="text-xs text-gray-600 italic text-center leading-relaxed" dir={isRtl ? "rtl" : "ltr"}>
                     &ldquo;{evidence.translation[lang]}&rdquo;
                   </p>
-                  <p className="text-[10px] text-emerald-600/60 text-center mt-1.5 font-medium">
+                  <p className="text-[10px] text-emerald-700 text-center mt-1.5 font-medium">
                     — {evidence.reference[lang]}
                   </p>
                 </div>
@@ -1202,7 +1202,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
                   <p className="text-xs text-gray-600 italic text-center leading-relaxed" dir={isRtl ? "rtl" : "ltr"}>
                     &ldquo;{evidence.translation[lang]}&rdquo;
                   </p>
-                  <p className="text-[10px] text-amber-600/60 text-center mt-1.5 font-medium">
+                  <p className="text-[10px] text-amber-700 text-center mt-1.5 font-medium">
                     — {evidence.reference[lang]}
                   </p>
                 </div>
