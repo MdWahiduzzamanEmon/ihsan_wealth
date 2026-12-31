@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useAuth } from "@/components/providers/auth-provider";
+import { SaveFailed } from "@/components/ui/custom/save-failed";
 import { useTasbihHistory, type TasbihSession } from "@/hooks/use-tasbih-history";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { Header } from "@/components/layout/header";
@@ -20,7 +21,7 @@ import { DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 export default function TasbihPage() {
   const { isAuthenticated, loading: authLoading } = useAuth();
-  const { sessions, todaySessions, todayTotal, addSession, deleteSession, isLoading } = useTasbihHistory();
+  const { sessions, todaySessions, todayTotal, addSession, deleteSession, isLoading, unsaved, retryUnsaved } = useTasbihHistory();
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const lang = getLangFromCountry(formData.country) as TransLang;
   const t = TASBIH_TEXTS[lang];
@@ -117,6 +118,7 @@ export default function TasbihPage() {
               {/* Counter */}
               <motion.div variants={fadeIn} initial="initial" animate="animate">
                 <TasbihCounter lang={lang} onSessionComplete={addSession} />
+                {unsaved > 0 && <SaveFailed lang={lang} onRetry={retryUnsaved} />}
               </motion.div>
 
               {/* Today's Stats */}

@@ -32,14 +32,15 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
   const convertGregorianToHijri = useCallback(() => {
     if (!gregorianInput) return;
     try {
-      const date = new Date(gregorianInput);
+      // Noon on the typed day; a bare date would be read as UTC and slip a day west of it.
+      const date = new Date(`${gregorianInput}T12:00:00`);
       if (isNaN(date.getTime())) return;
       const hijri = gregorianToHijri(date, adjustment);
       setHijriResult(hijri);
     } catch {
       // Invalid date
     }
-  }, [gregorianInput]);
+  }, [gregorianInput, adjustment]);
 
   const convertHijriToGregorian = useCallback(() => {
     const d = parseInt(hijriDay);
@@ -47,12 +48,12 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
     const y = parseInt(hijriYear);
     if (!d || !m || !y || m < 1 || m > 12 || d < 1 || d > 30) return;
     try {
-      const gDate = hijriToGregorian({ year: y, month: m, day: d });
+      const gDate = hijriToGregorian({ year: y, month: m, day: d }, adjustment);
       setGregorianResult(gDate);
     } catch {
       // Invalid date
     }
-  }, [hijriDay, hijriMonth, hijriYear]);
+  }, [hijriDay, hijriMonth, hijriYear, adjustment]);
 
   return (
     <div className="w-full">

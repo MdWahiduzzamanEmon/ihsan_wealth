@@ -96,6 +96,9 @@ export interface QazaEntry {
 
 // ─── Hook ───
 
+/** Rows asked for at a time: Supabase's own limit per request. */
+const FETCH_SIZE = 1000;
+
 export function useSalatTracker(countryCode?: string) {
   const { user, isAuthenticated, supabase } = useAuth();
   const [records, setRecords] = useState<SalatRecord[]>([]);
@@ -115,55 +118,57 @@ export function useSalatTracker(countryCode?: string) {
   }, [selectedDate, countryCode]);
 
   // ─── Fetch records ───
-  const fetchRecords = useCallback(async (): Promise<SalatRecord[]> => {
+  const userId = user?.id;
+  /** Whose records are on screen: a reload for the same person shows no placeholder. */
+  const loadedFor = useRef<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  /** All of the signed-in person's records, or null when they could not be read. */
+  const fetchRecords = useCallback(async (): Promise<SalatRecord[] | null> => {
+    if (!userId) return null;
     const id = ++fetchId.current;
-    setIsLoading(true);
+    if (loadedFor.current !== userId) setIsLoading(true);
     try {
       await supabase.auth.getSession();
-      const { data, error } = await supabase
-        .from("salat_records")
-        .select("*")
-        .order("date", { ascending: false })
-        .limit(500);
-
-      if (id !== fetchId.current) return [];
-      if (error) {
-        console.error("Failed to fetch salat records:", error.message);
-        return [];
-      } else {
-        const mapped = (data || []).map((row) => ({
-          id: row.id,
-          user_id: row.user_id,
-          date: row.date,
-          prayer_name: row.prayer_name as PrayerName,
-          prayer_type: row.prayer_type as PrayerType,
-          status: row.status as PrayerStatus,
-          in_jamaah: row.in_jamaah,
-          on_time: row.on_time,
-          created_at: row.created_at,
-        }));
-        setRecords(mapped);
-        return mapped;
+      const rows: SalatRecord[] = [];
+      for (let from = 0; ; from += FETCH_SIZE) {
+        const { data, error } = await supabase
+          .from("salat_records")
+          .select("*")
+          .eq("user_id", userId)
+          .order("date", { ascending: false })
+          .order("id")
+          .range(from, from + FETCH_SIZE - 1);
+        if (error) throw error;
+        rows.push(...((data || []) as SalatRecord[]));
+        if (!data || data.length < FETCH_SIZE) break;
       }
+      if (id !== fetchId.current) return null;
+      loadedFor.current = userId;
+      setRecords(rows);
+      setLoadFailed(false);
+      return rows;
     } catch (err) {
       console.error("Failed to fetch salat records:", err);
-      return [];
+      if (id === fetchId.current) setLoadFailed(true);
+      return null;
     } finally {
       if (id === fetchId.current) setIsLoading(false);
     }
-  }, [supabase]);
+  }, [supabase, userId]);
 
   useEffect(() => {
-    if (!isAuthenticated || !user) {
+    if (!userId) {
+      loadedFor.current = null;
       setRecords([]);
       setIsLoading(false);
       return;
     }
     // Fetch records and refresh streak cache on load
     fetchRecords().then((fresh) => {
-      if (fresh.length > 0) updateStreakCache(fresh);
+      if (fresh && fresh.length > 0) updateStreakCache(fresh);
     });
-  }, [isAuthenticated, user, fetchRecords]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [userId, fetchRecords]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ─── Toggle prayer (upsert) ───
   const togglePrayer = useCallback(
@@ -266,17 +271,17 @@ export function useSalatTracker(countryCode?: string) {
   );
 
   // ─── Update streak cache ───
-  const updateStreakCache = useCallback(async (freshRecords?: SalatRecord[]) => {
-    if (!user) return;
+  const updateStreakCache = useCallback(async (recs: SalatRecord[] | null) => {
+    if (!user || !recs) return;
     try {
-      const recs = freshRecords || records;
       const streak = computeStreak(recs);
       const fardRecords = recs.filter((r) => r.prayer_type === "fard" && r.status !== "missed" && !r.prayer_name.includes("_qaza_"));
       const onTimeRecords = fardRecords.filter((r) => r.on_time);
       const jamaahRecords = fardRecords.filter((r) => r.in_jamaah);
       const sunnahRecords = recs.filter((r) => r.prayer_type === "sunnah");
 
-      const displayName = userProfile(user).name;
+      // Named only if the person chose to be; otherwise the leaderboard shows no name.
+      const displayName = user.user_metadata?.show_on_leaderboard ? userProfile(user).name : null;
 
       await supabase.auth.getSession();
       await supabase.from("salat_streaks").upsert(
@@ -297,7 +302,7 @@ export function useSalatTracker(countryCode?: string) {
     } catch (err) {
       console.error("Failed to update streak cache:", err);
     }
-  }, [supabase, user, records]);
+  }, [supabase, user]);
 
   // ─── Computed values ───
 
@@ -411,8 +416,9 @@ export function useSalatTracker(countryCode?: string) {
           if (FARD_PRAYERS.includes(baseName as FardPrayer)) {
             madeUp[baseName] = (madeUp[baseName] || 0) + 1;
           }
-        } else if (r.status === "missed" && FARD_PRAYERS.includes(r.prayer_name as FardPrayer)) {
-          missed[r.prayer_name] = (missed[r.prayer_name] || 0) + 1;
+        } else if (r.status === "missed") {
+          const slot = fardSlot(r.prayer_name);
+          if (slot) missed[slot] = (missed[slot] || 0) + 1;
         }
       }
     }
@@ -509,80 +515,49 @@ export function useSalatTracker(countryCode?: string) {
 
     // Loading
     isLoading,
+    loadFailed,
   };
 }
 
 // ─── Streak computation ───
 
+/** Which of the five daily prayers a record stands for. Jumu'ah takes Dhuhr's place. */
+function fardSlot(name: PrayerName): FardPrayer | null {
+  const slot = name === "jummah" ? "dhuhr" : name;
+  return FARD_PRAYERS.includes(slot as FardPrayer) ? (slot as FardPrayer) : null;
+}
+
+function dayAfter(date: string, days = 1): string {
+  const d = new Date(date + "T12:00:00");
+  d.setDate(d.getDate() + days);
+  return getLocalDateStr(d);
+}
+
 function computeStreak(records: SalatRecord[]): { current: number; longest: number } {
-  // Group fard records by date
-  const dateMap = new Map<string, Set<string>>();
+  const today = getLocalDateStr();
+  const done = new Map<string, Set<FardPrayer>>();
+  let missedToday = false;
   for (const r of records) {
-    if (r.prayer_type === "fard" && (r.status === "prayed" || r.status === "late")) {
-      if (!dateMap.has(r.date)) dateMap.set(r.date, new Set());
-      dateMap.get(r.date)!.add(r.prayer_name);
+    const slot = r.prayer_type === "fard" ? fardSlot(r.prayer_name) : null;
+    if (!slot) continue;
+    if (r.status === "prayed" || r.status === "late") {
+      if (!done.has(r.date)) done.set(r.date, new Set());
+      done.get(r.date)!.add(slot);
+    } else if (r.status === "missed" && r.date === today) {
+      missedToday = true;
     }
   }
 
-  // Get sorted unique dates
-  const dates = Array.from(dateMap.keys()).sort().reverse();
-
-  // A day counts for streak if all 5 fard prayers are marked
-  let current = 0;
+  // A day counts when all five are prayed.
+  const full = [...done].filter(([, slots]) => slots.size === FARD_PRAYERS.length).map(([date]) => date).sort();
   let longest = 0;
-  let streak = 0;
-  const today = new Date();
-  today.setHours(12, 0, 0, 0);
-
-  for (let i = 0; i < dates.length; i++) {
-    const dateStr = dates[i];
-    const prayers = dateMap.get(dateStr);
-    const allFard = prayers && prayers.size >= 5;
-
-    if (i === 0) {
-      // Check if most recent date is today or yesterday
-      const d = new Date(dateStr + "T12:00:00");
-      const diff = Math.round((today.getTime() - d.getTime()) / 86400000);
-      if (diff > 1) break; // Gap too large, no current streak
-      if (!allFard) break;
-      streak = 1;
-    } else {
-      // Check consecutive days
-      const prev = new Date(dates[i - 1] + "T12:00:00");
-      const curr = new Date(dateStr + "T12:00:00");
-      const diff = Math.round((prev.getTime() - curr.getTime()) / 86400000);
-      if (diff !== 1 || !allFard) break;
-      streak++;
-    }
+  let run = 0;
+  let last = "";
+  for (const date of full) {
+    run = last && dayAfter(last) === date ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    last = date;
   }
-  current = streak;
-
-  // Longest streak: scan all dates
-  streak = 0;
-  const allDates = Array.from(dateMap.keys()).sort();
-  for (let i = 0; i < allDates.length; i++) {
-    const prayers = dateMap.get(allDates[i]);
-    const allFard = prayers && prayers.size >= 5;
-    if (!allFard) {
-      longest = Math.max(longest, streak);
-      streak = 0;
-      continue;
-    }
-    if (i === 0) {
-      streak = 1;
-    } else {
-      const prev = new Date(allDates[i - 1] + "T12:00:00");
-      const curr = new Date(allDates[i] + "T12:00:00");
-      const diff = Math.round((curr.getTime() - prev.getTime()) / 86400000);
-      if (diff === 1) {
-        streak++;
-      } else {
-        longest = Math.max(longest, streak);
-        streak = 1;
-      }
-    }
-  }
-  longest = Math.max(longest, streak, current);
-
-  return { current, longest };
+  const alive = !missedToday && (last === today || last === dayAfter(today, -1));
+  return { current: alive ? run : 0, longest };
 }

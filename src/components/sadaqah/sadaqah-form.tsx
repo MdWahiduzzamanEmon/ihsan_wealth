@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import type { TransLang } from "@/lib/islamic-content";
 import { getLocalDateStr } from "@/lib/date-utils";
+import { SaveFailed } from "@/components/ui/custom/save-failed";
 import { SADAQAH_FORM_TEXTS, SADAQAH_CATEGORY_LABELS } from "@/lib/sadaqah-texts";
 
 export interface SadaqahRecord {
@@ -36,7 +37,7 @@ export const SADAQAH_CATEGORIES: { value: string; label: string; icon: LucideIco
 ];
 
 interface SadaqahFormProps {
-  onAdd: (record: SadaqahRecord) => void;
+  onAdd: (record: SadaqahRecord) => Promise<boolean>;
   currencySymbol?: string;
   currencyCode?: string;
   lang: TransLang;
@@ -50,14 +51,18 @@ export function SadaqahForm({ onAdd, currencySymbol = "$", currencyCode = "USD",
   const [date, setDate] = useState(() => getLocalDateStr());
   const [notes, setNotes] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  /** Kept until the save succeeds, so trying again cannot add it twice. */
+  const pendingId = useRef("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = parseFloat(amount);
-    if (!parsed || parsed <= 0) return;
+    if (!parsed || parsed <= 0 || saving) return;
 
     const record: SadaqahRecord = {
-      id: crypto.randomUUID(),
+      id: (pendingId.current ||= crypto.randomUUID()),
       amount: parsed,
       currency: currencyCode,
       category,
@@ -65,7 +70,15 @@ export function SadaqahForm({ onAdd, currencySymbol = "$", currencyCode = "USD",
       notes: notes.trim(),
     };
 
-    onAdd(record);
+    setSaving(true);
+    setFailed(false);
+    const ok = await onAdd(record);
+    setSaving(false);
+    if (!ok) {
+      setFailed(true);
+      return;
+    }
+    pendingId.current = "";
     setAmount("");
     setNotes("");
     setShowSuccess(true);
@@ -175,6 +188,8 @@ export function SadaqahForm({ onAdd, currencySymbol = "$", currencyCode = "USD",
                   >
                     <Button
                       type="submit"
+                      disabled={saving}
+                      aria-busy={saving}
                       className="w-full h-10 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-semibold gap-2 shadow-md shadow-emerald-600/20"
                     >
                       <Heart className="h-4 w-4" />
@@ -184,6 +199,7 @@ export function SadaqahForm({ onAdd, currencySymbol = "$", currencyCode = "USD",
                 )}
               </AnimatePresence>
             </div>
+            {failed && <SaveFailed lang={lang} />}
           </form>
         </CardContent>
       </Card>

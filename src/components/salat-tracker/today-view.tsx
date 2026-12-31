@@ -19,6 +19,7 @@ import {
   type FardPrayer,
 } from "@/hooks/use-salat-tracker";
 import type { SalatTrackerTexts } from "@/lib/salat-tracker-texts";
+import type { TransLang } from "@/lib/islamic-content";
 
 interface TodayViewProps {
   selectedDate: string;
@@ -35,6 +36,7 @@ interface TodayViewProps {
     eidDay: "eid_al_fitr" | "eid_al_adha" | null;
   };
   t: SalatTrackerTexts;
+  lang: TransLang;
   isToday: boolean;
   sunnahEnabled: boolean;
   prayerTimes?: Record<string, string>;
@@ -68,6 +70,7 @@ export function TodayView({
   stats,
   dateContext,
   t,
+  lang,
   isToday,
   sunnahEnabled,
   prayerTimes,
@@ -217,8 +220,9 @@ export function TodayView({
           {/* Jummah card (replaces Dhuhr on Friday) */}
           {dateContext.isFriday && (
             <JummahCard
-              record={getRecord("jummah")}
+              record={getRecord("jummah") ?? getRecord("dhuhr")}
               t={t}
+              lang={lang}
               onToggleStatus={onToggleStatus}
               onToggleJamaah={handleToggleJamaah}
               onRemove={onRemove}

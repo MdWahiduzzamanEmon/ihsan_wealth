@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "lucide-react";
@@ -29,12 +29,27 @@ export function ConfirmDialog({
   onCancel,
 }: ConfirmDialogProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const textId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    cancelRef.current?.focus();
+    return () => before?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (open) {
-      cancelRef.current?.focus();
       const handleEsc = (e: KeyboardEvent) => {
         if (e.key === "Escape") onCancel();
+        if (e.key !== "Tab") return;
+        const buttons = [...(panelRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [])];
+        const edge = e.shiftKey ? buttons[0] : buttons[buttons.length - 1];
+        if (document.activeElement !== edge && panelRef.current?.contains(document.activeElement)) return;
+        e.preventDefault();
+        (e.shiftKey ? buttons[buttons.length - 1] : buttons[0])?.focus();
       };
       document.addEventListener("keydown", handleEsc);
       return () => document.removeEventListener("keydown", handleEsc);
@@ -60,6 +75,11 @@ export function ConfirmDialog({
 
           {/* Dialog */}
           <motion.div
+            ref={panelRef}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            aria-describedby={textId}
             className="relative bg-white rounded-xl shadow-xl max-w-sm w-full p-6"
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -71,8 +91,8 @@ export function ConfirmDialog({
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-base font-semibold text-gray-900">{title}</h3>
-                <p className="text-sm text-gray-500 mt-1">{description}</p>
+                <h3 id={titleId} className="text-base font-semibold text-gray-900">{title}</h3>
+                <p id={textId} className="text-sm text-gray-600 mt-1">{description}</p>
               </div>
             </div>
             <div className="flex items-center justify-end gap-3 mt-6">

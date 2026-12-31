@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -84,7 +84,11 @@ export default function HistoryPage() {
     }
   };
 
+  const addingPayment = useRef(false);
+
   const handleAddPayment = async (recordId: string) => {
+    if (addingPayment.current || !(parseFloat(paymentData.amount) > 0)) return;
+    addingPayment.current = true;
     const result = await addPayment({
       record_id: recordId,
       amount: parseFloat(paymentData.amount) || 0,
@@ -92,6 +96,7 @@ export default function HistoryPage() {
       category: paymentData.category,
       notes: paymentData.notes || undefined,
     });
+    addingPayment.current = false;
     if (result) {
       setPayments((prev) => ({
         ...prev,
@@ -586,7 +591,7 @@ export default function HistoryPage() {
                               <Button
                                 size="sm"
                                 onClick={() => handleAddPayment(record.id)}
-                                disabled={!paymentData.amount || !paymentData.recipient}
+                                disabled={!(parseFloat(paymentData.amount) > 0) || !paymentData.recipient}
                                 className="bg-emerald-600 hover:bg-emerald-700 gap-1 h-8 w-full"
                               >
                                 <Plus className="h-3.5 w-3.5" /> {t.add}

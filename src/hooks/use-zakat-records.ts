@@ -80,6 +80,10 @@ export function useZakatRecords() {
           is_above_nisab: result.isAboveNisab,
           zakat_amount: result.zakatAmount,
           breakdown: result.breakdown,
+          // A new figure has not been paid, whatever was said of the one it replaces.
+          calculated_at: new Date().toISOString(),
+          is_paid: false,
+          paid_at: null,
         }, {
           onConflict: "user_id,year,year_type",
         })
@@ -96,6 +100,21 @@ export function useZakatRecords() {
       setLoading(false);
     }
   }, [supabase, user]);
+
+  const hasRecord = useCallback(
+    async (year: number) => {
+      if (!user) return false;
+      await supabase.auth.getSession();
+      const { count } = await supabase
+        .from("zakat_records")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .eq("year", year)
+        .eq("year_type", "gregorian");
+      return Boolean(count);
+    },
+    [supabase, user]
+  );
 
   const fetchRecords = useCallback(async (filters?: {
     year?: number;
@@ -209,6 +228,7 @@ export function useZakatRecords() {
     loading,
     error,
     saveRecord,
+    hasRecord,
     fetchRecords,
     deleteRecord,
     markPaid,

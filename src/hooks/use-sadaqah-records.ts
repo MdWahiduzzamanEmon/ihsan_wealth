@@ -9,12 +9,14 @@ export function useSadaqahRecords() {
   const [records, setRecords] = useState<SadaqahRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
+  /** Whose records are on screen: a reload for the same person shows no placeholder. */
+  const loadedFor = useRef<string | null>(null);
 
   const userId = user?.id;
   const fetchRecords = useCallback(async () => {
     if (!userId) return;
     const id = ++fetchId.current;
-    setIsLoading(true);
+    if (loadedFor.current !== userId) setIsLoading(true);
     try {
       // Prime the client's auth state before querying
       await supabase.auth.getSession();
@@ -30,6 +32,7 @@ export function useSadaqahRecords() {
       if (error) {
         console.error("Failed to fetch sadaqah records:", error.message);
       } else {
+        loadedFor.current = userId;
         setRecords(
           (data || []).map((row) => ({
             id: row.id,
@@ -50,6 +53,7 @@ export function useSadaqahRecords() {
 
   useEffect(() => {
     if (!isAuthenticated || !user) {
+      loadedFor.current = null;
       setRecords([]);
       setIsLoading(false);
       return;
@@ -58,7 +62,7 @@ export function useSadaqahRecords() {
   }, [isAuthenticated, user, fetchRecords]);
 
   const addRecord = useCallback(
-    async (record: SadaqahRecord) => {
+    async (record: SadaqahRecord): Promise<boolean> => {
       try {
         await supabase.auth.getSession();
         const { error } = await supabase.from("sadaqah_records").insert({
@@ -70,13 +74,13 @@ export function useSadaqahRecords() {
           date: record.date,
           notes: record.notes || null,
         });
-        if (error) {
-          console.error("Failed to save sadaqah:", error.message);
-        } else {
-          await fetchRecords();
-        }
+        // The same row sent twice is already saved.
+        if (error && error.code !== "23505") throw error;
+        await fetchRecords();
+        return true;
       } catch (err) {
         console.error("Failed to save sadaqah:", err);
+        return false;
       }
     },
     [supabase, user, fetchRecords]

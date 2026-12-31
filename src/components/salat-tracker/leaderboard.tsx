@@ -11,8 +11,14 @@ import {
 } from "@/hooks/use-salat-leaderboard";
 import type { SalatTrackerTexts } from "@/lib/salat-tracker-texts";
 import { ListSkeleton } from "@/components/ui/custom/loading-skeleton";
+import { useAuth } from "@/components/providers/auth-provider";
+import { SaveFailed } from "@/components/ui/custom/save-failed";
+import { ACTION_TEXTS } from "@/lib/action-texts";
+import { userProfile } from "@/lib/user-profile";
+import type { TransLang } from "@/lib/islamic-content";
 
 interface LeaderboardProps {
+  lang: TransLang;
   t: SalatTrackerTexts;
 }
 
@@ -31,8 +37,24 @@ const CATEGORIES: {
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
-export function Leaderboard({ t }: LeaderboardProps) {
-  const { getRanking, getUserRank, currentUserId, isLoading } = useSalatLeaderboard();
+export function Leaderboard({ t, lang }: LeaderboardProps) {
+  const { getRanking, getUserRank, currentUserId, isLoading, refetch } = useSalatLeaderboard();
+  const { user, supabase } = useAuth();
+  const shown = Boolean(user?.user_metadata?.show_on_leaderboard);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const showName = async (show: boolean) => {
+    setSaving(true);
+    setFailed(false);
+    const { error } = await supabase.auth.updateUser({ data: { show_on_leaderboard: show } });
+    const row = error
+      ? null
+      : await supabase.from("salat_streaks").update({ display_name: show ? userProfile(user).name : null }).eq("user_id", user!.id);
+    if (error || row?.error) setFailed(true);
+    await refetch();
+    setSaving(false);
+  };
   const [category, setCategory] = useState<LeaderboardCategory>("streak");
 
   const catConfig = CATEGORIES.find((c) => c.id === category)!;
@@ -72,6 +94,12 @@ export function Leaderboard({ t }: LeaderboardProps) {
         <Trophy className="h-5 w-5 text-amber-500" />
         <h3 className="font-bold text-gray-900">{t[catConfig.labelKey] as string}</h3>
       </div>
+
+      <label className="flex min-h-11 items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm text-gray-700">
+        <input type="checkbox" checked={shown} disabled={saving} onChange={(e) => showName(e.target.checked)} className="h-5 w-5 accent-emerald-700" />
+        {ACTION_TEXTS[lang].showName}
+      </label>
+      {failed && <SaveFailed lang={lang} />}
 
       {/* Ranking list */}
       {isLoading ? (

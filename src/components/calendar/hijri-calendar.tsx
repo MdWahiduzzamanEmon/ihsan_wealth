@@ -66,7 +66,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
     const days: CalendarDay[] = [];
 
     // Find what day of the week the 1st falls on
-    const firstOfMonth = hijriToGregorian({ year: currentYear, month: currentMonth, day: 1 });
+    const firstOfMonth = hijriToGregorian({ year: currentYear, month: currentMonth, day: 1 }, adjustment);
     const startDayOfWeek = firstOfMonth.getDay(); // 0=Sun, 6=Sat
 
     // Fill in previous month days
@@ -76,7 +76,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
 
     for (let i = startDayOfWeek - 1; i >= 0; i--) {
       const hijriDay = daysInPrevMonth - i;
-      const gDate = hijriToGregorian({ year: prevYear, month: prevMonth, day: hijriDay });
+      const gDate = hijriToGregorian({ year: prevYear, month: prevMonth, day: hijriDay }, adjustment);
       days.push({
         hijriDay,
         gregorianDate: gDate,
@@ -88,7 +88,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
 
     // Current month days
     for (let d = 1; d <= daysInMonth; d++) {
-      const gDate = hijriToGregorian({ year: currentYear, month: currentMonth, day: d });
+      const gDate = hijriToGregorian({ year: currentYear, month: currentMonth, day: d }, adjustment);
       const isToday =
         currentYear === todayHijri.year &&
         currentMonth === todayHijri.month &&
@@ -107,7 +107,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
     const nextYear = currentMonth === 12 ? currentYear + 1 : currentYear;
     const remaining = 42 - days.length;
     for (let d = 1; d <= remaining; d++) {
-      const gDate = hijriToGregorian({ year: nextYear, month: nextMonth, day: d });
+      const gDate = hijriToGregorian({ year: nextYear, month: nextMonth, day: d }, adjustment);
       days.push({
         hijriDay: d,
         gregorianDate: gDate,
@@ -118,7 +118,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
     }
 
     return days;
-  }, [currentYear, currentMonth, daysInMonth, todayHijri]);
+  }, [currentYear, currentMonth, daysInMonth, todayHijri, adjustment]);
 
   const goToPrevMonth = useCallback(() => {
     setDirection(-1);
@@ -309,7 +309,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
                 year: currentYear,
                 month: currentMonth,
                 day: selectedDay,
-              });
+              }, adjustment);
               return (
                 <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/50 to-amber-50/30 p-4">
                   <div className="flex items-center justify-between mb-2">

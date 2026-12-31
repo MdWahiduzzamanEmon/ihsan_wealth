@@ -18,6 +18,8 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
+const samePerson = (a: User | null, b: User | null) => a?.id === b?.id && a?.updated_at === b?.updated_at;
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const supabase = useMemo(() => createClient(), []);
   const [user, setUser] = useState<User | null>(null);
@@ -33,7 +35,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
-      setUser(session?.user ?? null);
+      // Supabase repeats SIGNED_IN on every return to the tab; a new object would reload every list.
+      const next = session?.user ?? null;
+      setUser((previous) => (samePerson(previous, next) ? previous : next));
       setLoading(false);
     });
 

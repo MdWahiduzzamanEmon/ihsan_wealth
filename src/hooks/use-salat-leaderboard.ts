@@ -24,7 +24,6 @@ export function useSalatLeaderboard() {
 
   const fetchLeaderboard = useCallback(async () => {
     const id = ++fetchId.current;
-    setIsLoading(true);
     try {
       await supabase.auth.getSession();
       const { data, error } = await supabase
@@ -89,6 +88,7 @@ export function useSalatLeaderboard() {
   };
 
   return {
+    refetch: fetchLeaderboard,
     entries,
     getRanking,
     getUserRank,

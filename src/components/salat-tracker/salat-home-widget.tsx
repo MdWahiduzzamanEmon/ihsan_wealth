@@ -101,8 +101,9 @@ export function SalatHomeWidget() {
         <div className="p-3 space-y-1.5">
           {friday && (
             <JummahCard
-              record={selectedDateRecords.find((r) => r.prayer_name === "jummah")}
+              record={selectedDateRecords.find((r) => r.prayer_name === "jummah") ?? selectedDateRecords.find((r) => r.prayer_name === "dhuhr")}
               t={t}
+              lang={lang}
               onToggleStatus={handleToggleStatus}
               onToggleJamaah={handleToggleJamaah}
               onRemove={handleRemove}

@@ -24,6 +24,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { ACTION_TEXTS } from "@/lib/action-texts";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
 interface SummaryDashboardProps {
   result: ZakatResult;
@@ -52,14 +54,22 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
   const lang = getLangFromCountry(countryCode);
   const texts = UI_TEXTS[lang];
   const { isAuthenticated } = useAuth();
-  const { saveRecord, loading: saving, error: saveError } = useZakatRecords();
+  const { saveRecord, hasRecord, loading: saving, error: saveError } = useZakatRecords();
+  const [confirmReplace, setConfirmReplace] = useState(false);
+  const actions = ACTION_TEXTS[lang];
   const [saved, setSaved] = useState(false);
   const [showCertificateModal, setShowCertificateModal] = useState(false);
 
-  const handleSave = async () => {
+  const save = async () => {
     if (!formData || !prices) return;
+    setConfirmReplace(false);
     const record = await saveRecord(formData, result, prices);
     if (record) setSaved(true);
+  };
+
+  const handleSave = async () => {
+    if (await hasRecord(new Date().getFullYear())) setConfirmReplace(true);
+    else await save();
   };
 
   // Bar chart data for asset breakdown
@@ -416,6 +426,16 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
         currency={currency}
         nisabBasis={nisabBasis}
         countryCode={countryCode}
+      />
+      <ConfirmDialog
+        open={confirmReplace}
+        title={actions.replaceTitle}
+        description={actions.replaceBody}
+        confirmLabel={actions.replace}
+        cancelLabel={actions.cancel}
+        variant="warning"
+        onConfirm={save}
+        onCancel={() => setConfirmReplace(false)}
       />
     </motion.div>
   );

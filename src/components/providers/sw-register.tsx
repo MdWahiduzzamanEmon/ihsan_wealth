@@ -6,41 +6,22 @@ export function ServiceWorkerRegister() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
 
+    // Pages and scripts are asked for from the network first, so a new version arrives with the
+    // next page: nothing is reloaded under a half-typed form or a running count.
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let gone = false;
     navigator.serviceWorker
       .register("/sw.js")
       .then((registration) => {
-        // Check for updates every 60 seconds
-        setInterval(() => {
-          registration.update();
-        }, 60 * 1000);
-
-        // When a new SW is found and installed, activate it immediately
-        registration.addEventListener("updatefound", () => {
-          const newWorker = registration.installing;
-          if (!newWorker) return;
-
-          newWorker.addEventListener("statechange", () => {
-            // New SW is active and ready — reload to get fresh code
-            if (
-              newWorker.state === "activated" &&
-              navigator.serviceWorker.controller
-            ) {
-              window.location.reload();
-            }
-          });
-        });
+        if (!gone) timer = setInterval(() => registration.update(), 60 * 60 * 1000);
       })
       .catch(() => {
-        // SW registration failed silently
+        // The site works without it
       });
-
-    // Also handle the case where a new SW takes control
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (refreshing) return;
-      refreshing = true;
-      window.location.reload();
-    });
+    return () => {
+      gone = true;
+      clearInterval(timer);
+    };
   }, []);
 
   return null;

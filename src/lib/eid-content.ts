@@ -466,9 +466,7 @@ export function getNextEidInfo(countryCode: string): EidDateInfo {
   let closest: { date: Date; name: string; eidType: "fitr" | "adha" } | null = null;
 
   for (const c of candidates) {
-    const gregDate = hijriToGregorian({ year: c.year, month: c.m, day: c.d });
-    // Adjust for local moon sighting: BD adjustment=-1 → local Eid is 1 day later
-    gregDate.setDate(gregDate.getDate() - adjustment);
+    const gregDate = hijriToGregorian({ year: c.year, month: c.m, day: c.d }, adjustment);
 
     if (gregDate.getTime() >= now.getTime() - 86400000) {
       if (!closest || gregDate.getTime() < closest.date.getTime()) {

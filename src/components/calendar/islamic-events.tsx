@@ -208,7 +208,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
                 year: todayHijri.year,
                 month: item.month,
                 day: item.day,
-              });
+              }, adjustment);
 
               return (
                 <motion.div

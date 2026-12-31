@@ -7,6 +7,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/providers/auth-provider";
 import { EID_PAGE_TEXTS } from "@/lib/eid-content";
+import { SaveFailed } from "@/components/ui/custom/save-failed";
+import { ACTION_REMOVE } from "@/lib/action-texts";
 import type { TransLang } from "@/lib/islamic-content";
 import { SITE_HOST } from "@/lib/constants";
 import { ListSkeleton } from "@/components/ui/custom/loading-skeleton";
@@ -67,6 +69,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
   const [entries, setEntries] = useState<EidiEntry[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const year = new Date().getFullYear();
 
@@ -89,7 +92,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
           amount: r.amount,
         })));
       } else {
-        setEntries([{ id: "new-1", name: "", amount: 0 }]);
+        setEntries([{ id: crypto.randomUUID(), name: "", amount: 0 }]);
       }
       setIsLoading(false);
     })();
@@ -98,7 +101,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
   const total = entries.reduce((sum, e) => sum + (e.amount || 0), 0);
 
   const addEntry = () => {
-    setEntries((prev) => [...prev, { id: `new-${Date.now()}`, name: "", amount: 0 }]);
+    setEntries((prev) => [...prev, { id: crypto.randomUUID(), name: "", amount: 0 }]);
   };
 
   const removeEntry = useCallback(async (entry: EidiEntry) => {
@@ -113,7 +116,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
 
   const updateEntry = (id: string, field: "name" | "amount", value: string | number) => {
     setEntries((prev) =>
-      prev.map((e) => (e.id === id ? { ...e, [field]: field === "amount" ? Number(value) || 0 : value } : e))
+      prev.map((e) => (e.id === id ? { ...e, [field]: field === "amount" ? Math.max(0, Number(value) || 0) : value } : e))
     );
   };
 
@@ -122,22 +125,16 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
     if (!user || !entry.name.trim()) return;
     await supabase.auth.getSession();
 
-    if (entry.dbId) {
-      await supabase.from("eidi_records").update({
-        giver_name: entry.name,
-        amount: entry.amount,
-      }).eq("id", entry.dbId);
-    } else {
-      const { data } = await supabase.from("eidi_records").insert({
-        user_id: user.id,
-        year,
-        giver_name: entry.name,
-        amount: entry.amount,
-      }).select("id").single();
-      if (data) {
-        setEntries((prev) => prev.map((e) => e.id === entry.id ? { ...e, dbId: data.id } : e));
-      }
-    }
+    // Marked as stored before the answer, so that removing it meanwhile also removes the row.
+    setEntries((prev) => prev.map((e) => (e.id === entry.id ? { ...e, dbId: entry.id } : e)));
+    const { error } = await supabase.from("eidi_records").upsert({
+      id: entry.id,
+      user_id: user.id,
+      year,
+      giver_name: entry.name,
+      amount: entry.amount,
+    });
+    setSaveFailed(Boolean(error));
   }, [user, supabase, year]);
 
   const handleDownload = useCallback(async () => {
@@ -216,6 +213,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
                 onChange={(e) => updateEntry(entry.id, "name", e.target.value)}
                 onBlur={() => saveEntry(entry)}
                 placeholder={t.relativeName}
+                aria-label={`${t.relativeName} ${i + 1}`}
                 dir={isRTL ? "rtl" : "ltr"}
                 className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-emerald-400 focus:ring-1 focus:ring-emerald-200 focus:outline-none"
               />
@@ -225,12 +223,15 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
                 onChange={(e) => updateEntry(entry.id, "amount", e.target.value)}
                 onBlur={() => saveEntry(entry)}
                 placeholder={t.amount}
+                aria-label={`${t.amount} ${i + 1}`}
+                min={0}
                 className="w-24 rounded-lg border border-gray-200 px-3 py-2 text-sm text-center focus:border-emerald-400 focus:ring-1 focus:ring-emerald-200 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => removeEntry(entry)}
                 disabled={entries.length <= 1}
+                aria-label={`${ACTION_REMOVE[lang]} ${i + 1}`}
                 className="p-1.5 rounded-lg text-gray-300 hover:text-red-500 hover:bg-red-50 disabled:opacity-30 transition-all"
               >
                 <Trash2 className="h-4 w-4" />
@@ -248,6 +249,8 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
         <Plus className="h-4 w-4" />
         {t.addRelative}
       </Button>
+
+      {saveFailed && <SaveFailed lang={lang} />}
 
       {/* Result Card */}
       <div ref={resultRef} className="bg-gradient-to-br from-emerald-800 to-teal-900 rounded-2xl p-6 text-center">

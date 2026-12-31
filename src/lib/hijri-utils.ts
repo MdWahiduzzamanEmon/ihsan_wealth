@@ -78,7 +78,17 @@ export function gregorianToHijri(date: Date, adjustment: number = 0): HijriDate 
   return parseHijriParts(adjusted);
 }
 
-export function hijriToGregorian(hijri: HijriDate): Date {
+/**
+ * The Gregorian day of a Hijri date.
+ * @param adjustment the same country adjustment `gregorianToHijri` takes: -1 means the day comes one later.
+ */
+export function hijriToGregorian(hijri: HijriDate, adjustment: number = 0): Date {
+  const date = ummAlQuraDate(hijri);
+  date.setDate(date.getDate() - adjustment);
+  return date;
+}
+
+function ummAlQuraDate(hijri: HijriDate): Date {
   // Binary search: find the Gregorian date whose Hijri representation matches
   // Start with an approximate Gregorian date
   const approxDays = Math.round((hijri.year - 1) * 354.36667 + (hijri.month - 1) * 29.53 + hijri.day);
