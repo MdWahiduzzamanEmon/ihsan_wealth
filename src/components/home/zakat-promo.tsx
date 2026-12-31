@@ -124,7 +124,7 @@ export function ZakatPromo({ lang }: { lang: TransLang }) {
               className="inline-flex items-center gap-2 rounded-lg bg-amber-700 px-5 py-2.5 text-sm font-semibold text-white shadow transition-all hover:bg-amber-800 hover:shadow-md"
             >
               {t.btn}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className={`h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
             </Link>
           </div>
 

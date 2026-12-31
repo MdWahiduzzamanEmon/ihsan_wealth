@@ -13,6 +13,7 @@ import {
 import { useVisitorCount } from "@/hooks/use-visitor-count";
 import { GRID_FEATURES } from "@/lib/app-features";
 import { SupportBanner } from "@/components/layout/support-banner";
+import { useToday } from "@/hooks/use-today";
 
 function LinkedInIcon({ className }: { className?: string }) {
   return (
@@ -55,6 +56,8 @@ interface FooterProps {
 }
 
 export function Footer({ countryCode = "BD" }: FooterProps) {
+  // The page is built once: the year is the reader's, not the build's.
+  const year = useToday().slice(0, 4);
   const lang = getLangFromCountry(countryCode);
   const texts = UI_TEXTS[lang];
   const linkTexts = FOOTER_LINKS_TEXTS[lang];
@@ -213,7 +216,7 @@ export function Footer({ countryCode = "BD" }: FooterProps) {
           {/* Developer credit with social links */}
           <div className="flex items-center gap-3">
             <p className="text-[11px] text-emerald-400/60">
-              &copy; {new Date().getFullYear()} IhsanWealth. Built with care by{" "}
+              &copy; {year} IhsanWealth. Built with care by{" "}
               <a
                 href="https://www.linkedin.com/in/md-wahiduzzaman-emon-51b559173/"
                 target="_blank"

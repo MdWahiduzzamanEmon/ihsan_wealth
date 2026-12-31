@@ -1,5 +1,6 @@
 "use client";
 
+import { useToday } from "@/hooks/use-today";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Moon } from "lucide-react";
@@ -17,6 +18,7 @@ import { PAGES } from "@/lib/seo";
 export default function CalendarPage() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const hijriAdjust = useMemo(() => getHijriAdjustment(formData.country), [formData.country]);
+  const today = useToday();
   const todayHijri = useMemo(() => gregorianToHijri(new Date(), hijriAdjust), [hijriAdjust]);
   const monthName = getHijriMonthName(todayHijri.month);
   const dayName = getHijriDayName(new Date().getDay());
@@ -69,6 +71,7 @@ export default function CalendarPage() {
 
           <div className="relative mx-auto max-w-5xl px-4 text-center">
             <motion.div
+              className={today ? undefined : "invisible"}
               initial={{ y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}

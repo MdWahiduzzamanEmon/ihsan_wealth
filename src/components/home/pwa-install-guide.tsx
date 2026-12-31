@@ -221,7 +221,7 @@ export function PWAInstallGuide({ lang }: PWAInstallGuideProps) {
             {deferredPrompt ? (
               <button
                 onClick={handleInstall}
-                className="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 hover:from-emerald-500 hover:to-emerald-600 hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
+                className="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-800 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 hover:from-emerald-800 hover:to-emerald-900 hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
               >
                 <Download className="h-4 w-4" />
                 {t.installBtn}

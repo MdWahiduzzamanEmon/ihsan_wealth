@@ -1,5 +1,7 @@
 "use client";
 
+import { useToday } from "@/hooks/use-today";
+import { Skeleton } from "@/components/ui/custom/loading-skeleton";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -31,6 +33,7 @@ export default function HadithPage() {
   const t = HADITH_TEXTS[lang];
   const isRtl = lang === "ar" || lang === "ur";
 
+  const today = useToday();
   const todaysIndex = getTodaysHadithIndex();
   const todaysHadith = HADITHS[todaysIndex];
 
@@ -69,13 +72,13 @@ export default function HadithPage() {
               <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
               <h2 className="text-sm font-semibold text-amber-700 uppercase tracking-wide">{t.todaysHadith}</h2>
             </div>
-            <HadithCard
+            {!today ? <Skeleton className="h-64 rounded-xl" /> : <HadithCard
               hadith={todaysHadith}
               isFavorite={favorites.includes(todaysHadith.id)}
               onToggleFavorite={toggleFavorite}
               lang={lang}
               isHighlighted
-            />
+            />}
           </motion.div>
 
           {/* Filter tabs */}

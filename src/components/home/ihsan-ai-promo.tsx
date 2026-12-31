@@ -180,7 +180,7 @@ export function IhsanAIPromo({ lang }: { lang: TransLang }) {
           <div className="flex-1 space-y-3">
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-amber-400" />
-              <span className="font-arabic text-sm text-emerald-300/70">
+              <span className="font-arabic text-sm text-emerald-300">
                 مساعد ذكاء اصطناعي إسلامي
               </span>
             </div>

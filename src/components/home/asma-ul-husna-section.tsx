@@ -9,6 +9,7 @@ import { ASMA_UL_HUSNA } from "@/lib/asma-ul-husna-data";
 import { useNameSpeech } from "@/hooks/use-name-speech";
 import type { TransLang } from "@/lib/islamic-content";
 import { ACTION_TEXTS } from "@/lib/action-texts";
+import { useToday } from "@/hooks/use-today";
 
 const TEXTS: Record<TransLang, {
   sectionTitle: string;
@@ -26,10 +27,10 @@ const TEXTS: Record<TransLang, {
 
 const GRID_NAMES = ASMA_UL_HUSNA.slice(0, 20);
 
-function getDayOfYear(): number {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  return Math.floor((now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+/** Day of the year of a "YYYY-MM-DD" date. */
+function dayOfYear(date: string): number {
+  const [y, m, d] = date.split("-").map(Number);
+  return (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 86_400_000;
 }
 
 export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
@@ -38,25 +39,20 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
   const { speak, current, speaking, loading } = useNameSpeech();
 
   // Carousel state - starts from "name of the day" and auto-rotates
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const [stopped, setStopped] = useState(false);
-  const paused = hovered || stopped;
-  const actions = ACTION_TEXTS[lang];
+  // The page is built once and read on any day: the day's name is chosen once today is known.
+  const today = useToday();
+  const dayIndex = today ? dayOfYear(today) % 99 : 0;
+  const [chosen, setChosen] = useState<number | null>(null);
+  const currentIndex = chosen ?? dayIndex;
   const currentName = ASMA_UL_HUSNA[currentIndex];
-
-  // The page is built once and read on any day, so the day's name is chosen in the browser.
-  useEffect(() => {
-    setCurrentIndex(getDayOfYear() % 99);
-  }, []);
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % 99);
+      setChosen((prev) => ((prev ?? dayIndex) + 1) % 99);
     }, 5000);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, dayIndex]);
 
   const handleSpeak = useCallback((arabic: string, e?: React.MouseEvent) => {
     e?.preventDefault();
@@ -96,8 +92,8 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
         className="mb-6"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => setHovered(true)}
-        onBlur={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
       >
         <div className="relative overflow-hidden rounded-2xl border border-emerald-200/60 bg-gradient-to-br from-emerald-50 via-white to-amber-50/40 p-5 sm:p-7 shadow-sm">
           {/* Decorative pattern */}
@@ -172,12 +168,12 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
                   <button
                     key={i}
                     type="button"
-                    onClick={() => setCurrentIndex(dotIndex)}
+                    onClick={() => setChosen(dotIndex)}
                     aria-label={`${t.spotlightLabel} ${dotIndex + 1}`}
                     aria-current={active || undefined}
                     className="grid h-6 w-6 place-items-center"
                   >
-                    <span className={`rounded-full transition-all ${active ? "h-2 w-2 bg-emerald-600" : "h-1.5 w-1.5 bg-emerald-300"}`} />
+                    <span className={`rounded-full transition-all ${active ? "h-2 w-2 bg-emerald-800" : "h-1.5 w-1.5 bg-emerald-600"}`} />
                   </button>
                 );
               })}
@@ -244,7 +240,7 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
       >
         <Link
           href="/99-names"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow-md hover:from-emerald-700 hover:to-emerald-800 transition-all active:scale-[0.98]"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow-md hover:from-emerald-800 hover:to-emerald-900 transition-all active:scale-[0.98]"
         >
           {t.exploreAll}
           <ArrowRight className={`h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />

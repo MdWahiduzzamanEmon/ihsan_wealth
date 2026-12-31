@@ -28,7 +28,7 @@ import { DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
 type Tab = "today" | "reports" | "leaderboard" | "qaza";
 
 export default function SalatTrackerPage() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const lang = getLangFromCountry(formData.country) as TransLang;
   const t = SALAT_TRACKER_TEXTS[lang];
@@ -95,7 +95,9 @@ export default function SalatTrackerPage() {
           </div>
 
           {/* Login gate */}
-          {!isAuthenticated ? (
+          {authLoading ? (
+            <DashboardSkeleton label={t.loading} />
+          ) : !isAuthenticated ? (
             <motion.div
               className="rounded-xl border border-emerald-200 bg-white p-8 text-center"
               initial={{ y: 20 }}

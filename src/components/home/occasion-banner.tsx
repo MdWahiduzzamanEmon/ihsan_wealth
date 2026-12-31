@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { fadeIn } from "@/lib/animations";
 import { getActiveOccasions, THEMES } from "@/lib/occasions";
+import { useToday } from "@/hooks/use-today";
 import type { TransLang } from "@/lib/islamic-content";
 import type { RecommendedSurah } from "@/lib/occasions";
 
@@ -123,9 +124,11 @@ function ScrollableSurahStrip({
 }
 
 export function OccasionBanner({ lang, countryCode }: OccasionBannerProps) {
+  // "" on the server: the page is built once, and an occasion belongs to the day it is read.
+  const today = useToday();
   const occasions = useMemo(
-    () => getActiveOccasions(countryCode),
-    [countryCode],
+    () => (today ? getActiveOccasions(countryCode) : []),
+    [countryCode, today],
   );
 
   if (occasions.length === 0) return null;
