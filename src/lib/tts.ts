@@ -6,7 +6,7 @@ const TIMED_OUT = "Speech service timed out";
 
 /** The free speech service refuses a busy caller now and then (429); it usually takes the next try. */
 const TRIES = 3;
-const WAIT_MS = 700;
+const WAIT_MS = 1200;
 
 // Sound already made, kept while the server runs: the same names and duas are asked for again and again.
 const MAX_KEPT_BYTES = 40 * 1024 * 1024;
