@@ -16,7 +16,6 @@ import { Footer } from "@/components/layout/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { fadeIn, slideUp } from "@/lib/animations";
-import { COUNTRIES } from "@/lib/constants";
 import { getLangFromCountry } from "@/lib/islamic-content";
 import { PROFILE_PAGE_TEXTS } from "@/lib/profile-texts";
 import { GOOGLE_TEXTS } from "@/lib/auth-texts";
@@ -28,12 +27,12 @@ import { ArrowLeft, LogIn, UserCircle, Calculator, Heart, BookHeart, CheckCircle
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { PageSkeleton, DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
 import { MyReport } from "@/components/dashboard/my-report";
+import { currencyInfo } from "@/lib/format";
 
 export default function ProfilePage() {
   const { user, isAuthenticated, loading: authLoading } = useAuth();
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
-  const country = COUNTRIES.find((c) => c.code === formData.country) || COUNTRIES[0];
-  const currencySymbol = country.currencySymbol;
+  const { currency, currencySymbol } = currencyInfo(formData.currency);
   const lang = getLangFromCountry(formData.country);
   const t = PROFILE_PAGE_TEXTS[lang];
 
@@ -57,14 +56,16 @@ export default function ProfilePage() {
 
   // Zakat yearly chart data
   const zakatYearlyData = useMemo(() => {
+    // A chart adds and compares only one currency.
     return zakatRecords
+      .filter((r) => r.currency === currency)
       .sort((a, b) => a.year - b.year)
       .map((r) => ({
         year: r.year.toString(),
         amount: r.zakat_amount,
         paid: r.is_paid,
       }));
-  }, [zakatRecords]);
+  }, [zakatRecords, currency]);
 
   // Sadaqah monthly data (last 6 months)
   const sadaqahMonthlyData = useMemo(() => {
@@ -78,13 +79,13 @@ export default function ProfilePage() {
       const total = sadaqahRecords
         .filter((r) => {
           const rd = new Date(r.date);
-          return rd.getMonth() === m && rd.getFullYear() === y;
+          return r.currency === currency && rd.getMonth() === m && rd.getFullYear() === y;
         })
         .reduce((sum, r) => sum + r.amount, 0);
       months.push({ month: label, total });
     }
     return months;
-  }, [sadaqahRecords]);
+  }, [sadaqahRecords, currency]);
 
   // Member since
   const memberSince = user?.created_at
@@ -210,7 +211,7 @@ export default function ProfilePage() {
             <div className="space-y-8">
               <MyReport
                 lang={lang}
-                currency={country.currency}
+                currency={currency}
                 salat={salatTracker.records}
                 sadaqah={sadaqahRecords}
                 tasbih={tasbihSessions}

@@ -29,6 +29,7 @@ export const CALCULATION_METHODS: Record<string, CalculationMethod> = {
   EGYPT: { name: "Egyptian General Authority", fajrAngle: 19.5, ishaAngle: 17.5 },
   MAKKAH: { name: "Umm al-Qura, Makkah", fajrAngle: 18.5, ishaAngle: 0, ishaMinutes: 90 },
   KARACHI: { name: "University of Islamic Sciences, Karachi", fajrAngle: 18, ishaAngle: 18 },
+  KEMENAG: { name: "Kementerian Agama, Indonesia", fajrAngle: 20, ishaAngle: 18 },
 };
 
 // ── helpers ──────────────────────────────────────────────────────────
@@ -166,8 +167,16 @@ export function calculatePrayerTimes(
   const sunrise = dhuhr - sunOffset;
   const maghrib = dhuhr + sunOffset;
 
+  // Far from the equator the sun may not sink as far as the method asks, or only near midnight. Fajr and
+  // Isha are then kept within the share of the night that the angle stands for (angle / 60).
+  const night = 24 - (maghrib - sunrise);
+  const reaches = (angle: number) =>
+    Math.abs((-dsin(angle) - dsin(latitude) * dsin(declination)) / (dcos(latitude) * dcos(declination))) <= 1;
+  const limit = (angle: number) => (angle / 60) * night;
+
   // Fajr
-  const fajr = dhuhr - timeForAngle(method.fajrAngle, latitude, declination);
+  const fajrByAngle = dhuhr - timeForAngle(method.fajrAngle, latitude, declination);
+  const fajr = !reaches(method.fajrAngle) || sunrise - fajrByAngle > limit(method.fajrAngle) ? sunrise - limit(method.fajrAngle) : fajrByAngle;
 
   // Asr
   // Shadow ratio: standard (Shafi/Maliki/Hanbali) = 1, Hanafi = 2
@@ -182,6 +191,7 @@ export function calculatePrayerTimes(
     isha = maghrib + method.ishaMinutes / 60;
   } else {
     isha = dhuhr + timeForAngle(method.ishaAngle, latitude, declination);
+    if (!reaches(method.ishaAngle) || isha - maghrib > limit(method.ishaAngle)) isha = maghrib + limit(method.ishaAngle);
   }
 
   // Tahajjud = last third of the night

@@ -11,11 +11,11 @@ import { Trash2, Heart, ListChecks } from "lucide-react";
 import { SADAQAH_CATEGORIES, type SadaqahRecord } from "./sadaqah-form";
 import type { TransLang } from "@/lib/islamic-content";
 import { SADAQAH_LIST_TEXTS } from "@/lib/sadaqah-texts";
+import { formatCurrency } from "@/lib/format";
 
 interface SadaqahListProps {
   records: SadaqahRecord[];
   onDelete: (id: string) => Promise<boolean>;
-  currencySymbol?: string;
   lang: TransLang;
 }
 
@@ -29,7 +29,14 @@ const LOCALE_MAP: Record<TransLang, string> = {
   id: "id-ID",
 };
 
-export function SadaqahList({ records, onDelete, currencySymbol = "$", lang }: SadaqahListProps) {
+/** Gifts in different currencies are never added together. */
+const totalsByCurrency = (records: SadaqahRecord[]) => {
+  const totals = new Map<string, number>();
+  for (const r of records) totals.set(r.currency, (totals.get(r.currency) ?? 0) + r.amount);
+  return [...totals].map(([currency, total]) => formatCurrency(total, currency)).join(" + ");
+};
+
+export function SadaqahList({ records, onDelete, lang }: SadaqahListProps) {
   const lt = SADAQAH_LIST_TEXTS[lang];
   const locale = LOCALE_MAP[lang];
   const [deleteTarget, setDeleteTarget] = useState<SadaqahRecord | null>(null);
@@ -120,8 +127,7 @@ export function SadaqahList({ records, onDelete, currencySymbol = "$", lang }: S
                   </h3>
                   <div className="flex-1 h-px bg-emerald-100" />
                   <span className="text-xs text-muted-foreground">
-                    {monthRecords.length} {monthRecords.length !== 1 ? lt.donations : lt.donation} &middot; {currencySymbol}
-                    {monthRecords.reduce((s, r) => s + r.amount, 0).toFixed(2)}
+                    {monthRecords.length} {monthRecords.length !== 1 ? lt.donations : lt.donation} &middot; {totalsByCurrency(monthRecords)}
                   </span>
                 </div>
 
@@ -153,7 +159,7 @@ export function SadaqahList({ records, onDelete, currencySymbol = "$", lang }: S
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-semibold text-emerald-800">
-                                {currencySymbol}{record.amount.toFixed(2)}
+                                {formatCurrency(record.amount, record.currency)}
                               </span>
                               <Badge variant="secondary" className="text-xs">
                                 {record.category}

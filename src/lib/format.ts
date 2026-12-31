@@ -22,3 +22,6 @@ export function formatNumber(num: number): string {
     maximumFractionDigits: 2,
   }).format(num);
 }
+
+/** The currency the visitor's figures are in, whatever country (and so language) is picked. */
+export const currencyInfo = (code: string) => COUNTRIES.find((c) => c.currency === code) ?? COUNTRIES[0];

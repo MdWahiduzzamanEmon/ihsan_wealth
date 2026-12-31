@@ -26,6 +26,7 @@ import { SummaryDashboard } from "@/components/dashboard/summary-dashboard";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Calculator } from "lucide-react";
 import { fadeIn } from "@/lib/animations";
+import { currencyInfo } from "@/lib/format";
 
 const FORM_KEY = "zakat-calculator-data";
 
@@ -53,8 +54,7 @@ export function CalculatorWizard() {
     }
   }, [geoLoading, detectedCountry, detectedCurrency, isLoaded, setFormData]);
 
-  const country = COUNTRIES.find((c) => c.code === formData.country);
-  const currencySymbol = country?.currencySymbol || "$";
+  const currencySymbol = currencyInfo(formData.currency).currencySymbol;
   const lang = getLangFromCountry(formData.country);
 
   const handleChange = useCallback(

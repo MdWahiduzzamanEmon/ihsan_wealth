@@ -8,6 +8,25 @@ const USHR_NATURAL = 0.10; // 10% for rain-fed/natural irrigation
 const USHR_IRRIGATED = 0.05; // 5% for artificially irrigated
 const USHR_MIXED = 0.075; // 7.5% for mixed
 
+/** Dues that stand apart from zakat on wealth, and are owed below its nisab too. */
+export function otherDues(formData: ZakatFormData, fitrDefault = 0) {
+  // Ushr has its own rate for how the land is watered.
+  const rate = formData.irrigationType === "natural" ? USHR_NATURAL : formData.irrigationType === "irrigated" ? USHR_IRRIGATED : USHR_MIXED;
+  return {
+    ushr: formData.agriculturalIncome > 0 ? formData.agriculturalIncome * rate : 0,
+    fitr: formData.fitrIncluded ? formData.fitrMembers * (formData.fitrPerPerson || fitrDefault) : 0,
+  };
+}
+
+/** Amounts of money in the form; weights and head counts carry no currency. */
+const MONEY_FIELDS = [
+  "cashOnHand", "bankSavings", "otherCashEquivalents", "stocksValue", "mutualFundsValue", "otherInvestments", "cryptoValue",
+  "retirementFunds", "businessInventory", "businessCashReceivable", "businessCashOnHand", "rentalIncome", "propertyForSale",
+  "loansGivenRecoverable", "debtsOwed", "dueExpenses", "immediateNeeds", "agriculturalIncome", "fitrPerPerson", "customGoldVori", "customSilverVori",
+] as const;
+
+export const hasAmounts = (formData: ZakatFormData) => MONEY_FIELDS.some((key) => Number(formData[key]) > 0);
+
 export function calculateZakat(
   formData: ZakatFormData,
   prices: MetalPrices
@@ -62,18 +81,7 @@ export function calculateZakat(
   const isAboveNisab = netZakatableWealth >= activeNisab;
   const zakatAmount = isAboveNisab ? netZakatableWealth * ZAKAT_RATE : 0;
 
-  // Agricultural Zakat (Ushr) - separate from wealth Zakat, no nisab for Hanafi
-  // Has its own rates based on irrigation type
-  let agriculturalZakat = 0;
-  if (formData.agriculturalIncome > 0) {
-    const rate = formData.irrigationType === "natural" ? USHR_NATURAL
-      : formData.irrigationType === "irrigated" ? USHR_IRRIGATED
-      : USHR_MIXED;
-    agriculturalZakat = formData.agriculturalIncome * rate;
-  }
-
-  // Zakat al-Fitr
-  const zakatAlFitr = formData.fitrIncluded ? formData.fitrMembers * (formData.fitrPerPerson || defaultFitr(prices.currency, prices.usdRate)) : 0;
+  const { ushr: agriculturalZakat, fitr: zakatAlFitr } = otherDues(formData, defaultFitr(prices.currency, prices.usdRate));
 
   // Total Zakat Due
   const totalZakatDue = zakatAmount + agriculturalZakat + zakatAlFitr;

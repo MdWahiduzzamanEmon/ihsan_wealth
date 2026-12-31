@@ -23,6 +23,7 @@ import { PRIMARY_NAV_FEATURES, MORE_NAV_FEATURES, ALL_NAV_FEATURES } from "@/lib
 import { getLangFromCountry, getLangLabel, type TransLang } from "@/lib/islamic-content";
 import { COUNTRIES } from "@/lib/constants";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
+import { hasAmounts } from "@/lib/zakat-calculator";
 
 const HEADER_TEXTS: Record<TransLang, { more: string; signIn: string; signOut: string }> = {
   en: { more: "More", signIn: "Sign In", signOut: "Sign out" },
@@ -61,7 +62,9 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
   };
 
   const handleCountryChange = (code: string) => {
-    setFormData((prev) => ({ ...prev, country: code }));
+    // Entered figures stay in the currency they were typed in; only an empty form follows the country.
+    const currency = COUNTRIES.find((c) => c.code === code)?.currency;
+    setFormData((prev) => ({ ...prev, country: code, ...(!hasAmounts(prev) && currency && { currency }) }));
     setLangOpen(false);
   };
 

@@ -184,6 +184,8 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
         </div>
         <div className="flex rounded-lg border border-gray-200 overflow-hidden text-xs">
           <button
+            type="button"
+            aria-pressed={asrJuristic === "standard"}
             onClick={() => setAsrJuristic("standard")}
             className={`px-3 py-1.5 transition-colors ${
               asrJuristic === "standard"
@@ -194,6 +196,8 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
             {t.standard}
           </button>
           <button
+            type="button"
+            aria-pressed={asrJuristic === "hanafi"}
             onClick={() => setAsrJuristic("hanafi")}
             className={`px-3 py-1.5 transition-colors ${
               asrJuristic === "hanafi"

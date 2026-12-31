@@ -31,6 +31,27 @@ import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { getLangFromCountry, HISTORY_PAGE_TEXTS, type TransLang } from "@/lib/islamic-content";
 import { PageSkeleton, ListSkeleton } from "@/components/ui/custom/loading-skeleton";
 import { NumberField, numberText } from "@/components/ui/custom/number-field";
+import { otherDues } from "@/lib/zakat-calculator";
+import { UI_TEXTS } from "@/lib/islamic-content";
+
+/** Everything a saved calculation says is owed: zakat on wealth, Ushr and Fitr. */
+const dueTotal = (record: ZakatRecord) => {
+  const { ushr, fitr } = otherDues(record.form_data);
+  return record.zakat_amount + ushr + fitr;
+};
+
+function OtherDues({ record, lang }: { record: ZakatRecord; lang: TransLang }) {
+  const t = UI_TEXTS[lang];
+  const { ushr, fitr } = otherDues(record.form_data);
+  if (ushr + fitr === 0) return null;
+  return (
+    <p className="text-xs text-gray-700">
+      {ushr > 0 && <span className="block">{t.ushrLabel} {formatCurrency(ushr, record.currency)}</span>}
+      {fitr > 0 && <span className="block">{t.fitrLabel} {formatCurrency(fitr, record.currency)}</span>}
+      <span className="block font-semibold">{t.totalDueLabel} {formatCurrency(dueTotal(record), record.currency)}</span>
+    </p>
+  );
+}
 
 export default function HistoryPage() {
   const { user, isAuthenticated, loading: authLoading } = useAuth();
@@ -387,6 +408,7 @@ export default function HistoryPage() {
                               <p className="font-bold text-emerald-700 text-lg">
                                 {formatCurrency(record.zakat_amount, record.currency)}
                               </p>
+                              <OtherDues record={record} lang={lang} />
                             </div>
                           </div>
 
@@ -413,7 +435,7 @@ export default function HistoryPage() {
                         </div>
 
                         <div className="flex sm:flex-col gap-2">
-                          {!record.is_paid && record.is_above_nisab && (
+                          {!record.is_paid && (record.is_above_nisab || dueTotal(record) > 0) && (
                             <Button
                               size="sm"
                               variant="outline"

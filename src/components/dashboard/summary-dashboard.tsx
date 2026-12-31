@@ -124,40 +124,6 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                   <AnimatedCounter value={result.zakatAmount} prefix={getCurrencyPrefix(currency)} decimals={2} />
                 </div>
 
-                {/* Additional Zakat types */}
-                {(result.agriculturalZakat > 0 || result.zakatAlFitr > 0) && (
-                  <motion.div
-                    className="mt-4 flex flex-wrap gap-3 justify-center"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                  >
-                    {result.agriculturalZakat > 0 && (
-                      <div className="inline-flex items-center gap-1.5 bg-lime-100 text-lime-700 px-3 py-1.5 rounded-full text-sm">
-                        <Wheat className="h-3.5 w-3.5" />
-                        {texts.ushrLabel} {formatCurrency(result.agriculturalZakat, currency)}
-                      </div>
-                    )}
-                    {result.zakatAlFitr > 0 && (
-                      <div className="inline-flex items-center gap-1.5 bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full text-sm">
-                        <Heart className="h-3.5 w-3.5" />
-                        {texts.fitrLabel} {formatCurrency(result.zakatAlFitr, currency)}
-                      </div>
-                    )}
-                  </motion.div>
-                )}
-
-                {result.totalZakatDue !== result.zakatAmount && (
-                  <motion.div
-                    className="mt-3 text-lg font-bold text-emerald-800 bg-emerald-100 inline-block px-4 py-1.5 rounded-full"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.7 }}
-                  >
-                    {texts.totalDueLabel} {formatCurrency(result.totalZakatDue, currency)}
-                  </motion.div>
-                )}
-
                 <p className="mt-4 font-arabic text-base text-amber-600/70" dir="rtl">
                   تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ
                 </p>
@@ -173,6 +139,40 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                 <p className="text-lg text-gray-600 mb-2">{texts.notObligatory}</p>
                 <p className="text-sm text-muted-foreground">{texts.sadaqahNote}</p>
               </>
+            )}
+            {/* Ushr and Fitr are owed whether or not wealth reaches the nisab. */}
+            {/* Additional Zakat types */}
+            {(result.agriculturalZakat > 0 || result.zakatAlFitr > 0) && (
+              <motion.div
+                className="mt-4 flex flex-wrap gap-3 justify-center"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+              >
+                {result.agriculturalZakat > 0 && (
+                  <div className="inline-flex items-center gap-1.5 bg-lime-100 text-lime-700 px-3 py-1.5 rounded-full text-sm">
+                    <Wheat className="h-3.5 w-3.5" />
+                    {texts.ushrLabel} {formatCurrency(result.agriculturalZakat, currency)}
+                  </div>
+                )}
+                {result.zakatAlFitr > 0 && (
+                  <div className="inline-flex items-center gap-1.5 bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full text-sm">
+                    <Heart className="h-3.5 w-3.5" />
+                    {texts.fitrLabel} {formatCurrency(result.zakatAlFitr, currency)}
+                  </div>
+                )}
+              </motion.div>
+            )}
+
+            {result.totalZakatDue !== result.zakatAmount && (
+              <motion.div
+                className="mt-3 text-lg font-bold text-emerald-800 bg-emerald-100 inline-block px-4 py-1.5 rounded-full"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.7 }}
+              >
+                {texts.totalDueLabel} {formatCurrency(result.totalZakatDue, currency)}
+              </motion.div>
             )}
           </CardContent>
         </Card>

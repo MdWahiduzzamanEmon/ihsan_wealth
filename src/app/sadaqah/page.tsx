@@ -12,19 +12,17 @@ import { SadaqahForm } from "@/components/sadaqah/sadaqah-form";
 import { SadaqahList } from "@/components/sadaqah/sadaqah-list";
 import { SadaqahStats } from "@/components/sadaqah/sadaqah-stats";
 import { fadeIn } from "@/lib/animations";
-import { COUNTRIES } from "@/lib/constants";
 import { getLangFromCountry, SADAQAH_PAGE_TEXTS } from "@/lib/islamic-content";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { ArrowLeft, Heart, LogIn } from "lucide-react";
 import { DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
+import { currencyInfo } from "@/lib/format";
 
 export default function SadaqahPage() {
   const { isAuthenticated, loading: authLoading } = useAuth();
   const { records, addRecord, deleteRecord, isLoading } = useSadaqahRecords();
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
-  const country = COUNTRIES.find((c) => c.code === formData.country) || COUNTRIES[0];
-  const currencySymbol = country.currencySymbol;
-  const currencyCode = country.currency;
+  const { currency: currencyCode, currencySymbol } = currencyInfo(formData.currency);
   const lang = getLangFromCountry(formData.country);
   const t = SADAQAH_PAGE_TEXTS[lang];
   const isRtl = lang === "ar" || lang === "ur";
@@ -121,10 +119,10 @@ export default function SadaqahPage() {
               <SadaqahForm onAdd={addRecord} currencySymbol={currencySymbol} currencyCode={currencyCode} lang={lang} />
 
               {/* Stats */}
-              <SadaqahStats records={records} currencySymbol={currencySymbol} lang={lang} />
+              <SadaqahStats records={records.filter((r) => r.currency === currencyCode)} currencySymbol={currencySymbol} lang={lang} />
 
               {/* Donations List */}
-              <SadaqahList records={records} onDelete={deleteRecord} currencySymbol={currencySymbol} lang={lang} />
+              <SadaqahList records={records} onDelete={deleteRecord} lang={lang} />
 
               {/* Motivational Footer */}
               {records.length > 0 && (

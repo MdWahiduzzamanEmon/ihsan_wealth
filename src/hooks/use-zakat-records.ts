@@ -69,7 +69,8 @@ export function useZakatRecords() {
           currency: formData.currency,
           country: formData.country,
           nisab_basis: formData.nisabBasis,
-          form_data: formData,
+          // The Fitr rate used is kept, so that the history can show the same dues later.
+          form_data: result.zakatAlFitr > 0 ? { ...formData, fitrPerPerson: result.zakatAlFitr / formData.fitrMembers } : formData,
           gold_price_per_gram: prices.goldPricePerGram,
           silver_price_per_gram: prices.silverPricePerGram,
           prices_were_live: prices.live,

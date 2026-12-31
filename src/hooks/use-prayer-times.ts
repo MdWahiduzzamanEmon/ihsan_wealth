@@ -6,7 +6,8 @@ import {
   parseTimeToMinutes,
   type PrayerTimes,
 } from "@/lib/prayer-times-calc";
-import { fallbackCity } from "@/lib/timezone-cities";
+import { useLocation } from "@/hooks/use-location";
+import { usePrayerSettings } from "@/hooks/use-prayer-settings";
 
 export type PrayerName = "fajr" | "sunrise" | "dhuhr" | "asr" | "maghrib" | "isha" | "tahajjud";
 
@@ -31,40 +32,15 @@ export interface PrayerTimesState {
 }
 
 export function usePrayerTimes(): PrayerTimesState {
-  const [latitude, setLatitude] = useState<number | null>(null);
-  const [longitude, setLongitude] = useState<number | null>(null);
-  const [method, setMethod] = useState("MWL");
-  const [asrJuristic, setAsrJuristic] = useState<"standard" | "hanafi">("standard");
+  const { method, asrJuristic, setMethod, setAsrJuristic, country } = usePrayerSettings();
+  const { latitude, longitude, error } = useLocation(country);
   const [prayerTimes, setPrayerTimes] = useState<PrayerTimes | null>(null);
   const [currentPrayer, setCurrentPrayer] = useState<PrayerName | null>(null);
   const [nextPrayer, setNextPrayer] = useState<PrayerName | null>(null);
   const [countdown, setCountdown] = useState("--:--:--");
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const lastDateRef = useRef<string>("");
-
-  // Get browser geolocation
-  useEffect(() => {
-    // No location: reckon for the city of the visitor's own clock, and say so.
-    const useCityOfTimezone = () => {
-      const city = fallbackCity();
-      setLatitude(city.lat);
-      setLongitude(city.lon);
-      setError(`Location not shared. Showing times for ${city.name}.`);
-    };
-    if (!navigator.geolocation) return useCityOfTimezone();
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLatitude(pos.coords.latitude);
-        setLongitude(pos.coords.longitude);
-        setError(null);
-      },
-      useCityOfTimezone,
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
-    );
-  }, []);
 
   // Calculate prayer times - extracted so it can be called on date change
   const recalculate = useCallback(() => {
