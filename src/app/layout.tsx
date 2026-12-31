@@ -5,6 +5,7 @@ import { ServiceWorkerRegister } from "@/components/providers/sw-register";
 import { ChatFloatingWidget } from "@/components/chat/chat-floating-widget";
 import { FloatingIslamicDecor } from "@/components/ui/floating-islamic-decor";
 import "./globals.css";
+import { SITE_URL } from "@/lib/constants";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-const BASE_URL = "https://ihsan-wealth.onrender.com";
+const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

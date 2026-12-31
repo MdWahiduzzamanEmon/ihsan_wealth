@@ -1,0 +1,27 @@
+# Run by scripts/deploy.sh. The settings file (.env) stays on the server, one folder up.
+name: ihsan
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+    env_file: ../.env
+    restart: unless-stopped
+    init: true
+    # Only this machine can reach it. The web server in front gives it HTTPS.
+    ports: ["127.0.0.1:8791:3000"]
+    # Other sites share this machine, so IhsanWealth gets a fixed share and no more.
+    mem_limit: 768m
+    cpus: 1.5
+    cpu_shares: 256
+    pids_limit: 200
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: 5m, max-file: "2" } }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/manifest.json"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,8 +1,10 @@
 import type { ChatFeature } from "@/types/chat";
 import type { TransLang } from "@/lib/islamic-content";
 
-export const OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions";
+export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 export const OPENROUTER_MODEL = "google/gemma-4-26b-a4b-it:free";
+/** Free models are often rate limited upstream; OpenRouter moves down this list by itself. */
+export const OPENROUTER_FALLBACK_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "openrouter/free"];
 
 export const LANG_TO_CURRENCY: Record<string, string> = {
   en: "USD",

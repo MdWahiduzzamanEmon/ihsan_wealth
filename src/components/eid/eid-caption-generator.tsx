@@ -6,6 +6,7 @@ import { Sparkles, Copy, Check, Loader2, Hash, RefreshCw, Share2 } from "lucide-
 import { Button } from "@/components/ui/button";
 import { EID_PAGE_TEXTS } from "@/lib/eid-content";
 import type { TransLang } from "@/lib/islamic-content";
+import { SITE_URL } from "@/lib/constants";
 
 interface EidCaptionGeneratorProps {
   lang: TransLang;
@@ -117,7 +118,7 @@ export function EidCaptionGenerator({ lang }: EidCaptionGeneratorProps) {
   }, []);
 
   const shareToFacebook = useCallback((text: string) => {
-    const url = encodeURIComponent("https://ihsan-wealth.onrender.com/eid");
+    const url = encodeURIComponent(`${SITE_URL}/eid`);
     const quote = encodeURIComponent(text);
     window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${quote}`, "_blank", "width=600,height=400");
   }, []);

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_HOST } from "@/lib/constants";
 
 export const alt = "IhsanWealth — Your Complete Islamic Companion";
 export const size = { width: 1200, height: 630 };
@@ -221,7 +222,7 @@ export default function OGImage() {
               fontWeight: 700,
             }}
           >
-            ihsan-wealth.onrender.com
+            {SITE_HOST}
           </div>
         </div>
       </div>

@@ -1,0 +1,2 @@
+# Keeps the free Supabase project from pausing. Installed to /etc/cron.d by scripts/deploy.sh.
+17 */6 * * * root sh /opt/ihsan/app/scripts/keep-supabase-awake.sh >> /var/log/ihsan-keepalive.log 2>&1

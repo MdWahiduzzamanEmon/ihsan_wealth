@@ -1,3 +1,7 @@
+/** The one public address of the app; links, share texts and search engine tags all come from it. */
+export const SITE_HOST = "ihsanwealth.dakway.com";
+export const SITE_URL = `https://${SITE_HOST}`;
+
 export const NISAB_GOLD_GRAMS = 87.48;
 export const NISAB_SILVER_GRAMS = 612.36;
 export const ZAKAT_RATE = 0.025;

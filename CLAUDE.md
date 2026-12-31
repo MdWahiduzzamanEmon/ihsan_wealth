@@ -32,6 +32,10 @@ The build script runs `scripts/bump-sw.js` before `next build` to stamp the serv
 - `src/lib/` — Core business logic (zakat calculation engine, prayer time calc, hijri utils, qibla utils, i18n translations)
 - `src/types/` — TypeScript type definitions (zakat.ts, chat.ts)
 
+### Deployment
+
+Docker on our own server, `scripts/deploy.sh`; see README.md. The public address is `SITE_URL` in `src/lib/constants.ts`; never write it anywhere else. AI routes build their model with `createChatModel` (`src/lib/chat/model.ts`).
+
 ### Core Business Logic
 
 - **Zakat calculator** (`src/lib/zakat-calculator.ts`) — supports cash, gold (4 karats), silver, investments, crypto, business assets, property income, loans. Multi-madhab (Hanafi/Shafi'i/Maliki/Hanbali). Nisab based on gold (87.48g) or silver (612.36g). Includes Zakat al-Fitr and Ushr (agricultural).

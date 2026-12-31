@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/providers/auth-provider";
 import { EID_PAGE_TEXTS } from "@/lib/eid-content";
 import type { TransLang } from "@/lib/islamic-content";
+import { SITE_HOST } from "@/lib/constants";
 
 interface EidSavingsCalculatorProps {
   lang: TransLang;
@@ -264,7 +265,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
         </motion.p>
         <p className="text-3xl mb-1">{getFunEmoji(total)}</p>
         <p className="text-emerald-200 text-sm font-medium">{getFunMessage(total, lang)}</p>
-        <p className="text-emerald-400/30 text-[8px] mt-3">ihsan-wealth.onrender.com/eid</p>
+        <p className="text-emerald-400/30 text-[8px] mt-3">{SITE_HOST}/eid</p>
       </div>
 
       {total > 0 && (

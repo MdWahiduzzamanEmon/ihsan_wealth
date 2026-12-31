@@ -2,7 +2,7 @@
 
 A full-stack Islamic companion web app built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS 4**. Designed for Muslims worldwide to manage Zakat, track worship, and access Islamic knowledge — all in one place.
 
-> **Live:** [ihsanwealth.onrender.com](https://ihsanwealth.onrender.com)
+> **Live:** [ihsanwealth.dakway.com](https://ihsanwealth.dakway.com)
 
 <a href="https://www.producthunt.com/products/ihsanwealth/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-ihsanwealth" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1182437&theme=dark" alt="IhsanWealth - IslamicTech&#0044;&#0032;Muslim&#0044;&#0032;Zakat | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
 
@@ -166,14 +166,26 @@ src/
 
 ## Deployment
 
-The app is deployed on [Render](https://render.com). Any standard Node.js host supporting Next.js works.
+The app runs in Docker on our own server, behind Caddy (HTTPS), at `ihsanwealth.dakway.com`. It listens on `127.0.0.1:8791` only.
 
 ```bash
-npm run build
-npm start
+HOST=root@your-server sh scripts/deploy.sh   # committed code only; builds on the server
 ```
 
-Set all environment variables from `.env.local` in your hosting dashboard.
+Server setup, once:
+
+1. `/opt/ihsan/.env` (mode 600) with the four variables from `.env.local`.
+2. A DNS `A` record for the name, pointing at the server (DNS only).
+3. In the web server's Caddyfile:
+
+```
+ihsanwealth.dakway.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8791
+}
+```
+
+**Keeping Supabase awake:** a free project pauses after 7 days without activity. The deploy installs `/etc/cron.d/ihsan`, which reads one row every 6 hours and logs to `/var/log/ihsan-keepalive.log`. Each line should end with `200`.
 
 ---
 

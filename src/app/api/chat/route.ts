@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
-import { ChatOpenAI } from "@langchain/openai";
 import { HumanMessage, AIMessage, SystemMessage, type BaseMessage } from "@langchain/core/messages";
 import { createClient } from "@supabase/supabase-js";
 import { buildSystemPrompt } from "@/lib/chat/system-prompt";
 import { createSupabaseTools, createMetalPriceTool } from "@/lib/chat/tools";
-import { OPENROUTER_MODEL } from "@/lib/chat/constants";
+import { createChatModel } from "@/lib/chat/model";
 import type { ChatFeature } from "@/types/chat";
 
 // Map user's language to their most likely local currency
@@ -62,19 +61,11 @@ export async function POST(request: Request) {
   const systemPrompt = buildSystemPrompt(feature, language, zakatSummary);
 
   // Create LangChain model via OpenRouter (OpenAI-compatible)
-  const model = new ChatOpenAI({
-    modelName: OPENROUTER_MODEL,
+  const model = createChatModel({
     apiKey,
-    configuration: {
-      baseURL: "https://openrouter.ai/api/v1",
-      defaultHeaders: {
-        "HTTP-Referer": "https://ihsanwealth.onrender.com",
-        "X-Title": "IhsanWealth AI Assistant",
-      },
-    },
+    title: "IhsanWealth AI Assistant",
     temperature: 0.4,
     maxTokens: 3000,
-    streaming: false,
   });
 
   // Build tools — only Supabase tools (metal prices are pre-fetched from the client)

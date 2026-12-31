@@ -26,6 +26,7 @@ import { CARD_DESIGNS, CARD_LAYOUT_CONFIG, EID_PAGE_TEXTS, FONT_STYLES, type Car
 import type { TransLang } from "@/lib/islamic-content";
 import { EidCardMini } from "./eid-card-preview";
 import { EidCardAnimatedWrapper } from "./eid-card-animated-wrapper";
+import { SITE_HOST, SITE_URL } from "@/lib/constants";
 
 interface EidCardCreatorProps {
   lang: TransLang;
@@ -162,7 +163,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
   // WhatsApp share — open WhatsApp directly with message text
   const handleWhatsApp = useCallback(() => {
     const text = encodeURIComponent(
-      `${t.eidMubarak}\n\n${message || ""}\n\n🌙 https://ihsan-wealth.onrender.com/eid`
+      `${t.eidMubarak}\n\n${message || ""}\n\n🌙 ${SITE_URL}/eid`
     );
     window.open(`https://wa.me/?text=${text}`, "_blank");
     trackAction?.("whatsapp", { design: selectedDesign.id, layout });
@@ -452,7 +453,7 @@ function EmailCaptchaModal({ lang, t, message, eidMubarak, onClose, onSent }: {
       return;
     }
     const subject = encodeURIComponent(t.emailSubject);
-    const body = encodeURIComponent(`${t.emailBody}\n\n---\n\n${message}\n\n— ${eidMubarak}\n\nSent from IhsanWealth (ihsan-wealth.onrender.com)`);
+    const body = encodeURIComponent(`${t.emailBody}\n\n---\n\n${message}\n\n— ${eidMubarak}\n\nSent from IhsanWealth (${SITE_HOST})`);
     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
     onSent?.();
     onClose();

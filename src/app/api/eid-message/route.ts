@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { ChatOpenAI } from "@langchain/openai";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
-import { OPENROUTER_MODEL } from "@/lib/chat/constants";
+import { createChatModel } from "@/lib/chat/model";
 
 const SYSTEM_PROMPT = `Generate a short Eid Mubarak greeting. Rules:
 - ONLY Eid greetings, nothing else.
@@ -70,19 +69,11 @@ export async function POST(request: Request) {
     tr: "Turkish", ms: "Malay", id: "Indonesian",
   };
 
-  const model = new ChatOpenAI({
-    modelName: OPENROUTER_MODEL,
+  const model = createChatModel({
     apiKey,
-    configuration: {
-      baseURL: "https://openrouter.ai/api/v1",
-      defaultHeaders: {
-        "HTTP-Referer": "https://ihsanwealth.onrender.com",
-        "X-Title": "IhsanWealth Eid Cards",
-      },
-    },
+    title: "IhsanWealth Eid Cards",
     temperature: 0.9,
-    maxTokens: 150,
-    streaming: false,
+    maxTokens: 800,
   });
 
   try {
