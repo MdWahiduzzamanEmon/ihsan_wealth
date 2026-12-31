@@ -101,10 +101,10 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
       {/* Subtle gold accent line at top */}
       <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
 
-      <div className="relative mx-auto max-w-6xl px-4">
+      <div className="relative mx-auto max-w-6xl px-4 max-[379px]:px-3">
         <div className="flex h-14 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <Link href="/" className="flex items-center gap-2.5 max-[379px]:gap-1.5 group shrink-0">
             <div className="relative">
               <Image
                 src="/favicon.svg"
@@ -116,7 +116,7 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
               <div className="absolute -inset-0.5 rounded-lg bg-gradient-to-br from-amber-400/20 to-emerald-400/20 opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-bold tracking-tight text-white leading-tight">
+              <span className="text-lg max-[379px]:text-base font-bold tracking-tight text-white leading-tight">
                 <span className="text-amber-400">Ihsan</span>Wealth
               </span>
               <span className="font-arabic text-[9px] text-emerald-300/40 leading-none hidden sm:block">إحسان الثروة</span>
@@ -190,16 +190,16 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
           </nav>
 
           {/* Right side */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 max-[379px]:gap-1">
             {/* Country / Language selector */}
             <div ref={langRef} className="relative">
               <button
                 onClick={() => { setLangOpen(!langOpen); setMoreOpen(false); }}
-                className="flex items-center gap-1 rounded-full bg-white/8 hover:bg-white/14 px-2 py-1 text-[11px] text-emerald-200/70 hover:text-emerald-100 transition-colors cursor-pointer"
+                className="flex min-h-6 items-center gap-1 rounded-full bg-white/8 hover:bg-white/14 px-2 py-1 text-[11px] text-emerald-200/70 hover:text-emerald-100 transition-colors cursor-pointer"
               >
                 <span className="text-xs leading-none">{currentCountry?.flag || "🌐"}</span>
                 <span className="sr-only sm:not-sr-only">{getLangLabel(lang)}</span>
-                <Globe className="h-2.5 w-2.5 sm:hidden" />
+                <Globe className="h-2.5 w-2.5 sm:hidden max-[379px]:hidden" />
                 <ChevronDown className={`h-2 w-2 transition-transform ${langOpen ? "rotate-180" : ""}`} />
               </button>
 
@@ -246,7 +246,7 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
             {isAuthenticated ? (
               <div className="flex items-center gap-1">
                 <Link href="/profile" onClick={closeMenus} aria-label={account.name}>
-                  <div className="flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-white/14 px-2 py-1 transition-colors cursor-pointer">
+                  <div className="flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-white/14 px-2 max-[379px]:px-0.5 py-1 transition-colors cursor-pointer">
                     <UserAvatar photo={account.photo} size={20} className="h-5 w-5 bg-emerald-500/60" fallback={<User className="h-3 w-3 text-white" aria-hidden />} />
                     <span className="sr-only sm:not-sr-only">
                       <span className="block max-w-[70px] truncate text-[11px] text-emerald-200/70">{account.name}</span>

@@ -51,6 +51,9 @@ function FacebookIcon({ className }: { className?: string }) {
   );
 }
 
+// Tall enough to be tapped: 24px with its padding.
+const FOOTER_LINK = "block truncate py-1 text-xs text-emerald-300/60 hover:text-emerald-200 transition-colors";
+
 interface FooterProps {
   countryCode?: string;
 }
@@ -156,13 +159,9 @@ export function Footer({ countryCode = "BD" }: FooterProps) {
             <h2 className="text-xs font-semibold text-emerald-200/70 uppercase tracking-wider mb-3">
               {extra.features}
             </h2>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+            <div className="grid grid-cols-2 gap-x-4">
               {GRID_FEATURES.slice(0, 8).map((f) => (
-                <Link
-                  key={f.id}
-                  href={f.href}
-                  className="text-xs text-emerald-300/60 hover:text-emerald-200 transition-colors truncate"
-                >
+                <Link key={f.id} href={f.href} className={FOOTER_LINK}>
                   {f.label[lang]}
                 </Link>
               ))}
@@ -174,23 +173,14 @@ export function Footer({ countryCode = "BD" }: FooterProps) {
             <h2 className="text-xs font-semibold text-emerald-200/70 uppercase tracking-wider mb-3">
               {extra.legal}
             </h2>
-            <div className="flex flex-col gap-1.5">
-              <Link
-                href="/site-map"
-                className="text-xs text-emerald-300/60 hover:text-emerald-200 transition-colors"
-              >
+            <div className="flex flex-col">
+              <Link href="/site-map" className={FOOTER_LINK}>
                 {linkTexts.sitemap}
               </Link>
-              <Link
-                href="/privacy"
-                className="text-xs text-emerald-300/60 hover:text-emerald-200 transition-colors"
-              >
+              <Link href="/privacy" className={FOOTER_LINK}>
                 {linkTexts.privacyPolicy}
               </Link>
-              <Link
-                href="/usage-rights"
-                className="text-xs text-emerald-300/60 hover:text-emerald-200 transition-colors"
-              >
+              <Link href="/usage-rights" className={FOOTER_LINK}>
                 {linkTexts.usageRights}
               </Link>
             </div>
