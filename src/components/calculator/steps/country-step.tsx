@@ -138,8 +138,9 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
         <SectionCard
           title="Live Metal Prices"
           titleAr="أسعار المعادن"
+          // BAJUS rates are dated, not live; the line under them says from when.
           badge={
-            <LiveBadge
+            prices?.source === "bajus" ? undefined : <LiveBadge
               isLive={!!prices?.live}
               loading={pricesLoading && !prices}
               timestamp={prices?.timestamp}

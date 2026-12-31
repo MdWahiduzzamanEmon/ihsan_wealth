@@ -1,18 +1,30 @@
 import { readFile } from "node:fs/promises";
-import type { BajusRates } from "./prices";
+import { bajusPrices, spotPrices, type BajusRates, type MetalPrices } from "./prices";
 import bundledRates from "./bajus-rates.json";
 
 const SPOT_TTL = 5 * 60_000;
 const EXCHANGE_TTL = 60 * 60_000;
 
-/** Keeps the last good answer for `ttl`; a failure is not kept. */
+/** A price this old is no longer offered when the sources are down. */
+const KEPT_AT_MOST = 24 * 60 * 60_000;
+const RETRY_AFTER = 30_000;
+
+/**
+ * Keeps the last good answer for `ttl`, and goes on offering it while the source fails (for a day).
+ * A failure is remembered for a moment, so an outage is not asked about on every request.
+ */
 function cached<T>(ttl: number, load: () => Promise<T | null>) {
   let kept: { value: T; at: number } | null = null;
-  return async (): Promise<T | null> => {
-    if (kept && Date.now() - kept.at < ttl) return kept.value;
-    const value = await load();
-    if (value) kept = { value, at: Date.now() };
-    return value;
+  let failedAt = 0;
+  return async (): Promise<{ value: T; at: number } | null> => {
+    const now = Date.now();
+    if (kept && now - kept.at < ttl) return kept;
+    if (now - failedAt > RETRY_AFTER) {
+      const value = await load();
+      if (value) return (kept = { value, at: Date.now() });
+      failedAt = Date.now();
+    }
+    return kept && now - kept.at < KEPT_AT_MOST ? kept : null;
   };
 }
 
@@ -49,7 +61,7 @@ async function fromSwissquote() {
 }
 
 /** International prices in US dollars per troy ounce, or null when no source answers. */
-export const spotUsd = cached(SPOT_TTL, async () => (await fromGoldApi()) ?? fromSwissquote());
+const spotUsd = cached(SPOT_TTL, async () => (await fromGoldApi()) ?? fromSwissquote());
 
 const usdRates = cached(EXCHANGE_TTL, async () => {
   const urls = [
@@ -63,9 +75,9 @@ const usdRates = cached(EXCHANGE_TTL, async () => {
   return null;
 });
 
-export async function usdRate(currency: string): Promise<number | null> {
+async function usdRate(currency: string): Promise<number | null> {
   if (currency === "USD") return 1;
-  return (await usdRates())?.[currency.toLowerCase()] ?? null;
+  return (await usdRates())?.value[currency.toLowerCase()] ?? null;
 }
 
 const isRates = (value: BajusRates) =>
@@ -78,7 +90,7 @@ const isRates = (value: BajusRates) =>
  * BAJUS does not serve its page to servers, so its published rates are kept in a file: the one
  * named by BAJUS_RATES_FILE (changed on the server without a build), else the copy in the code.
  */
-export async function bajusRates(): Promise<BajusRates> {
+async function bajusRates(): Promise<BajusRates> {
   const file = process.env.BAJUS_RATES_FILE;
   if (file) {
     try {
@@ -90,4 +102,11 @@ export async function bajusRates(): Promise<BajusRates> {
     }
   }
   return bundledRates;
+}
+
+/** The published prices in a currency, or null when there are none to give. */
+export async function publishedPrices(currency: string): Promise<MetalPrices | null> {
+  if (currency === "BDT") return bajusPrices(await bajusRates());
+  const [spot, rate] = await Promise.all([spotUsd(), usdRate(currency)]);
+  return spot && rate ? spotPrices(currency, spot.value.gold, spot.value.silver, rate, spot.at) : null;
 }

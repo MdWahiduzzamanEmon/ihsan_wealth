@@ -1,3 +1,4 @@
+import { publishedPrices } from "@/lib/metals/server";
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -7,15 +8,12 @@ import { describePrices } from "@/lib/metals/prices";
 /**
  * Tool to fetch live gold/silver prices — available to all users (no auth needed).
  */
-export function createMetalPriceTool(baseUrl: string) {
+export function createMetalPriceTool() {
   return tool(
     async ({ currency }) => {
       try {
-        const res = await fetch(`${baseUrl}/api/metals?currency=${currency}`, {
-          signal: AbortSignal.timeout(10000),
-        });
-        if (!res.ok) throw new Error("Failed to fetch");
-        const data = await res.json();
+        const data = await publishedPrices(currency.toUpperCase());
+        if (!data) throw new Error("No prices");
 
         return describePrices(data);
       } catch {

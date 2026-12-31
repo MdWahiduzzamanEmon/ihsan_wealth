@@ -74,6 +74,7 @@ export function useVerses(surahId: number, lang: TransLang, enabled: boolean = t
     async (page: number, append: boolean = false) => {
       if (append) setLoadingMore(true);
       else setLoading(true);
+      setError(null);
 
       try {
         const params = new URLSearchParams({
@@ -85,6 +86,7 @@ export function useVerses(surahId: number, lang: TransLang, enabled: boolean = t
         });
 
         const res = await fetch(`/api/quran?${params}`);
+        if (!res.ok) throw new Error("Failed to load verses");
         const data: VersesResponse = await res.json();
 
         if (append) {

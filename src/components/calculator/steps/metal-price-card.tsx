@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -116,6 +117,8 @@ interface OwnPriceProps {
 /** The user's own price per vori, for where the published one differs. */
 export function OwnPrice({ formData, onChange, prices, lang }: OwnPriceProps) {
   const mine = formData.customPriceCurrency === prices.currency;
+  // Its own state: clearing a box to retype it must not fold the panel away.
+  const [open, setOpen] = useState(!!prices.custom);
   const field = (id: "customGoldVori" | "customSilverVori", label: string) => (
     <div className="space-y-1">
       <Label htmlFor={id} className="text-xs font-medium">{label}</Label>
@@ -137,7 +140,7 @@ export function OwnPrice({ formData, onChange, prices, lang }: OwnPriceProps) {
   );
 
   return (
-    <details className="mt-3 rounded-lg border p-3" open={prices.custom}>
+    <details className="mt-3 rounded-lg border p-3" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary className="cursor-pointer text-sm font-medium">{t(lang, "yourPriceTitle")}</summary>
       <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
         {field("customGoldVori", `${t(lang, "yourGold")} (${prices.currency})`)}

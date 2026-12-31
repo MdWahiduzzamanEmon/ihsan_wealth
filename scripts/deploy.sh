@@ -14,5 +14,5 @@ git archive HEAD | $SSH "$HOST" "rm -rf $DIR/app && mkdir -p $DIR/app && tar -x 
 $SSH "$HOST" "cd $DIR/app && mkdir -p ../rates && { [ -f ../rates/bajus-rates.json ] || cp src/lib/metals/bajus-rates.json ../rates/; } \
   && docker compose --env-file ../.env up -d --build --quiet-pull --remove-orphans \
   && install -m 644 scripts/ihsan.cron /etc/cron.d/ihsan \
-  && for i in \$(seq 1 30); do sleep 2; curl -fsS -o /dev/null http://127.0.0.1:8791/ && echo 'up' && exit 0; done; \
+  && for i in \$(seq 1 30); do sleep 2; curl -fsS -o /dev/null http://127.0.0.1:8791/ && echo 'up' && docker image prune -f --filter label=com.docker.compose.project=ihsan >/dev/null && exit 0; done; \
   docker compose --env-file ../.env logs --tail 40; exit 1"

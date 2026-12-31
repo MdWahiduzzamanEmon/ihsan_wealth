@@ -39,6 +39,8 @@ const FITR_MIN_BDT = 110;
 const FITR_USD = 12;
 /** BAJUS changes its rates often; older than this and the user is told to check. */
 const RATE_STALE_DAYS = 14;
+/** An international price older than this is no longer called live. */
+const LIVE_FOR_MS = 15 * 60_000;
 
 function fromPerGram(gold: number, silver: number) {
   return {
@@ -55,8 +57,9 @@ export function bajusPrices(rates: BajusRates): MetalPrices {
   return {
     ...fromPerGram((rates.gold["22"] * 24) / 22, rates.silver.traditional),
     currency: "BDT",
-    timestamp: new Date().toISOString(),
-    live: true,
+    // The day the rates are from: they are kept by hand, not watched live.
+    timestamp: new Date(`${rates.date}T00:00:00+06:00`).toISOString(),
+    live: false,
     source: "bajus",
     rateDate: rates.date,
     goldByKarat: { 22: rates.gold["22"], 21: rates.gold["21"], 18: rates.gold["18"] },
@@ -64,13 +67,13 @@ export function bajusPrices(rates: BajusRates): MetalPrices {
   };
 }
 
-export function spotPrices(currency: string, goldOzUsd: number, silverOzUsd: number, usdRate: number): MetalPrices {
+export function spotPrices(currency: string, goldOzUsd: number, silverOzUsd: number, usdRate: number, at = Date.now()): MetalPrices {
   return {
     ...fromPerGram((goldOzUsd * usdRate) / GRAMS_PER_OUNCE, (silverOzUsd * usdRate) / GRAMS_PER_OUNCE),
     currency,
     usdRate,
-    timestamp: new Date().toISOString(),
-    live: true,
+    timestamp: new Date(at).toISOString(),
+    live: Date.now() - at < LIVE_FOR_MS,
     source: "spot",
   };
 }

@@ -6,8 +6,8 @@ import { speechUrl } from "@/lib/speech-text";
 
 interface UseArabicSpeechOptions {
   lang?: string;
-  /** Where the sound of a text is, when it is not simply the speech service in `lang`. */
-  urlFor?: (text: string) => string;
+  /** Where the sound of a text is, best first, when it is not simply the speech service in `lang`. */
+  urlsFor?: (text: string) => string[];
 }
 
 /** Told once how a text ended: said to the end (with its length in seconds), or cut short. */
@@ -18,12 +18,12 @@ type SpeechEnd = (finished: boolean, seconds: number) => void;
  * One click says what was clicked, whatever was playing before; the same text again stops it.
  */
 export function useArabicSpeech(options: UseArabicSpeechOptions = {}) {
-  const { lang = "ar", urlFor } = options;
+  const { lang = "ar", urlsFor } = options;
   // Read when a word starts, so a recital already running follows a change of voice.
-  const urlForRef = useRef(urlFor);
+  const urlsForRef = useRef(urlsFor);
   useEffect(() => {
-    urlForRef.current = urlFor;
-  }, [urlFor]);
+    urlsForRef.current = urlsFor;
+  }, [urlsFor]);
   const [voice, setVoice] = useState<{ text: string; loading: boolean } | null>(null);
   // One element for every text: phones only let an element that a tap has started play on by itself.
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -69,11 +69,21 @@ export function useArabicSpeech(options: UseArabicSpeechOptions = {}) {
       audio.onpause = () => {
         if (!audio.ended) cut();
       };
-      audio.onerror = cut;
-
-      audio.src = urlForRef.current?.(text) ?? speechUrl(lang, text);
+      const urls = urlsForRef.current?.(text) ?? [speechUrl(lang, text)];
+      // A source that fails says so twice (event and promise); only the current one counts.
+      const start = (at: number) => {
+        const failed = () => {
+          if (!isWanted() || audio.dataset.source !== String(at)) return;
+          if (at + 1 < urls.length) start(at + 1);
+          else cut();
+        };
+        audio.dataset.source = String(at);
+        audio.onerror = failed;
+        audio.src = urls[at];
+        audio.play().catch(failed);
+      };
       takeAudioFocus(audio);
-      audio.play().catch(cut);
+      start(0);
     },
     [lang, stop, settle]
   );

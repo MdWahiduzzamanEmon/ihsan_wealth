@@ -71,8 +71,7 @@ export async function POST(request: Request) {
   // Build tools — only Supabase tools (metal prices are pre-fetched from the client)
   const supabaseTools = user ? createSupabaseTools(supabase, user.id) : [];
   // Include metal price tool only as fallback when client didn't send prices
-  const origin = new URL(request.url).origin;
-  const metalTool = metalPricesContext ? null : createMetalPriceTool(origin);
+  const metalTool = metalPricesContext ? null : createMetalPriceTool();
   const tools = [...(metalTool ? [metalTool] : []), ...supabaseTools];
 
   let modelWithTools = model;

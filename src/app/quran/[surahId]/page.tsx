@@ -28,7 +28,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   const isRtl = lang === "ar" || lang === "ur";
 
   const { chapters } = useChapters();
-  const { verses, loading, loadingMore, hasMore, loadMore, currentPage, totalPages } = useVerses(surahNum, lang, isFormLoaded);
+  const { verses, loading, loadingMore, error, hasMore, loadMore, currentPage, totalPages } = useVerses(surahNum, lang, isFormLoaded);
 
   const chapter = useMemo(() => chapters.find((c) => c.id === surahNum), [chapters, surahNum]);
 
@@ -53,8 +53,9 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   // Load further pages until the verse being played is on the screen.
   const lastLoadedVerse = verses.length > 0 ? verses[verses.length - 1].verse_number : 0;
   useEffect(() => {
-    if (audio.verse && audio.verse >= lastLoadedVerse && hasMore && !loadingMore) loadMore();
-  }, [audio.verse, lastLoadedVerse, hasMore, loadingMore, loadMore]);
+    // After a failure only the reader's own "load more" tries again.
+    if (audio.verse && audio.verse >= lastLoadedVerse && hasMore && !loadingMore && !error) loadMore();
+  }, [audio.verse, lastLoadedVerse, hasMore, loadingMore, error, loadMore]);
 
   // Where the user was in this surah, so "Play Surah" goes on from there.
   const [lastVerse, setLastVerse] = useLocalStorage(`quran-last-verse-${surahNum}`, 1);
@@ -110,7 +111,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
               {/* Play Surah + Reciter */}
               <div className="flex items-center justify-center gap-2 mt-4">
                 <button
-                  onClick={() => audio.playFrom(audio.verse ?? lastVerse)}
+                  onClick={() => audio.playFrom(audio.verse ?? (lastVerse < chapter.verses_count ? lastVerse : 1))}
                   className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-700 px-4 py-2 text-white text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-emerald-800 transition-all active:scale-95"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />

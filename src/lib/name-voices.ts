@@ -17,8 +17,12 @@ const AI_RATE = "-25%";
 
 const NUMBER_OF = new Map(ASMA_UL_HUSNA.map((n) => [n.arabic, n.id]));
 
-export function nameAudioUrl(voice: NameVoice, arabic: string) {
+const aiUrl = (voice: NameVoice, arabic: string) =>
+  `${speechUrl("ar", pauseForm(arabic), AI_RATE)}&voice=${voice}`;
+
+/** Where to get a name's sound, best first: a recording that will not load is said by Hamed. */
+export function nameAudioUrls(voice: NameVoice, arabic: string): string[] {
+  if (voice !== "sadiq") return [aiUrl(voice, arabic)];
   const number = NUMBER_OF.get(arabic);
-  if (voice === "sadiq" && number) return `/audio/asma/${number}.mp3`;
-  return `${speechUrl("ar", pauseForm(arabic), AI_RATE)}&voice=${voice}`;
+  return number ? [`/audio/asma/${number}.mp3`, aiUrl("hamed", arabic)] : [aiUrl("hamed", arabic)];
 }
