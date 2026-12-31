@@ -10,7 +10,7 @@ import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { SadaqahForm } from "@/components/sadaqah/sadaqah-form";
 import { SadaqahList } from "@/components/sadaqah/sadaqah-list";
-import { SadaqahStats } from "@/components/sadaqah/sadaqah-stats";
+import { SadaqahStats } from "@/components/lazy-charts";
 import { fadeIn } from "@/lib/animations";
 import { getLangFromCountry, SADAQAH_PAGE_TEXTS } from "@/lib/islamic-content";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";

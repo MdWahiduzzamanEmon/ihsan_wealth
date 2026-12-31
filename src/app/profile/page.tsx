@@ -24,7 +24,7 @@ import { UserAvatar } from "@/components/auth/user-avatar";
 import { GoogleMark } from "@/components/auth/google-mark";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { ArrowLeft, LogIn, UserCircle, Calculator, Heart, BookHeart, CheckCircle, Clock, Star, BookOpen } from "lucide-react";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
+import { ZakatYearlyChart, SadaqahMonthlyChart } from "@/components/lazy-charts";
 import { PageSkeleton, DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
 import { MyReport } from "@/components/dashboard/my-report";
 import { currencyInfo } from "@/lib/format";
@@ -251,29 +251,7 @@ export default function ProfilePage() {
                       <div className="space-y-4">
                         {/* Yearly bar chart */}
                         <div className="h-56">
-                          <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={zakatYearlyData} margin={{ top: 5, right: 5, left: -10, bottom: 5 }}>
-                              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                              <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#9ca3af" />
-                              <YAxis tick={{ fontSize: 11 }} stroke="#9ca3af" />
-                              <Tooltip
-                                formatter={(value) => [`${currencySymbol}${Number(value).toLocaleString()}`, "Zakat"]}
-                                contentStyle={{
-                                  borderRadius: "8px",
-                                  border: "1px solid #d1fae5",
-                                  boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
-                                }}
-                              />
-                              <Bar dataKey="amount" radius={[6, 6, 0, 0]} maxBarSize={48}>
-                                {zakatYearlyData.map((entry, index) => (
-                                  <Cell
-                                    key={`cell-${index}`}
-                                    fill={entry.paid ? "#10b981" : "#f59e0b"}
-                                  />
-                                ))}
-                              </Bar>
-                            </BarChart>
-                          </ResponsiveContainer>
+                          <ZakatYearlyChart data={zakatYearlyData} currencySymbol={currencySymbol} />
                         </div>
                         {/* Legend */}
                         <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground">
@@ -319,22 +297,7 @@ export default function ProfilePage() {
                       </div>
                     ) : (
                       <div className="h-52">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <BarChart data={sadaqahMonthlyData} margin={{ top: 5, right: 5, left: -10, bottom: 5 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                            <XAxis dataKey="month" tick={{ fontSize: 10 }} stroke="#9ca3af" />
-                            <YAxis tick={{ fontSize: 10 }} stroke="#9ca3af" />
-                            <Tooltip
-                              formatter={(value) => [`${currencySymbol}${Number(value).toFixed(2)}`, "Sadaqah"]}
-                              contentStyle={{
-                                borderRadius: "8px",
-                                border: "1px solid #ffe4e6",
-                                boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
-                              }}
-                            />
-                            <Bar dataKey="total" fill="#f43f5e" radius={[6, 6, 0, 0]} maxBarSize={40} />
-                          </BarChart>
-                        </ResponsiveContainer>
+                        <SadaqahMonthlyChart data={sadaqahMonthlyData} currencySymbol={currencySymbol} />
                       </div>
                     )}
                   </CardContent>

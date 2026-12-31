@@ -38,7 +38,8 @@ self.addEventListener("fetch", (event) => {
 
   // Network-first for all page navigations and API calls
   // This ensures users always get the latest code
-  if (event.request.mode === "navigate" || url.pathname.startsWith("/api/")) {
+  // RSC is the page data a link asks for. An old copy of it, under a new build, forces a full reload.
+  if (event.request.mode === "navigate" || url.pathname.startsWith("/api/") || event.request.headers.has("RSC")) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
@@ -53,8 +54,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for JS/CSS bundles (Next.js _next/ files)
-  if (url.pathname.startsWith("/_next/")) {
+  // /_next/static/ files are named after their content, so a kept copy is always right (below).
+  // Network-first for the rest of /_next/
+  if (url.pathname.startsWith("/_next/") && !url.pathname.startsWith("/_next/static/")) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {

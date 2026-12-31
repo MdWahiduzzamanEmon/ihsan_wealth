@@ -15,7 +15,7 @@ import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { TodayView } from "@/components/salat-tracker/today-view";
-import { ReportView } from "@/components/salat-tracker/report-view";
+import { ReportView } from "@/components/lazy-charts";
 import { Leaderboard } from "@/components/salat-tracker/leaderboard";
 import { QazaLog } from "@/components/salat-tracker/qaza-log";
 import { SalatReportExport } from "@/components/salat-tracker/salat-report-export";

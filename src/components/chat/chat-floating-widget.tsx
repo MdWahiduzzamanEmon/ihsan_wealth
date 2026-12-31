@@ -1,16 +1,26 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
-import { ChatPanel } from "./chat-panel";
+import { Loading, Skeleton } from "@/components/ui/custom/loading-skeleton";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
-import { buildZakatSummary } from "@/lib/chat/build-zakat-summary";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
-import { useMetalPrices } from "@/hooks/use-metal-prices";
-import { LANG_TO_CURRENCY } from "@/lib/chat/constants";
+
+// The panel is only fetched when the assistant is opened.
+const ChatDrawerContents = dynamic(() => import("./chat-drawer-contents").then((m) => m.ChatDrawerContents), {
+  ssr: false,
+  loading: () => (
+    <Loading className="space-y-3 p-4">
+      <Skeleton className="h-10" />
+      <Skeleton className="h-64" />
+      <Skeleton className="h-10" />
+    </Loading>
+  ),
+});
 
 function IhsanAIIcon({ className }: { className?: string }) {
   return (
@@ -69,9 +79,6 @@ export function ChatFloatingWidget() {
   }, []);
 
   const lang = getLangFromCountry(formData.country) as TransLang;
-  const zakatSummary = useMemo(() => buildZakatSummary(formData), [formData]);
-  const currency = LANG_TO_CURRENCY[lang] || "BDT";
-  const { prices: metalPrices } = useMetalPrices(currency);
 
   // Hide floating widget on the dedicated assistant page
   // Not on the assistant's own page, and not over the sign-in forms.
@@ -158,7 +165,7 @@ export function ChatFloatingWidget() {
                 border border-gray-200
                 bg-white overflow-hidden"
             >
-              <ChatPanel lang={lang} zakatSummary={zakatSummary} metalPrices={metalPrices} onClose={() => setOpen(false)} />
+              <ChatDrawerContents lang={lang} formData={formData} onClose={() => setOpen(false)} />
             </motion.div>
           </>
         )}

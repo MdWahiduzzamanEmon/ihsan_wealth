@@ -23,10 +23,7 @@ import {
 import { recordToCertificateData } from "@/components/dashboard/zakat-certificate";
 import { CertificatePreviewModal } from "@/components/dashboard/certificate-preview-modal";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, Legend
-} from "recharts";
+import { HistoryComparisonChart } from "@/components/lazy-charts";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { getLangFromCountry, HISTORY_PAGE_TEXTS, type TransLang } from "@/lib/islamic-content";
@@ -334,22 +331,11 @@ export default function HistoryPage() {
                   {/* Comparison Chart */}
                   {compareYears && comparisonData.length > 0 && (
                     <div className="mt-4">
-                      <ResponsiveContainer width="100%" height={300}>
-                        <BarChart data={comparisonData}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="category" tick={{ fontSize: 11 }} />
-                          <YAxis tick={{ fontSize: 11 }} />
-                          <Tooltip
-                            formatter={(value) => {
-                              const r = records.find((r) => r.year === compareYears[0]);
-                              return formatCurrency(Number(value), r?.currency || "USD");
-                            }}
-                          />
-                          <Legend />
-                          <Bar dataKey={compareYears[0]} fill="#10b981" radius={[4, 4, 0, 0]} />
-                          <Bar dataKey={compareYears[1]} fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                      </ResponsiveContainer>
+                      <HistoryComparisonChart
+                        data={comparisonData}
+                        years={[compareYears[0], compareYears[1]]}
+                        format={(value) => formatCurrency(value, records.find((r) => r.year === compareYears[0])?.currency || "USD")}
+                      />
                     </div>
                   )}
                 </CardContent>
