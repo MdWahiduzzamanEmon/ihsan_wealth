@@ -7,18 +7,17 @@ import { EID_PAGE_TEXTS } from "@/lib/eid-content";
 import type { TransLang } from "@/lib/islamic-content";
 import { useArabicSpeech } from "@/hooks/use-arabic-speech";
 import { useDuaVoice } from "@/hooks/use-dua-speech";
-import { recitedUrls } from "@/lib/arabic-voices";
+import { readingTakes } from "@/lib/arabic-voices";
+import { TAKBEER_TEXT } from "@/lib/takbeer";
 
 interface EidTakbeerPlayerProps {
   lang: TransLang;
 }
 
-const TAKBEER_TEXT = "الله أكبر، الله أكبر، لا إله إلا الله، الله أكبر، الله أكبر، ولله الحمد";
-
 export function EidTakbeerPlayer({ lang }: EidTakbeerPlayerProps) {
   const t = EID_PAGE_TEXTS[lang];
   const [voice] = useDuaVoice();
-  const takesFor = useCallback(() => [recitedUrls(voice, TAKBEER_TEXT)], [voice]);
+  const takesFor = useCallback(() => readingTakes(voice, TAKBEER_TEXT), [voice]);
   const { speak, speaking: isPlaying, loading: isLoading } = useArabicSpeech({ takesFor });
   // The same text again stops it.
   const handleToggle = () => speak(TAKBEER_TEXT);
