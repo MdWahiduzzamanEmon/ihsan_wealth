@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { ClipboardCheck, LogIn } from "lucide-react";
+import { ClipboardCheck } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useSalatTracker } from "@/hooks/use-salat-tracker";
 import { useRamadanTracker } from "@/hooks/use-ramadan-tracker";
@@ -19,11 +17,11 @@ import { ReportView } from "@/components/lazy-charts";
 import { Leaderboard } from "@/components/salat-tracker/leaderboard";
 import { QazaLog } from "@/components/salat-tracker/qaza-log";
 import { SalatReportExport } from "@/components/salat-tracker/salat-report-export";
-import { Button } from "@/components/ui/button";
 import type { PrayerName, PrayerStatus } from "@/hooks/use-salat-tracker";
 import { ACTION_TEXTS } from "@/lib/action-texts";
 import { SaveFailed } from "@/components/ui/custom/save-failed";
 import { DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
+import { SignInRequired } from "@/components/auth/sign-in-required";
 
 type Tab = "today" | "reports" | "leaderboard" | "qaza";
 
@@ -98,21 +96,7 @@ export default function SalatTrackerPage() {
           {authLoading ? (
             <DashboardSkeleton label={t.loading} />
           ) : !isAuthenticated ? (
-            <motion.div
-              className="rounded-xl border border-emerald-200 bg-white p-8 text-center"
-              initial={{ y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              <ClipboardCheck className="h-12 w-12 text-emerald-300 mx-auto mb-4" />
-              <h2 className="text-lg font-semibold text-gray-800 mb-2">{t.loginRequired}</h2>
-              <p className="text-sm text-gray-500 mb-4">{t.loginToTrack}</p>
-              <Link href="/auth/login">
-                <Button className="bg-emerald-700 hover:bg-emerald-800 text-white">
-                  <LogIn className="h-4 w-4 mr-2" />
-                  Login
-                </Button>
-              </Link>
-            </motion.div>
+            <SignInRequired icon={ClipboardCheck} title={t.loginRequired} text={t.loginToTrack} action="Login" />
           ) : (
             <>
               {/* Tab navigation */}

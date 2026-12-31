@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { Check, ChevronLeft, ChevronRight, Download, Loader2 } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, ClipboardList, Download, Loader2 } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/custom/loading-skeleton";
 import { NumberField } from "@/components/ui/custom/number-field";
 import { DaySheet, MonthSheet } from "@/components/daily-report/sheets";
+import { SignInRequired } from "@/components/auth/sign-in-required";
 import { useDailyReport } from "@/hooks/use-daily-report";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useSadaqahRecords } from "@/hooks/use-sadaqah-records";
@@ -39,7 +40,7 @@ export default function DailyReportPage() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const lang = getLangFromCountry(formData.country) as TransLang;
   const t = DAILY_TEXTS[lang];
-  const { user } = useAuth();
+  const { user, isAuthenticated, loading: authLoading } = useAuth();
   const { entries, save, state } = useDailyReport();
   const salat = useSalatTracker(formData.country);
   const tasbih = useTasbihHistory();
@@ -111,85 +112,95 @@ export default function DailyReportPage() {
         <h1 className="text-2xl font-bold text-emerald-900">{t.title}</h1>
         <p className="mt-1 text-sm text-gray-600">{t.subtitle}</p>
 
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
-          <div className="flex rounded-lg bg-gray-100 p-1">
-            {(["day", "month"] as const).map((key) => (
-              <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={cn("min-h-11 rounded-md px-4 text-sm font-medium", tab === key ? "bg-white text-emerald-800 shadow-sm" : "text-gray-600")}>
-                {key === "day" ? t.dayTab : t.monthTab}
-              </button>
-            ))}
-          </div>
-          <label className="text-sm text-gray-700">
-            {t.name}
-            <input type="text" value={name} maxLength={60} autoComplete="name" onChange={(e) => setNames((all) => ({ ...all, [who]: e.target.value }))} className="ms-2 h-11 w-48 rounded-lg border border-gray-300 bg-white px-3" />
-          </label>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label={t.previous} onClick={() => setDate(tab === "day" ? shift(date, -1) : shift(date, 0, -1))}>
-            <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden />
-          </Button>
-          {tab === "day" ? (
-            <input type="date" aria-label={t.date} value={date} max={clientToday || undefined} onChange={(e) => e.target.value && setDate(e.target.value > today ? today : e.target.value)} className="h-11 rounded-lg border border-gray-300 bg-white px-3" />
-          ) : (
-            <span className="min-w-40 text-center font-semibold">{monthHeading}</span>
-          )}
-          <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label={t.next} disabled={tab === "day" ? date >= today : month >= today.slice(0, 7)} onClick={() => setDate(tab === "day" ? shift(date, 1) : [shift(date, 0, 1), today].sort()[0])}>
-            <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden />
-          </Button>
-          <Button type="button" className="ms-auto h-11 gap-2 bg-emerald-700 hover:bg-emerald-800" disabled={!entries || reading || printing} aria-busy={printing} onClick={download}>
-            {printing ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />}
-            {printing ? t.preparing : t.download}
-          </Button>
-        </div>
-
-        {(unread || pdfFailed) && (
-          <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
-            {unread ? ACTION_TEXTS[lang].loadFailed : t.pdfFailed}
-          </p>
-        )}
-
-        {!entries ? (
+        {authLoading ? (
           <Skeleton className="mt-5 h-96 w-full rounded-xl" />
-        ) : tab === "day" ? (
-          <section aria-label={dayHeading} className="mt-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold text-gray-800">{dayHeading}</p>
-              <p role="status" className="text-xs text-gray-600">
-                {state === "saving" ? t.saving : state === "account" ? t.savedAccount : state === "device" ? t.savedDevice : ""}
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {DAILY_FIELDS.map((f) => {
-                const id = `daily-${f.key}`;
-                const tracked = entry.values[f.key] === undefined && fromApp[f.key] !== undefined;
-                return (
-                  <div key={f.key} className="flex flex-col justify-between gap-2 rounded-xl border border-gray-200 bg-white p-3">
-                    <label htmlFor={id} className="text-sm font-medium text-gray-800">{t.fields[f.key][0]}</label>
-                    {f.kind === "check" ? (
-                      <button id={id} type="button" aria-pressed={Boolean(values[f.key])} onClick={() => setValue(f.key, values[f.key] ? 0 : 1)} className={cn("flex h-11 items-center justify-center rounded-lg border", values[f.key] ? "border-emerald-700 bg-emerald-700 text-white" : "border-gray-300 text-gray-500")}>
-                        <Check className="h-5 w-5" aria-hidden />
-                      </button>
-                    ) : (
-                      // A new box for each day, so that nothing half typed follows to the next.
-                      <NumberField key={`${date}-${f.key}`} id={id} value={values[f.key]} max={f.max} onChange={(value) => setValue(f.key, value)} placeholder="—" className="h-11 border-gray-300 bg-white text-lg font-semibold text-gray-900 md:text-lg" />
-                    )}
-                    <span className="min-h-4 text-[11px] text-emerald-800">{tracked ? t.fromApp : ""}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <label className="block text-sm font-medium text-gray-800">
-              {t.note}
-              <textarea value={entry.note} maxLength={2000} rows={4} placeholder={t.notePlaceholder} onChange={(e) => save(date, () => ({ note: e.target.value }))} className="mt-2 w-full rounded-xl border border-gray-300 bg-white p-3 text-sm font-normal" />
-            </label>
-          </section>
-        ) : (
-          <div className="mt-5 overflow-x-auto rounded-xl border border-gray-200" tabIndex={0} role="region" aria-label={monthHeading}>
-            <div className="min-w-[860px]">
-              <MonthSheet lang={lang} name={name} heading={monthHeading} days={monthDays} onPick={(day) => { if (day <= today) { setDate(day); setTab("day"); } }} />
-            </div>
+        ) : !isAuthenticated ? (
+          <div className="mt-5">
+            <SignInRequired icon={ClipboardList} title={t.signInTitle} text={t.signInText} action={t.signIn} />
           </div>
+        ) : (
+          <>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
+              <div className="flex rounded-lg bg-gray-100 p-1">
+                {(["day", "month"] as const).map((key) => (
+                  <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={cn("min-h-11 rounded-md px-4 text-sm font-medium", tab === key ? "bg-white text-emerald-800 shadow-sm" : "text-gray-600")}>
+                    {key === "day" ? t.dayTab : t.monthTab}
+                  </button>
+                ))}
+              </div>
+              <label className="text-sm text-gray-700">
+                {t.name}
+                <input type="text" value={name} maxLength={60} autoComplete="name" onChange={(e) => setNames((all) => ({ ...all, [who]: e.target.value }))} className="ms-2 h-11 w-48 rounded-lg border border-gray-300 bg-white px-3" />
+              </label>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label={t.previous} onClick={() => setDate(tab === "day" ? shift(date, -1) : shift(date, 0, -1))}>
+                <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden />
+              </Button>
+              {tab === "day" ? (
+                <input type="date" aria-label={t.date} value={date} max={clientToday || undefined} onChange={(e) => e.target.value && setDate(e.target.value > today ? today : e.target.value)} className="h-11 rounded-lg border border-gray-300 bg-white px-3" />
+              ) : (
+                <span className="min-w-40 text-center font-semibold">{monthHeading}</span>
+              )}
+              <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label={t.next} disabled={tab === "day" ? date >= today : month >= today.slice(0, 7)} onClick={() => setDate(tab === "day" ? shift(date, 1) : [shift(date, 0, 1), today].sort()[0])}>
+                <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden />
+              </Button>
+              <Button type="button" className="ms-auto h-11 gap-2 bg-emerald-700 hover:bg-emerald-800" disabled={!entries || reading || printing} aria-busy={printing} onClick={download}>
+                {printing ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />}
+                {printing ? t.preparing : t.download}
+              </Button>
+            </div>
+
+            {(unread || pdfFailed) && (
+              <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                {unread ? ACTION_TEXTS[lang].loadFailed : t.pdfFailed}
+              </p>
+            )}
+
+            {!entries ? (
+              <Skeleton className="mt-5 h-96 w-full rounded-xl" />
+            ) : tab === "day" ? (
+              <section aria-label={dayHeading} className="mt-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-semibold text-gray-800">{dayHeading}</p>
+                  <p role="status" className="text-xs text-gray-600">
+                    {state === "saving" ? t.saving : state === "account" ? t.savedAccount : state === "device" ? t.savedDevice : ""}
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                  {DAILY_FIELDS.map((f) => {
+                    const id = `daily-${f.key}`;
+                    const tracked = entry.values[f.key] === undefined && fromApp[f.key] !== undefined;
+                    return (
+                      <div key={f.key} className="flex flex-col justify-between gap-2 rounded-xl border border-gray-200 bg-white p-3">
+                        <label htmlFor={id} className="text-sm font-medium text-gray-800">{t.fields[f.key][0]}</label>
+                        {f.kind === "check" ? (
+                          <button id={id} type="button" aria-pressed={Boolean(values[f.key])} onClick={() => setValue(f.key, values[f.key] ? 0 : 1)} className={cn("flex h-11 items-center justify-center rounded-lg border", values[f.key] ? "border-emerald-700 bg-emerald-700 text-white" : "border-gray-300 text-gray-500")}>
+                            <Check className="h-5 w-5" aria-hidden />
+                          </button>
+                        ) : (
+                          // A new box for each day, so that nothing half typed follows to the next.
+                          <NumberField key={`${date}-${f.key}`} id={id} value={values[f.key]} max={f.max} onChange={(value) => setValue(f.key, value)} placeholder="—" className="h-11 border-gray-300 bg-white text-lg font-semibold text-gray-900 md:text-lg" />
+                        )}
+                        <span className="min-h-4 text-[11px] text-emerald-800">{tracked ? t.fromApp : ""}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <label className="block text-sm font-medium text-gray-800">
+                  {t.note}
+                  <textarea value={entry.note} maxLength={2000} rows={4} placeholder={t.notePlaceholder} onChange={(e) => save(date, () => ({ note: e.target.value }))} className="mt-2 w-full rounded-xl border border-gray-300 bg-white p-3 text-sm font-normal" />
+                </label>
+              </section>
+            ) : (
+              <div className="mt-5 overflow-x-auto rounded-xl border border-gray-200" tabIndex={0} role="region" aria-label={monthHeading}>
+                <div className="min-w-[860px]">
+                  <MonthSheet lang={lang} name={name} heading={monthHeading} days={monthDays} onPick={(day) => { if (day <= today) { setDate(day); setTab("day"); } }} />
+                </div>
+              </div>
+            )}
+          </>
         )}
       </main>
 
