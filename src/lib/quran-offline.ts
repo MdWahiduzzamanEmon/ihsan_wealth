@@ -26,7 +26,8 @@ export function versesUrl(surah: number, lang: TransLang, page: number) {
   return `/api/quran?${params}`;
 }
 
-const listUrl = (reciterId: number, surah: number) => `/api/quran?path=recitations/${reciterId}/by_chapter/${surah}&per_page=300`;
+const listPrefix = (reciterId: number) => `/api/quran?path=recitations/${reciterId}/`;
+const listUrl = (reciterId: number, surah: number) => `${listPrefix(reciterId)}by_chapter/${surah}&per_page=300`;
 const markPath = (reciterId: number) => `/offline-surah/${reciterId}/`;
 
 const supported = () => typeof window !== "undefined" && "caches" in window;
@@ -67,11 +68,22 @@ export async function playableUrl(url: string) {
   return saved ? URL.createObjectURL(await saved.blob()) : url;
 }
 
-/** The surahs of one reciter that are wholly on the device. */
-export async function keptSurahs(reciterId: number) {
-  const prefix = markPath(reciterId);
-  const paths = (await (await open()).keys()).map((request) => new URL(request.url).pathname);
-  return new Set(paths.filter((path) => path.startsWith(prefix)).map((path) => Number(path.slice(prefix.length))));
+const pathOf = (request: Request) => {
+  const url = new URL(request.url);
+  return url.pathname + url.search;
+};
+const savedPaths = async () => new Set((await (await open()).keys()).map(pathOf));
+
+/** One reciter on this device: the surahs that play and read offline in this language, and whether
+ *  anything at all is taking up room. */
+export async function offlineContents(reciterId: number, lang: TransLang) {
+  const paths = await savedPaths();
+  const kept = new Set<number>();
+  for (let surah = 1; surah <= 114; surah++) {
+    if (paths.has(markPath(reciterId) + surah) && paths.has(versesUrl(surah, lang, 1))) kept.add(surah);
+  }
+  const stored = [...paths].some((path) => path.startsWith(listPrefix(reciterId)) || path.startsWith(markPath(reciterId)));
+  return { kept, stored };
 }
 
 // The running download lives outside the pages, so it goes on while the reader moves around.
@@ -99,10 +111,42 @@ export function subscribeOffline(listener: () => void) {
 let running: AbortController | null = null;
 
 // Always from the server: the service worker leaves these requests alone, so nothing old is saved.
+const ATTEMPTS = 5;
+
+/** Waits, and then for the internet if it has gone. Gives up only when the download is stopped. */
+function backOnline(ms: number, signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    const done = () => {
+      window.removeEventListener("online", done);
+      signal.removeEventListener("abort", stop);
+      resolve();
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      window.removeEventListener("online", done);
+      reject(signal.reason);
+    };
+    const timer = setTimeout(() => (navigator.onLine ? done() : window.addEventListener("online", done)), ms);
+    signal.addEventListener("abort", stop, { once: true });
+  });
+}
+
+// Always from the server: the service worker leaves these requests alone, so nothing old is saved.
+// The whole body is read here, so a connection that drops half way through is tried again too.
 async function get(url: string, signal: AbortSignal) {
-  const res = await fetch(url, { signal, cache: "no-store" });
-  if (!res.ok) throw new Error(`${res.status} ${url}`);
-  return res;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { signal, cache: "no-store" });
+      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      const body = await res.blob();
+      const headers = new Headers(res.headers);
+      headers.set("content-length", String(body.size));
+      return new Response(body, { status: res.status, headers });
+    } catch (error) {
+      if (signal.aborted || attempt >= ATTEMPTS) throw error;
+      await backOnline(1000 * 2 ** attempt, signal);
+    }
+  }
 }
 
 // The app's own files, without which a saved surah cannot be opened offline.
@@ -138,6 +182,8 @@ function loadedAssets() {
 async function keepSurah(cache: Cache, reciterId: number, surah: number, lang: TransLang, signal: AbortSignal, onBytes: (bytes: number) => void) {
   const list = await get(listUrl(reciterId, surah), signal);
   const files = [...fileMap(await list.clone().json()).values()];
+  // Kept before the files, so that a half-saved surah can still be found and deleted.
+  await cache.put(listUrl(reciterId, surah), list);
   if (opensWithBismillah(surah)) {
     const fatiha = await get(listUrl(reciterId, 1), signal);
     const opening = fileMap(await fatiha.clone().json()).get(1);
@@ -167,7 +213,6 @@ async function keepSurah(cache: Cache, reciterId: number, surah: number, lang: T
   await keepPage(cache, `/quran/${surah}`, signal);
 
   // Written last: a surah counts as saved only when everything else is in.
-  await cache.put(listUrl(reciterId, surah), list);
   await cache.put(markPath(reciterId) + surah, new Response(""));
 }
 
@@ -178,10 +223,16 @@ export async function keepSurahs(reciterId: number, surahs: number[], lang: Tran
   const { signal } = controller;
   publish({ failed: null, job: { reciterId, surah: surahs[0], count: surahs.length, done: 0, bytes: 0, total: 0 } });
   const progress = (change: Partial<NonNullable<OfflineState["job"]>>) => state.job && publish({ job: { ...state.job, ...change } });
-  // A screen that stays on is what keeps a phone downloading.
-  const awake = await navigator.wakeLock?.request("screen").catch(() => null);
+  // A screen that stays on is what keeps a phone downloading. The lock is lost whenever the reader
+  // looks elsewhere, so it is taken again on return.
+  let awake: WakeLockSentinel | null | undefined;
+  const stayAwake = async () => {
+    if (!document.hidden) awake = await navigator.wakeLock?.request("screen").catch(() => null);
+  };
+  document.addEventListener("visibilitychange", stayAwake);
+  await stayAwake();
   try {
-    const already = await keptSurahs(reciterId);
+    const { kept: already } = await offlineContents(reciterId, lang);
     const wanted = surahs.filter((surah) => !already.has(surah));
     if (!wanted.length) return;
     const total = wanted.reduce((sum, surah) => sum + surahKilobytes(reciterId, surah) * 1000, 0);
@@ -206,6 +257,7 @@ export async function keepSurahs(reciterId: number, surahs: number[], lang: Tran
     if (!signal.aborted) publish({ failed: (error as Error).name === "QuotaExceededError" ? "space" : "network" });
     controller.abort();
   } finally {
+    document.removeEventListener("visibilitychange", stayAwake);
     void awake?.release().catch(() => {});
     running = null;
     publish({ job: null, revision: state.revision + 1 });
@@ -218,7 +270,7 @@ export async function removeSurah(reciterId: number, surah: number) {
   const cache = await open();
   await cache.delete(markPath(reciterId) + surah);
   // The other surahs still need the Bismillah, which is the first verse of Al-Fatihah.
-  const others = (await keptSurahs(reciterId)).size > 0;
+  const others = [...(await savedPaths())].some((path) => path.startsWith(markPath(reciterId)));
   const list = await cache.match(listUrl(reciterId, surah), ANY);
   if (list) {
     for (const [verse, url] of fileMap(await list.json())) {
@@ -229,8 +281,19 @@ export async function removeSurah(reciterId: number, surah: number) {
   publish({ revision: state.revision + 1 });
 }
 
-export async function removeAll() {
-  stopKeeping();
-  await caches.delete(OFFLINE_CACHE);
+/** Everything of one reciter, half-saved surahs too. The other reciters' downloads stay. */
+export async function removeReciter(reciterId: number) {
+  const cache = await open();
+  for (const request of await cache.keys()) {
+    const path = pathOf(request);
+    if (path.startsWith(listPrefix(reciterId))) {
+      const list = await cache.match(request, ANY);
+      if (list) await Promise.all([...fileMap(await list.json()).values()].map((url) => cache.delete(url, ANY)));
+      await cache.delete(request, ANY);
+    } else if (path.startsWith(markPath(reciterId))) await cache.delete(request);
+  }
+  // With no reciter left, the saved words and pages go too.
+  const rest = [...(await savedPaths())];
+  if (!rest.some((path) => path.startsWith("/offline-surah/") || path.includes("path=recitations/"))) await caches.delete(OFFLINE_CACHE);
   publish({ failed: null, revision: state.revision + 1 });
 }

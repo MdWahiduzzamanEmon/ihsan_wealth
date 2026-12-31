@@ -5,18 +5,20 @@ import { useQuranOffline } from "@/hooks/use-quran-offline";
 import { keepSurahs, removeSurah, surahKilobytes } from "@/lib/quran-offline";
 import { OFFLINE_TEXTS } from "@/lib/quran-offline-texts";
 import type { TransLang } from "@/lib/islamic-content";
-import { DeleteButton, OFFLINE_BUTTON, OfflineProgress, sizeText } from "@/components/quran/offline-parts";
+import { DeleteButton, OFFLINE_BUTTON, OfflineProgress, sizeText, useKeepFocus } from "@/components/quran/offline-parts";
 
 /** Saving one surah, on its own page. */
 export function SurahDownload({ reciterId, surah, lang }: { reciterId: number; surah: number; lang: TransLang }) {
   const t = OFFLINE_TEXTS[lang];
-  const { job, failed, kept } = useQuranOffline(reciterId);
+  const { job, failed, kept } = useQuranOffline(reciterId, lang);
+  const saving = job?.reciterId === reciterId && job.surah === surah;
+  const box = useKeepFocus(saving ? "saving" : kept?.has(surah) ? "saved" : "idle");
   // Its place is held while what is saved is being read.
   if (!kept) return <div className="mt-3 min-h-11" />;
 
   return (
-    <div className="mt-3 flex min-h-11 flex-col items-center gap-2">
-      {job && job.reciterId === reciterId && job.surah === surah ? (
+    <div {...box} className="mt-3 flex min-h-11 flex-col items-center gap-2">
+      {job && saving ? (
         <OfflineProgress job={job} lang={lang} />
       ) : kept.has(surah) ? (
         <div className="flex flex-wrap items-center justify-center gap-2">

@@ -76,6 +76,12 @@ export function useQuranAudio(lang: TransLang) {
     setStatusState(next);
   }, []);
 
+  const pause = useCallback(() => {
+    wantPlay.current = false;
+    audioRef.current?.pause();
+    if (statusRef.current !== "idle") setStatus("paused");
+  }, [setStatus]);
+
   const stop = useCallback(() => {
     request.current++;
     wantPlay.current = false;
@@ -109,7 +115,11 @@ export function useQuranAudio(lang: TransLang) {
       setTime(0);
       setDuration(0);
       audio.pause();
-      writeStored(LISTENING_KEY, { surah: track.surah, verse: track.verse });
+      // Where the listener is, for later. A full or blocked storage must not stop the sound.
+      try {
+        writeStored(LISTENING_KEY, { surah: track.surah, verse: track.verse });
+        writeStored(`quran-last-verse-${track.surah}`, track.verse);
+      } catch {}
 
       const { settings, lang } = latest.current;
       let url: string | undefined;
@@ -142,7 +152,7 @@ export function useQuranAudio(lang: TransLang) {
       release(src);
       audio.defaultPlaybackRate = audio.playbackRate = settings.rate;
       if (!wantPlay.current) return;
-      takeAudioFocus(audio);
+      takeAudioFocus(audio, pause);
       // Only a refusal to autoplay is handled here; a bad file raises the error event.
       audio.play().catch((err: Error) => {
         if (id === request.current && err.name === "NotAllowedError") {
@@ -151,7 +161,7 @@ export function useQuranAudio(lang: TransLang) {
         }
       });
     },
-    [setStatus, release]
+    [setStatus, release, pause]
   );
 
   const loadVerse = useCallback((surah: number, n: number) => load({ surah, verse: n, pieces: [], piece: 0 }), [load]);
@@ -247,12 +257,6 @@ export function useQuranAudio(lang: TransLang) {
     };
   }, [advance, fail, setStatus]);
 
-  const pause = useCallback(() => {
-    wantPlay.current = false;
-    audioRef.current?.pause();
-    if (statusRef.current !== "idle") setStatus("paused");
-  }, [setStatus]);
-
   const resume = useCallback(() => {
     const audio = audioRef.current;
     const track = trackRef.current;
@@ -262,10 +266,10 @@ export function useQuranAudio(lang: TransLang) {
       failures.current = 0;
       return void load(track);
     }
-    takeAudioFocus(audio);
+    takeAudioFocus(audio, pause);
     setStatus("loading");
     audio.play().then(() => setStatus("playing")).catch(() => setStatus("paused"));
-  }, [load, setStatus]);
+  }, [load, setStatus, pause]);
 
   const toggle = useCallback(() => {
     if (statusRef.current === "playing" || statusRef.current === "loading") pause();
@@ -293,6 +297,8 @@ export function useQuranAudio(lang: TransLang) {
       const track = trackRef.current;
       if (!track) return;
       const { surah } = track;
+      // Past the Bismillah is the first verse, not the second.
+      if (by > 0 && track.opening) return void load({ ...track, opening: false });
       // Like a music player: "previous" well into a verse starts it again.
       if (by < 0 && !track.pieces.length && !track.opening && (audioRef.current?.currentTime ?? 0) > 3) return void loadVerse(surah, track.verse);
       const next = track.verse + by;
@@ -301,7 +307,7 @@ export function useQuranAudio(lang: TransLang) {
       if (next <= versesIn(surah)) return void loadVerse(surah, next);
       if (surah < LAST_SURAH) void enter(surah + 1);
     },
-    [loadVerse, enter]
+    [load, loadVerse, enter]
   );
   const next = useCallback(() => step(1), [step]);
   const prev = useCallback(() => step(-1), [step]);

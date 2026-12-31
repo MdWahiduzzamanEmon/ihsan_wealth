@@ -83,7 +83,13 @@ export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
     return (
       <section aria-label={t.player} dir="ltr" className="fixed bottom-0 inset-x-0 z-50 border-t border-emerald-700 bg-emerald-950 shadow-2xl no-print">
         <div className="mx-auto flex max-w-2xl items-center gap-2 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-          <Link href={`/quran/${surah}?v=${verse}`} className="min-w-0 flex-1 rounded focus-visible:outline-2 focus-visible:outline-amber-300">
+          <Link
+            href={`/quran/${surah}?v=${verse}`}
+            // Not fetched ahead: the address changes with every verse.
+            prefetch={false}
+            // Without internet the other page would be loaded anew, and the sound would stop.
+            onClick={(e) => !navigator.onLine && e.preventDefault()}
+            className="min-w-0 flex-1 rounded focus-visible:outline-2 focus-visible:outline-amber-300">
             <span className="block truncate text-sm font-semibold text-white">{surahName} · {t.verse} {verse}/{totalVerses}</span>
             <span className="block truncate text-xs text-emerald-200" role="status">{note}</span>
           </Link>

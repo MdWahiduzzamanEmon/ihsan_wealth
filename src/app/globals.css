@@ -203,3 +203,5 @@
 
 /* Room under the last line for the recitation bar while it is open. */
 body { padding-bottom: var(--quran-bar, 0px); }
+/* A control reached by keyboard is scrolled clear of the bar. */
+html { scroll-padding-bottom: var(--quran-bar, 0px); }

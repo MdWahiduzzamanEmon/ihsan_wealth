@@ -30,7 +30,7 @@ export default function QuranPage() {
   const [bookmark] = useQuranBookmark();
   const [listened] = useQuranListening();
   const player = useQuranPlayer();
-  const { kept } = useQuranOffline(player.reciter.id);
+  const { kept } = useQuranOffline(player.reciter.id, lang);
   const tools = TOOL_TEXTS[lang];
 
   const filteredChapters = useMemo(() => {

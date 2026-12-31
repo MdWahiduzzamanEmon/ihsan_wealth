@@ -4,13 +4,13 @@ import { useState } from "react";
 import { Download, WifiOff } from "lucide-react";
 import { useQuranPlayer } from "@/components/quran/quran-player-provider";
 import { useQuranOffline } from "@/hooks/use-quran-offline";
-import { keepSurahs, removeAll, surahKilobytes } from "@/lib/quran-offline";
+import { keepSurahs, removeReciter, surahKilobytes } from "@/lib/quran-offline";
 import { OFFLINE_TEXTS } from "@/lib/quran-offline-texts";
 import { dailyNumber } from "@/lib/daily-report-texts";
 import { RECITERS } from "@/lib/quran-config";
 import { SURAHS } from "@/lib/surah-names";
 import type { TransLang } from "@/lib/islamic-content";
-import { DeleteButton, OFFLINE_BUTTON, OfflineProgress, sizeText } from "@/components/quran/offline-parts";
+import { DeleteButton, OFFLINE_BUTTON, OfflineProgress, sizeText, useKeepFocus } from "@/components/quran/offline-parts";
 
 const ALL_SURAHS = SURAHS.map((_, index) => index + 1);
 
@@ -18,7 +18,8 @@ const ALL_SURAHS = SURAHS.map((_, index) => index + 1);
 export function OfflineLibrary({ lang }: { lang: TransLang }) {
   const t = OFFLINE_TEXTS[lang];
   const { reciter, setReciter } = useQuranPlayer();
-  const { job, failed, kept } = useQuranOffline(reciter.id);
+  const { job, failed, kept, stored } = useQuranOffline(reciter.id, lang);
+  const box = useKeepFocus(job ? "saving" : stored ? "stored" : "empty");
   // Coming back to the page while a download runs, it is already unfolded.
   const [expanded, setExpanded] = useState(job !== null);
   if (!kept) return null;
@@ -34,7 +35,7 @@ export function OfflineLibrary({ lang }: { lang: TransLang }) {
         {kept.size > 0 && <span className="text-xs font-medium text-emerald-700">{dailyNumber(lang)(kept.size)} {t.savedCount}</span>}
       </summary>
 
-      <div className="space-y-3 border-t border-emerald-100 px-4 py-3 text-center">
+      <div {...box} className="space-y-3 border-t border-emerald-100 px-4 py-3 text-center">
         <p className="text-xs text-gray-600">{t.about}</p>
         <label className="flex items-center justify-center gap-2 text-xs font-medium text-emerald-900">
           {t.reciter}
@@ -62,7 +63,7 @@ export function OfflineLibrary({ lang }: { lang: TransLang }) {
         )}
         <p className="text-xs text-gray-600">{t.wifi}</p>
         {ios && <p className="text-xs text-amber-800">{t.ios}</p>}
-        {kept.size > 0 && !job && <DeleteButton label={t.removeAll} confirm={t.confirm} onDelete={() => void removeAll()} />}
+        {stored && !job && <DeleteButton label={t.removeAll} confirm={t.confirm} onDelete={() => void removeReciter(reciter.id)} />}
       </div>
     </details>
   );

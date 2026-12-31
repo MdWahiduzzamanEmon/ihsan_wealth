@@ -5,7 +5,8 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Loader2, Play, Mic2 } from "lucide-react";
 import { useChapters, useVerses } from "@/hooks/use-quran";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { SURAHS } from "@/lib/surah-names";
 import { useQuranPlayer } from "@/components/quran/quran-player-provider";
 import { SurahDownload } from "@/components/quran/surah-download";
 import { useQuranBookmark } from "@/hooks/use-quran-bookmark";
@@ -22,7 +23,25 @@ import { VerseSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 export default function SurahPage({ params }: { params: Promise<{ surahId: string }> }) {
   const { surahId } = use(params);
-  const surahNum = parseInt(surahId, 10);
+  // The address says which surah is shown: it changes, with no page load, when the recitation moves on.
+  const surahNum = Number(usePathname().split("/")[2]) || parseInt(surahId, 10);
+
+  // A page that was following the recitation goes with it into the next surah. Nothing is asked of
+  // the network: a page load here would stop the sound, with a locked phone unable to start it again.
+  const { surah: playing } = useQuranPlayer();
+  const following = useRef(false);
+  useEffect(() => {
+    if (playing === surahNum) following.current = true;
+    else if (following.current && playing === surahNum + 1) {
+      document.title = document.title.replace(SURAHS[surahNum - 1][0], SURAHS[playing - 1][0]);
+      window.history.replaceState(null, "", `/quran/${playing}`);
+    } else following.current = false;
+  }, [playing, surahNum]);
+
+  return <SurahView key={surahNum} surahNum={surahNum} />;
+}
+
+function SurahView({ surahNum }: { surahNum: number }) {
 
   const [formData, , isFormLoaded] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const lang = getLangFromCountry(formData.country) as TransLang;
@@ -42,16 +61,6 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   const { offerVerses, playVerse } = audio;
   useEffect(() => offerVerses(surahNum, verses), [offerVerses, surahNum, verses]);
   const playHere = useCallback((n: number) => playVerse(surahNum, n), [playVerse, surahNum]);
-
-  // When the recitation goes on into the next surah, so does the page that was following it.
-  const router = useRouter();
-  const following = useRef(false);
-  useEffect(() => {
-    if (audio.surah === surahNum) following.current = true;
-    // Without internet, moving the page would reload it and stop the sound.
-    else if (following.current && audio.surah === surahNum + 1 && navigator.onLine) router.replace(`/quran/${audio.surah}`);
-    else following.current = false;
-  }, [audio.surah, surahNum, router]);
 
   // Auto-scroll to currently playing verse
   const verseRefs = useRef<Map<number, HTMLDivElement>>(new Map());
@@ -89,11 +98,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   }, [lastLoadedVerse]);
 
   // Where the user was in this surah, so "Play Surah" goes on from there.
-  const [lastVerse, setLastVerse] = useLocalStorage(`quran-last-verse-${surahNum}`, 1);
-  useEffect(() => {
-    if (playingVerse) setLastVerse(playingVerse);
-  }, [playingVerse, setLastVerse]);
-
+  const [lastVerse] = useLocalStorage(`quran-last-verse-${surahNum}`, 1);
   const onScreen = playingVerse !== null && playingVerse <= lastLoadedVerse;
   useEffect(() => {
     if (!onScreen || playingVerse === null) return;
