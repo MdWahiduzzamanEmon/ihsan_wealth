@@ -16,13 +16,15 @@ export function useReverseGeocode(
 
   useEffect(() => {
     if (latitude === null || longitude === null) return;
+    // About a kilometre: enough to name a town, and no more of where the visitor is than that.
+    const [lat, lon] = [latitude.toFixed(2), longitude.toFixed(2)];
 
     let cancelled = false;
 
     (async () => {
       try {
         const res = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json&zoom=10&accept-language=en`,
+          `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=10&accept-language=en`,
           { headers: { "User-Agent": "IhsanWealth/1.0" } }
         );
         if (!res.ok || cancelled) return;

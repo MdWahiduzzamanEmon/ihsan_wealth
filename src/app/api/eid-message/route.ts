@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { createChatModel } from "@/lib/chat/model";
+import { allow, clientIp, tooMany } from "@/lib/rate-limit";
 
 const SYSTEM_PROMPT = `Generate a short Eid Mubarak greeting. Rules:
 - ONLY Eid greetings, nothing else.
@@ -47,6 +48,8 @@ function getRandomFallback(lang: string): string {
 }
 
 export async function POST(request: Request) {
+  if (!allow(`eid:${clientIp(request)}`, 15, 10 * 60_000)) return tooMany();
+
   const apiKey = process.env.OPENROUTER_API_KEY;
 
   let body: { language?: string; tone?: string };

@@ -5,6 +5,7 @@ import { buildSystemPrompt } from "@/lib/chat/system-prompt";
 import { createSupabaseTools, createMetalPriceTool } from "@/lib/chat/tools";
 import { createChatModel } from "@/lib/chat/model";
 import type { ChatFeature } from "@/types/chat";
+import { allow, clientIp, tooMany } from "@/lib/rate-limit";
 
 // Map user's language to their most likely local currency
 const LANG_TO_CURRENCY: Record<string, string> = {
@@ -26,6 +27,8 @@ interface RequestBody {
 }
 
 export async function POST(request: Request) {
+  if (!allow(`chat:${clientIp(request)}`, 20, 10 * 60_000)) return tooMany();
+
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
     return NextResponse.json({ error: "OpenRouter API key not configured" }, { status: 500 });
@@ -38,8 +41,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { messages, feature, language, zakatSummary, metalPricesContext } = body;
-  if (!messages?.length || !feature) {
+  const { feature, language, zakatSummary, metalPricesContext } = body;
+  // Only the last part of a long talk is sent on, and no single message without end: each costs money.
+  const messages = Array.isArray(body.messages)
+    ? body.messages.slice(-20).map((m) => ({ ...m, content: String(m.content ?? "").slice(0, 4000) }))
+    : [];
+  if (!messages.length || !feature) {
     return NextResponse.json({ error: "Missing messages or feature" }, { status: 400 });
   }
 
@@ -275,7 +282,7 @@ export async function POST(request: Request) {
       } catch (err) {
         const errorMsg = err instanceof Error ? err.message : "Unknown error";
         console.error("Chat API error:", errorMsg);
-        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: `Sorry, something went wrong: ${errorMsg}. Please try again.` })}\n\n`));
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: "Sorry, something went wrong. Please try again." })}\n\n`));
       } finally {
         controller.enqueue(encoder.encode("data: [DONE]\n\n"));
         controller.close();

@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, useCallback, useMemo } 
 import { createClient } from "@/lib/supabase/client";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { User, Session } from "@supabase/supabase-js";
+import { clearPrivateData } from "@/lib/private-data";
 
 interface AuthContextType {
   user: User | null;
@@ -61,8 +62,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [supabase]);
 
   const signOut = useCallback(async () => {
+    if (user) await clearPrivateData(supabase, user.id).catch((error) => console.error("Could not clear private data:", error));
     await supabase.auth.signOut();
-  }, [supabase]);
+    // A fresh page, so that nothing held in memory (a chat, a count) outlives the person.
+    window.location.assign("/");
+  }, [supabase, user]);
 
   return (
     <AuthContext.Provider value={{

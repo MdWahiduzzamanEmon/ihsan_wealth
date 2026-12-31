@@ -7,6 +7,13 @@ import { useState, useEffect, useCallback } from "react";
  */
 const LOCAL_STORAGE_CHANGE = "local-storage-change";
 
+/** Writes a stored value from outside a component, and tells the hooks that hold it. */
+export function writeStored(key: string, newValue: unknown) {
+  window.localStorage.setItem(key, JSON.stringify(newValue));
+  // The browser's own "storage" event reaches only other tabs.
+  window.dispatchEvent(new CustomEvent(LOCAL_STORAGE_CHANGE, { detail: { key, newValue } }));
+}
+
 export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T | ((prev: T) => T)) => void, boolean] {
   const [storedValue, setStoredValue] = useState<T>(initialValue);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -40,11 +47,7 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T 
       setStoredValue((prev) => {
         const newValue = value instanceof Function ? value(prev) : value;
         try {
-          window.localStorage.setItem(key, JSON.stringify(newValue));
-          // Notify other hook instances in the same tab
-          window.dispatchEvent(
-            new CustomEvent(LOCAL_STORAGE_CHANGE, { detail: { key, newValue } })
-          );
+          writeStored(key, newValue);
         } catch (error) {
           console.error("Error writing localStorage:", error);
         }

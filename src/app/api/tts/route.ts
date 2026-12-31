@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { synthesize } from "@/lib/tts";
+import { allow, clientIp, tooMany } from "@/lib/rate-limit";
 
 // Male neural voices for each supported language (Microsoft Edge TTS)
 const MALE_VOICES: Record<string, string> = {
@@ -22,6 +23,8 @@ const ARABIC_VOICES: Record<string, string> = {
 const MAX_TEXT = 2000;
 
 export async function GET(request: NextRequest) {
+  if (!allow(`tts:${clientIp(request)}`, 120, 60_000)) return tooMany();
+
   const { searchParams } = request.nextUrl;
   const text = searchParams.get("text");
   const lang = searchParams.get("lang") || "en";
