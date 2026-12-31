@@ -22,7 +22,7 @@ import { PropertyStep } from "./steps/property-step";
 import { LoansDebtsStep } from "./steps/loans-debts-step";
 import { AgricultureStep } from "./steps/agriculture-step";
 import { FitrSettingsStep } from "./steps/fitr-settings-step";
-import { SummaryDashboard } from "@/components/lazy-charts";
+import { SummaryDashboard, preloadSummaryDashboard } from "@/components/lazy-charts";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Calculator } from "lucide-react";
 import { fadeIn } from "@/lib/animations";
@@ -44,6 +44,8 @@ export function CalculatorWizard() {
   // Published prices, with the user's own in place of them where given.
   const prices = useMemo(() => (published ? withUserPrices(published, formData) : null), [published, formData]);
   const { detectedCountry, detectedCurrency, loading: geoLoading } = useGeolocation();
+
+  useEffect(preloadSummaryDashboard, []);
 
   useEffect(() => {
     if (geoLoading || !isLoaded || hasAutoSelected.current) return;

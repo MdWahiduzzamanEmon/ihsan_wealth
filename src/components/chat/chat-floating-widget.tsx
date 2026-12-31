@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { Loading, Skeleton } from "@/components/ui/custom/loading-skeleton";
+import { orFailed } from "@/components/ui/custom/load-failed";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 
 // The panel is only fetched when the assistant is opened.
-const ChatDrawerContents = dynamic(() => import("./chat-drawer-contents").then((m) => m.ChatDrawerContents), {
+const ChatDrawerContents = dynamic(orFailed(() => import("./chat-drawer-contents").then((m) => m.ChatDrawerContents)), {
   ssr: false,
   loading: () => (
     <Loading className="space-y-3 p-4">
