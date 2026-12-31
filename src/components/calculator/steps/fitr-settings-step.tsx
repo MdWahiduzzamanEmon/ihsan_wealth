@@ -8,9 +8,9 @@ import type { TransLang } from "@/lib/islamic-content";
 import { t, biDesc } from "@/lib/form-translations";
 import { defaultFitr } from "@/lib/metals/prices";
 import { Heart, Users, BookOpen } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { NumberField } from "@/components/ui/custom/number-field";
 
 interface FitrSettingsStepProps {
   formData: ZakatFormData;
@@ -77,12 +77,9 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
                     Number of Family Members
                     {isLocal && <span className="text-xs font-normal text-emerald-600/60">{t(lang, "familyMembers")}</span>}
                   </Label>
-                  <Input
-                    type="number"
-                    min="1"
-                    value={formData.fitrMembers || ""}
-                    onChange={(e) => onChange({ fitrMembers: parseInt(e.target.value) || 1 })}
-                    placeholder={isLocal ? t(lang, "includingYourself") : "Including yourself"}
+                  <NumberField
+                    value={formData.fitrMembers || undefined}
+                    onChange={(n) => onChange({ fitrMembers: Math.floor(n ?? 0) || 1 })}
                     className="max-w-[200px]"
                   />
                   <p className="text-xs text-muted-foreground">
@@ -94,13 +91,9 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
                   <Label htmlFor="fitrPerPerson" className="text-sm font-medium">
                     {t(lang, "fitrAmount")} ({currencySymbol})
                   </Label>
-                  <Input
-                    id="fitrPerPerson"
-                    type="number"
-                    min="1"
-                    value={formData.fitrPerPerson || ""}
-                    onChange={(e) => onChange({ fitrPerPerson: parseFloat(e.target.value) || 0 })}
-                    placeholder={String(defaultFitr(formData.currency, usdRate))}
+                  <NumberField
+                    value={formData.fitrPerPerson || undefined}
+                    onChange={(n) => onChange({ fitrPerPerson: n ?? 0 })}
                     className="max-w-[200px]"
                   />
                   {formData.currency === "BDT" && (
@@ -125,7 +118,7 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
         <SectionCard
           title="School of Thought (Madhab)"
           titleAr={isLocal ? t(lang, "madhab") : "المذهب الفقهي"}
-          description={isLocal ? biDesc(lang, "madhab_desc") : "Different schools have slight variations in Zakat rules. Select yours for the most accurate calculation."}
+          description={isLocal ? biDesc(lang, "madhab_desc") : "This does not change the figures: the nisab follows your gold or silver choice. For your school's own rules, ask a scholar."}
           icon={BookOpen}
           iconColor="text-indigo-600"
         >

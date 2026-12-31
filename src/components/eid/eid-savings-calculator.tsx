@@ -12,6 +12,7 @@ import { ACTION_REMOVE } from "@/lib/action-texts";
 import type { TransLang } from "@/lib/islamic-content";
 import { SITE_HOST } from "@/lib/constants";
 import { ListSkeleton } from "@/components/ui/custom/loading-skeleton";
+import { NumberField, numberText } from "@/components/ui/custom/number-field";
 
 interface EidSavingsCalculatorProps {
   lang: TransLang;
@@ -217,15 +218,13 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
                 dir={isRTL ? "rtl" : "ltr"}
                 className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-emerald-400 focus:ring-1 focus:ring-emerald-200 focus:outline-none"
               />
-              <input
-                type="number"
-                value={entry.amount || ""}
-                onChange={(e) => updateEntry(entry.id, "amount", e.target.value)}
+              <NumberField
+                value={entry.amount || undefined}
+                onChange={(n) => updateEntry(entry.id, "amount", numberText(n))}
                 onBlur={() => saveEntry(entry)}
                 placeholder={t.amount}
                 aria-label={`${t.amount} ${i + 1}`}
-                min={0}
-                className="w-24 rounded-lg border border-gray-200 px-3 py-2 text-sm text-center focus:border-emerald-400 focus:ring-1 focus:ring-emerald-200 focus:outline-none"
+                className="h-auto w-24 rounded-lg border-gray-200 px-3 py-2 text-center text-sm"
               />
               <button
                 type="button"

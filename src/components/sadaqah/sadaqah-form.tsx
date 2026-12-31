@@ -16,6 +16,7 @@ import type { TransLang } from "@/lib/islamic-content";
 import { getLocalDateStr } from "@/lib/date-utils";
 import { SaveFailed } from "@/components/ui/custom/save-failed";
 import { SADAQAH_FORM_TEXTS, SADAQAH_CATEGORY_LABELS } from "@/lib/sadaqah-texts";
+import { NumberField, numberText } from "@/components/ui/custom/number-field";
 
 export interface SadaqahRecord {
   id: string;
@@ -105,13 +106,11 @@ export function SadaqahForm({ onAdd, currencySymbol = "$", currencyCode = "USD",
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <Label className="text-sm font-medium text-emerald-800">{ft.amount} ({currencySymbol})</Label>
-                <Input
-                  type="number"
-                  step="0.01"
-                  min="0.01"
+                <NumberField
                   placeholder="0.00"
                   value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
+                  onChange={(n) => setAmount(numberText(n))}
+                  aria-label={`${ft.amount} (${currencySymbol})`}
                   required
                   className="h-10 text-lg font-semibold border-emerald-200 focus-visible:border-emerald-500 focus-visible:ring-emerald-500/30"
                 />

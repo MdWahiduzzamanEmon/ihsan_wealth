@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Check, Moon, BookOpen, Heart, Sparkles } from "lucide-react";
 import { staggerItem } from "@/lib/animations";
 import type { SalatTrackerTexts } from "@/lib/salat-tracker-texts";
+import { NumberField } from "@/components/ui/custom/number-field";
 
 export interface RamadanDayData {
   fasted: boolean;
@@ -114,13 +115,12 @@ export function RamadanSection({
       <div className="mt-3 flex items-center gap-3 rounded-lg bg-white/60 px-3 py-2">
         <BookOpen className="h-4 w-4 text-emerald-600 shrink-0" />
         <span className="text-sm text-emerald-700">{t.quranPages}</span>
-        <input
-          type="number"
-          min={0}
-          max={50}
+        <NumberField
           value={data.quran_pages}
-          onChange={(e) => onUpdateQuranPages(Math.max(0, parseInt(e.target.value) || 0))}
-          className="ml-auto w-16 rounded-md border border-emerald-200 bg-white px-2 py-1 text-center text-sm text-emerald-800 focus:border-emerald-400 focus:outline-none"
+          max={604}
+          onChange={(n) => onUpdateQuranPages(Math.floor(n ?? 0))}
+          aria-label={t.quranPages}
+          className="ml-auto h-8 w-16 border-emerald-200 bg-white text-center text-sm text-emerald-800"
         />
       </div>
 

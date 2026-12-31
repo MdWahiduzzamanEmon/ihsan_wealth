@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/form-translations";
 import { GRAMS_PER_OUNCE, GRAMS_PER_TOLA } from "@/lib/constants";
 import { isRateStale, type MetalPrices } from "@/lib/metals/prices";
 import type { ZakatFormData } from "@/types/zakat";
 import type { TransLang } from "@/lib/islamic-content";
+import { NumberField } from "@/components/ui/custom/number-field";
 
 const TONES = {
   gold: {
@@ -122,17 +122,15 @@ export function OwnPrice({ formData, onChange, prices, lang }: OwnPriceProps) {
   const field = (id: "customGoldVori" | "customSilverVori", label: string) => (
     <div className="space-y-1">
       <Label htmlFor={id} className="text-xs font-medium">{label}</Label>
-      <Input
+      <NumberField
         id={id}
-        type="number"
-        min="0"
-        value={(mine && formData[id]) || ""}
-        onChange={(e) =>
+        value={(mine && formData[id]) || undefined}
+        onChange={(n) =>
           onChange({
             // Figures typed for another currency are dropped, not carried over.
             ...(mine ? {} : { customGoldVori: 0, customSilverVori: 0 }),
             customPriceCurrency: prices.currency,
-            [id]: parseFloat(e.target.value) || 0,
+            [id]: n ?? 0,
           })
         }
       />

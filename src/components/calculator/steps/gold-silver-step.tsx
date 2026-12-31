@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { SectionCard } from "@/components/ui/custom/section-card";
 import { staggerContainer, staggerItem } from "@/lib/animations";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { ZakatFormData, WeightUnit, GoldKarat, SilverGrade } from "@/types/zakat";
 import type { MetalPrices } from "@/hooks/use-metal-prices";
@@ -14,6 +13,7 @@ import { formatCurrency } from "@/lib/format";
 import { GRAMS_PER_TOLA } from "@/lib/constants";
 import { goldPerGram, silverPerGram } from "@/lib/metals/prices";
 import { cn } from "@/lib/utils";
+import { NumberField } from "@/components/ui/custom/number-field";
 
 interface GoldSilverStepProps {
   formData: ZakatFormData;
@@ -70,16 +70,14 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-sm font-medium">
+                <Label htmlFor="gold-weight" className="text-sm font-medium">
                   Weight
                   {isLocal && <span className="text-xs font-normal text-emerald-600/60 ml-1">{t(lang, "weight")}</span>}
                 </Label>
-                <Input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={formData.goldWeight || ""}
-                  onChange={(e) => onChange({ goldWeight: parseFloat(e.target.value) || 0 })}
+                <NumberField
+                  id="gold-weight"
+                  value={formData.goldWeight || undefined}
+                  onChange={(n) => onChange({ goldWeight: n ?? 0 })}
                   placeholder="0.00"
                 />
               </div>
@@ -168,16 +166,14 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-sm font-medium">
+                <Label htmlFor="silver-weight" className="text-sm font-medium">
                   Weight
                   {isLocal && <span className="text-xs font-normal text-emerald-600/60 ml-1">{t(lang, "weight")}</span>}
                 </Label>
-                <Input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={formData.silverWeight || ""}
-                  onChange={(e) => onChange({ silverWeight: parseFloat(e.target.value) || 0 })}
+                <NumberField
+                  id="silver-weight"
+                  value={formData.silverWeight || undefined}
+                  onChange={(n) => onChange({ silverWeight: n ?? 0 })}
                   placeholder="0.00"
                 />
               </div>

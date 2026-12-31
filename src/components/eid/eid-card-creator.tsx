@@ -27,6 +27,7 @@ import type { TransLang } from "@/lib/islamic-content";
 import { EidCardMini } from "./eid-card-preview";
 import { EidCardAnimatedWrapper } from "./eid-card-animated-wrapper";
 import { SITE_HOST, SITE_URL } from "@/lib/constants";
+import { NumberField, numberText } from "@/components/ui/custom/number-field";
 
 interface EidCardCreatorProps {
   lang: TransLang;
@@ -483,7 +484,7 @@ function EmailCaptchaModal({ lang, t, message, eidMubarak, onClose, onSent }: {
             <p className="text-sm font-medium text-amber-800 mb-2">{t.verifyPrompt}</p>
             <div className="flex items-center gap-3">
               <span className="text-2xl font-bold text-amber-700 font-mono">{captcha.a} + {captcha.b} = ?</span>
-              <input type="number" value={captchaAnswer} onChange={(e) => { setCaptchaAnswer(e.target.value); setError(""); }} className="w-20 rounded-lg border border-amber-300 px-3 py-2 text-center text-lg font-bold focus:border-emerald-400 focus:ring-2 focus:ring-emerald-200 focus:outline-none" placeholder="?" />
+              <NumberField value={captchaAnswer} onChange={(n) => { setCaptchaAnswer(numberText(n)); setError(""); }} aria-label={`${captcha.a} + ${captcha.b}`} className="h-auto w-20 border-amber-300 px-3 py-2 text-center text-lg font-bold md:text-lg" placeholder="?" />
             </div>
             {error && <p className="text-xs text-red-600 mt-1.5 font-medium">{error}</p>}
           </div>

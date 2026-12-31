@@ -30,6 +30,7 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { getLangFromCountry, HISTORY_PAGE_TEXTS, type TransLang } from "@/lib/islamic-content";
 import { PageSkeleton, ListSkeleton } from "@/components/ui/custom/loading-skeleton";
+import { NumberField, numberText } from "@/components/ui/custom/number-field";
 
 export default function HistoryPage() {
   const { user, isAuthenticated, loading: authLoading } = useAuth();
@@ -472,10 +473,10 @@ export default function HistoryPage() {
                                   {editingPayment === p.id ? (
                                     /* Inline edit mode */
                                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
-                                      <Input
-                                        type="number"
+                                      <NumberField
                                         value={editPaymentData.amount}
-                                        onChange={(e) => setEditPaymentData((d) => ({ ...d, amount: e.target.value }))}
+                                        onChange={(n) => setEditPaymentData((d) => ({ ...d, amount: numberText(n) }))}
+                                        aria-label={t.amount}
                                         className="h-8 text-sm"
                                       />
                                       <Input
@@ -553,11 +554,11 @@ export default function HistoryPage() {
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             <div>
                               <Label className="text-xs">{t.amount}</Label>
-                              <Input
-                                type="number"
+                              <NumberField
                                 placeholder="0.00"
                                 value={paymentData.amount}
-                                onChange={(e) => setPaymentData((p) => ({ ...p, amount: e.target.value }))}
+                                onChange={(n) => setPaymentData((p) => ({ ...p, amount: numberText(n) }))}
+                                aria-label={t.amount}
                                 className="h-8 text-sm"
                               />
                             </div>

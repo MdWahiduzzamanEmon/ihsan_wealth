@@ -11,6 +11,7 @@ import {
   getHijriMonthName,
   type HijriDate,
 } from "@/lib/hijri-utils";
+import { NumberField, numberText } from "@/components/ui/custom/number-field";
 
 interface DateConverterProps {
   adjustment?: number;
@@ -149,36 +150,32 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
               </label>
               <div className="grid grid-cols-3 gap-2 mb-3">
                 <div>
-                  <label className="text-xs text-gray-500 block mb-1">Day</label>
-                  <Input
-                    type="number"
+                  <label htmlFor="hijri-day" className="text-xs text-gray-500 block mb-1">Day</label>
+                  <NumberField
+                    id="hijri-day"
                     placeholder="1-30"
-                    min={1}
-                    max={30}
                     value={hijriDay}
-                    onChange={(e) => setHijriDay(e.target.value)}
+                    onChange={(n) => setHijriDay(numberText(n))}
                     className="border-emerald-200 focus-visible:border-emerald-400 focus-visible:ring-emerald-200"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-gray-500 block mb-1">Month</label>
-                  <Input
-                    type="number"
+                  <label htmlFor="hijri-month" className="text-xs text-gray-500 block mb-1">Month</label>
+                  <NumberField
+                    id="hijri-month"
                     placeholder="1-12"
-                    min={1}
-                    max={12}
                     value={hijriMonth}
-                    onChange={(e) => setHijriMonth(e.target.value)}
+                    onChange={(n) => setHijriMonth(numberText(n))}
                     className="border-emerald-200 focus-visible:border-emerald-400 focus-visible:ring-emerald-200"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-gray-500 block mb-1">Year</label>
-                  <Input
-                    type="number"
+                  <label htmlFor="hijri-year" className="text-xs text-gray-500 block mb-1">Year</label>
+                  <NumberField
+                    id="hijri-year"
                     placeholder="1446"
                     value={hijriYear}
-                    onChange={(e) => setHijriYear(e.target.value)}
+                    onChange={(n) => setHijriYear(numberText(n))}
                     className="border-emerald-200 focus-visible:border-emerald-400 focus-visible:ring-emerald-200"
                   />
                 </div>

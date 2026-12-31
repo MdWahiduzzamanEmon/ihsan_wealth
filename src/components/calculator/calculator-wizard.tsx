@@ -27,9 +27,11 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Calculator } from "lucide-react";
 import { fadeIn } from "@/lib/animations";
 
+const FORM_KEY = "zakat-calculator-data";
+
 export function CalculatorWizard() {
   const [formData, setFormData, isLoaded] = useLocalStorage<ZakatFormData>(
-    "zakat-calculator-data",
+    FORM_KEY,
     DEFAULT_FORM_DATA
   );
   const [currentStep, setCurrentStep] = useState(0);
@@ -43,26 +45,13 @@ export function CalculatorWizard() {
   const { detectedCountry, detectedCurrency, loading: geoLoading } = useGeolocation();
 
   useEffect(() => {
-    if (
-      !geoLoading &&
-      detectedCountry &&
-      detectedCurrency &&
-      isLoaded &&
-      !hasAutoSelected.current
-    ) {
-      hasAutoSelected.current = true;
-      if (formData.country === "US" && formData.currency === "USD") {
-        const supported = COUNTRIES.find((c) => c.code === detectedCountry);
-        if (supported) {
-          setFormData((prev) => ({
-            ...prev,
-            country: detectedCountry,
-            currency: detectedCurrency,
-          }));
-        }
-      }
+    if (geoLoading || !isLoaded || hasAutoSelected.current) return;
+    hasAutoSelected.current = true;
+    // Only for a first visit: a saved form is the visitor's own choice.
+    if (detectedCountry && detectedCurrency && !localStorage.getItem(FORM_KEY)) {
+      setFormData((prev) => ({ ...prev, country: detectedCountry, currency: detectedCurrency }));
     }
-  }, [geoLoading, detectedCountry, detectedCurrency, isLoaded, formData.country, formData.currency, setFormData]);
+  }, [geoLoading, detectedCountry, detectedCurrency, isLoaded, setFormData]);
 
   const country = COUNTRIES.find((c) => c.code === formData.country);
   const currencySymbol = country?.currencySymbol || "$";

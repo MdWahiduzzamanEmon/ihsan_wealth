@@ -166,7 +166,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     steps: {
       en: [
         "Select your country to set the correct currency and gold prices",
-        "Choose your madhab (Hanafi or Shafi'i) for the appropriate Nisab calculation method",
+        "Choose gold or silver as your nisab basis (silver is the lower threshold)",
         "Enter your assets: cash in hand, bank balances, gold, silver, investments, and business inventory",
         "Enter any debts you owe to be deducted from your total",
         "The calculator will compare your net wealth against the Nisab and show your Zakat amount (2.5%)",
@@ -174,7 +174,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       ],
       bn: [
         "সঠিক মুদ্রা এবং সোনার দাম সেট করতে আপনার দেশ নির্বাচন করুন",
-        "উপযুক্ত নিসাব গণনা পদ্ধতির জন্য আপনার মাযহাব (হানাফী বা শাফেঈ) বেছে নিন",
+        "নিসাবের ভিত্তি হিসেবে সোনা বা রূপা বেছে নিন (রূপার সীমা কম)",
         "আপনার সম্পদ লিখুন: হাতে নগদ, ব্যাংক ব্যালেন্স, সোনা, রূপা, বিনিয়োগ এবং ব্যবসায়িক মজুদ",
         "আপনার মোট থেকে বাদ দেওয়ার জন্য যেকোনো ঋণ লিখুন",
         "ক্যালকুলেটর আপনার নিট সম্পদকে নিসাবের সাথে তুলনা করবে এবং আপনার যাকাতের পরিমাণ (২.৫%) দেখাবে",
@@ -182,7 +182,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       ],
       ur: [
         "صحیح کرنسی اور سونے کی قیمتیں سیٹ کرنے کے لیے اپنا ملک منتخب کریں",
-        "مناسب نصاب کے حساب کے لیے اپنا مسلک (حنفی یا شافعی) منتخب کریں",
+        "نصاب کی بنیاد کے لیے سونا یا چاندی منتخب کریں (چاندی کی حد کم ہے)",
         "اپنے اثاثے درج کریں: ہاتھ میں نقد، بینک بیلنس، سونا، چاندی، سرمایہ کاری اور کاروباری مال",
         "کوئی بھی قرض درج کریں جو آپ کے کل سے کٹوتی ہوگا",
         "کیلکولیٹر آپ کی خالص دولت کا نصاب سے موازنہ کرے گا اور آپ کی زکوٰۃ کی رقم (٢.٥٪) دکھائے گا",
@@ -190,7 +190,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       ],
       ar: [
         "اختر بلدك لضبط العملة وأسعار الذهب الصحيحة",
-        "اختر مذهبك (حنفي أو شافعي) لطريقة حساب النصاب المناسبة",
+        "اختر الذهب أو الفضة أساسًا للنصاب (نصاب الفضة هو الأقل)",
         "أدخل أصولك: النقد في اليد، أرصدة البنك، الذهب، الفضة، الاستثمارات، والمخزون التجاري",
         "أدخل أي ديون عليك لخصمها من إجمالي أصولك",
         "ستقارن الحاسبة صافي ثروتك بالنصاب وتعرض مبلغ زكاتك (٢.٥٪)",
@@ -198,7 +198,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       ],
       tr: [
         "Dogru para birimi ve altin fiyatlarini ayarlamak icin ulkenizi secin",
-        "Uygun nisab hesaplama yontemi icin mezhebinizi (Hanefi veya Safii) secin",
+        "Nisap esası olarak altını veya gümüşü seçin (gümüş eşiği daha düşüktür)",
         "Varliklarinizi girin: eldeki nakit, banka bakiyeleri, altin, gumus, yatirimlar ve ticari envanter",
         "Toplaminizdan dusulecek borclarinizi girin",
         "Hesaplayici net servetinizi nisab ile karsilastiracak ve zekat miktarinizi (%2,5) gosterecektir",
@@ -206,7 +206,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       ],
       ms: [
         "Pilih negara anda untuk menetapkan mata wang dan harga emas yang betul",
-        "Pilih mazhab anda (Hanafi atau Syafi'i) untuk kaedah pengiraan nisab yang sesuai",
+        "Pilih emas atau perak sebagai asas nisab (ambang perak lebih rendah)",
         "Masukkan aset anda: wang tunai, baki bank, emas, perak, pelaburan, dan stok perniagaan",
         "Masukkan sebarang hutang untuk ditolak daripada jumlah keseluruhan anda",
         "Kalkulator akan membandingkan harta bersih anda dengan nisab dan menunjukkan jumlah zakat anda (2.5%)",
@@ -214,7 +214,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       ],
       id: [
         "Pilih negara Anda untuk mengatur mata uang dan harga emas yang benar",
-        "Pilih mazhab Anda (Hanafi atau Syafi'i) untuk metode perhitungan nisab yang sesuai",
+        "Pilih emas atau perak sebagai dasar nisab (ambang perak lebih rendah)",
         "Masukkan aset Anda: uang tunai, saldo bank, emas, perak, investasi, dan inventaris bisnis",
         "Masukkan utang yang harus dikurangkan dari total Anda",
         "Kalkulator akan membandingkan kekayaan bersih Anda dengan nisab dan menampilkan jumlah zakat Anda (2,5%)",

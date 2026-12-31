@@ -33,7 +33,8 @@ const SILVER_GRADES: SilverGrade[] = ["22", "21", "18", "traditional"];
 
 export function CountryStep({ formData, onChange, prices, pricesLoading, detectedCountry, lang }: CountryStepProps) {
   const [countryOpen, setCountryOpen] = useState(false);
-  const [displayKarat, setDisplayKarat] = useState<GoldKarat>(22);
+  const [pickedKarat, setDisplayKarat] = useState<GoldKarat | null>(null);
+  const displayKarat = pickedKarat ?? formData.goldKarat;
   const isLocal = lang !== "en";
   const detectedInfo = detectedCountry ? COUNTRIES.find((c) => c.code === detectedCountry) : null;
   const selectedCountry = COUNTRIES.find((c) => c.code === formData.country);
@@ -169,10 +170,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                 perGram={goldPerGram(prices, displayKarat)}
                 options={GOLD_KARATS.map((k) => ({ value: k, label: `${k}K` }))}
                 selected={displayKarat}
-                onSelect={(karat) => {
-                  setDisplayKarat(karat);
-                  onChange({ goldKarat: karat });
-                }}
+                onSelect={setDisplayKarat}
               />
               <PriceCard
                 lang={lang}

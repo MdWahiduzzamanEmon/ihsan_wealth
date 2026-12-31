@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { Label } from "@/components/ui/label";
 import { X, type LucideIcon } from "lucide-react";
+import { toAsciiDigits } from "@/lib/parse-number";
 
 interface CurrencyInputProps {
   label: string;
@@ -55,7 +56,7 @@ export function CurrencyInput({
   }, [rawInput, onValueChange]);
 
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value;
+    const val = toAsciiDigits(e.target.value);
     // Allow only numbers, dots, and empty string
     if (val === "" || /^\d*\.?\d*$/.test(val)) {
       setRawInput(val);
