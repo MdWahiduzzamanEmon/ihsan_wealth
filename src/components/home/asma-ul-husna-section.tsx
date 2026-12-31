@@ -38,7 +38,6 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
   const isRTL = lang === "ar" || lang === "ur";
   const { speak, current, speaking, loading } = useNameSpeech();
 
-  // Carousel state - starts from "name of the day" and auto-rotates
   // The page is built once and read on any day: the day's name is chosen once today is known.
   const today = useToday();
   const dayIndex = today ? dayOfYear(today) % 99 : 0;
