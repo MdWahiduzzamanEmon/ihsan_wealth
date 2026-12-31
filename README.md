@@ -19,7 +19,7 @@ A full-stack Islamic companion web app built with **Next.js 16**, **React 19**, 
 - Save and track calculations via Supabase (authenticated users)
 
 ### IhsanAI — AI Assistant
-- Powered by LangChain + OpenRouter (stepfun/step-3.5-flash)
+- Powered by LangChain + OpenRouter free models, with fallbacks (`src/lib/chat/constants.ts`)
 - Four modes: Islamic Q&A, Asset Categorization Guide, Dua Finder, Zakat Distribution Planner
 - Greets with Assalamu Alaikum — strictly Islamic etiquette
 - Accesses live metal prices and user data (zakat history, sadaqah, salat records)
@@ -75,7 +75,7 @@ A full-stack Islamic companion web app built with **Next.js 16**, **React 19**, 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20.9+
 - A [Supabase](https://supabase.com) project
 - An [OpenRouter](https://openrouter.ai) API key
 

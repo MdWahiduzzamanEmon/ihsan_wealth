@@ -169,7 +169,7 @@ export async function POST(request: Request) {
     async start(controller) {
       try {
         // Run with tool calling loop (max 3 iterations for tool calls)
-        let currentMessages: BaseMessage[] = [...lcMessages];
+        const currentMessages: BaseMessage[] = [...lcMessages];
         let iterations = 0;
         const MAX_ITERATIONS = 3;
 

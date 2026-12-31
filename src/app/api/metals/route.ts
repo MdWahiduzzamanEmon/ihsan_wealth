@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { GRAMS_PER_OUNCE } from "@/lib/constants";
 
 // Cache prices for 10 minutes
-let cachedPrices: Record<string, { data: unknown; timestamp: number }> = {};
+const cachedPrices: Record<string, { data: unknown; timestamp: number }> = {};
 const CACHE_DURATION = 600000; // 10 minutes
 
 async function fetchExchangeRate(currency: string): Promise<number> {

@@ -51,16 +51,16 @@ export default function HistoryPage() {
   const [editingPayment, setEditingPayment] = useState<string | null>(null);
   const [editPaymentData, setEditPaymentData] = useState({ amount: "", recipient: "", category: "" });
 
+  const loadRecords = async () => {
+    const data = await fetchRecords(selectedYear ? { year: selectedYear } : undefined);
+    setRecords(data);
+  };
+
   useEffect(() => {
     if (isAuthenticated) {
       loadRecords();
     }
   }, [isAuthenticated]);
-
-  const loadRecords = async () => {
-    const data = await fetchRecords(selectedYear ? { year: selectedYear } : undefined);
-    setRecords(data);
-  };
 
   const years = [...new Set(records.map((r) => r.year))].sort((a, b) => b - a);
   const filteredRecords = selectedYear
