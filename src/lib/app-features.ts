@@ -348,7 +348,7 @@ export const APP_FEATURES: AppFeature[] = [
     color: "from-indigo-500 to-indigo-700",
     iconBg: "bg-indigo-100 text-indigo-700",
     nav: "more",
-    showInGrid: false,
+    showInGrid: true,
     showInSiteMap: true,
   },
   {

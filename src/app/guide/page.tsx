@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PWAInstallGuide } from "@/components/home/pwa-install-guide";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { staggerContainer, staggerItem, fadeIn, slideUp } from "@/lib/animations";
@@ -495,6 +496,7 @@ export default function GuidePage() {
             </div>
           </motion.div>
         </section>
+        <PWAInstallGuide lang={lang} />
       </main>
 
       <Footer countryCode={countryCode} />
