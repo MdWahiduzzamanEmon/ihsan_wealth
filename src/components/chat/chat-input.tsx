@@ -191,7 +191,7 @@ export function ChatInput({ onSend, onStop, isStreaming, feature, lang, showSugg
           <button
             onClick={handleSubmit}
             disabled={!input.trim()}
-            className="shrink-0 h-9 w-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-40 disabled:hover:bg-emerald-600"
+            className="shrink-0 h-9 w-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-800 transition-colors disabled:opacity-40 disabled:hover:bg-emerald-700"
           >
             <Send className="h-3.5 w-3.5" />
           </button>

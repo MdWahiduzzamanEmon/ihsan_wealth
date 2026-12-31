@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { useFavoriteDuas } from "@/hooks/use-favorite-duas";
 import { DUAS, type DuaCategory } from "@/lib/duas-data";
 import { DuaCard } from "@/components/duas/dua-card";
 import { DuasFilter } from "@/components/duas/duas-filter";
 import { Pager, usePaged } from "@/components/ui/custom/pager";
-import { staggerContainer } from "@/lib/animations";
 import {
   getLangFromCountry,
   DUAS_PAGE_TEXTS,
@@ -61,7 +59,7 @@ export default function DuasPage() {
 
     return result;
   }, [activeCategory, showFavorites, searchQuery, favoriteDuas]);
-  const { page, pages, go, shown } = usePaged(filteredDuas, 10, `${activeCategory}-${showFavorites}-${searchQuery}`);
+  const { page, pages, go, onPage } = usePaged(filteredDuas, 10, `${activeCategory}-${showFavorites}-${searchQuery}`);
 
   const isRtl = lang === "ar" || lang === "ur";
 
@@ -112,23 +110,18 @@ export default function DuasPage() {
 
           {/* Duas grid */}
           {filteredDuas.length > 0 ? (
-            <motion.div
-              className="grid grid-cols-1 md:grid-cols-2 gap-5"
-              variants={staggerContainer}
-              initial="initial"
-              animate="animate"
-              key={`${activeCategory}-${showFavorites}-${searchQuery}-${page}`}
-            >
-              {shown.map((dua) => (
+            <div key={`${activeCategory}-${showFavorites}-${searchQuery}-${page}`} className="page-enter grid grid-cols-1 md:grid-cols-2 gap-5">
+              {filteredDuas.map((dua, index) => (
+                <div key={dua.id} hidden={!onPage(index)} className="[&>*]:h-full">
                 <DuaCard
-                  key={dua.id}
                   dua={dua}
                   isFavorite={favoriteDuas.includes(dua.id)}
                   onToggleFavorite={toggleFavorite}
                   lang={lang}
                 />
+                </div>
               ))}
-            </motion.div>
+            </div>
           ) : (
             <div className="text-center py-16">
               <p className="font-arabic text-4xl text-emerald-200 mb-3">

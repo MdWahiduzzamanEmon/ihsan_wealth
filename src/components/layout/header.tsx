@@ -248,8 +248,8 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
                 <Link href="/profile" onClick={closeMenus} aria-label={account.name}>
                   <div className="flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-white/14 px-2 py-1 transition-colors cursor-pointer">
                     <UserAvatar photo={account.photo} size={20} className="h-5 w-5 bg-emerald-500/60" fallback={<User className="h-3 w-3 text-white" aria-hidden />} />
-                    <span className="sr-only sm:not-sr-only text-[11px] text-emerald-200/70 max-w-[70px] truncate">
-                      {account.name}
+                    <span className="sr-only sm:not-sr-only">
+                      <span className="block max-w-[70px] truncate text-[11px] text-emerald-200/70">{account.name}</span>
                     </span>
                   </div>
                 </Link>

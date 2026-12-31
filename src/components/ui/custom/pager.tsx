@@ -7,10 +7,13 @@ import { cn } from "@/lib/utils";
 /** One page of a long list. A change of `resetKey` (a search, a filter) goes back to the first. */
 export function usePaged<T>(items: T[], size: number, resetKey = "") {
   const [state, setState] = useState({ key: resetKey, page: 1 });
+  if (state.key !== resetKey) setState({ key: resetKey, page: 1 });
   const pages = Math.max(1, Math.ceil(items.length / size));
   const page = state.key === resetKey ? Math.min(state.page, pages) : 1;
   const go = (next: number) => setState({ key: resetKey, page: next });
-  return { page, pages, go, shown: items.slice((page - 1) * size, page * size) };
+  /** Every item is drawn and the others hidden, so search engines still find them all. */
+  const onPage = (index: number) => index >= (page - 1) * size && index < page * size;
+  return { page, pages, go, onPage };
 }
 
 /** Numbered page buttons. `topId` is the list's own element, scrolled back to on a change. */

@@ -4,7 +4,7 @@ import { Pager, usePaged } from "@/components/ui/custom/pager";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, BookOpen, Star, Volume2, Loader2 } from "lucide-react";
-import { staggerContainer, staggerItem, fadeIn } from "@/lib/animations";
+import { fadeIn } from "@/lib/animations";
 import { ALLAH_NAME, ASMA_UL_HUSNA } from "@/lib/asma-ul-husna-data";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
@@ -59,18 +59,21 @@ export default function NinetyNineNamesPage() {
     if (current !== arabic) speak(arabic);
   };
 
-  // Handle hash-based scrolling
+  // A link to one name (#name-30), on arriving or while here.
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash.startsWith("#name-")) {
-      const id = parseInt(hash.replace("#name-", ""), 10);
-      if (!isNaN(id)) {
-        setHighlightId(id);
-        setTimeout(() => {
-          document.getElementById(`name-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 300);
-      }
-    }
+    let timer: ReturnType<typeof setTimeout>;
+    const follow = () => {
+      const id = Number(window.location.hash.match(/^#name-(\d+)$/)?.[1]);
+      if (!id) return;
+      setHighlightId(id);
+      timer = setTimeout(() => document.getElementById(`name-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("hashchange", follow);
+    };
   }, []);
 
   const filtered = search.trim()
@@ -84,15 +87,16 @@ export default function NinetyNineNamesPage() {
         );
       })
     : ASMA_UL_HUSNA;
-  const { page, pages, go, shown } = usePaged(filtered, PAGE_SIZE, search);
+  const { page, pages, go, onPage } = usePaged(filtered, PAGE_SIZE, search);
   const pageOf = (id: number) => Math.ceil(id / PAGE_SIZE);
 
-  // The recital and a link to one name turn to the page it is on.
-  const wanted = recital.playing ? recited.id : highlightId;
-  const [turnedTo, setTurnedTo] = useState<number | null>(null);
-  if (wanted !== turnedTo) {
-    setTurnedTo(wanted);
-    if (wanted && !search) go(pageOf(wanted));
+  // The recital and a link to one name turn to the page it is on, once each time either moves.
+  const reciting = recital.playing ? recited.id : null;
+  const [turned, setTurned] = useState<{ link: number | null; reciting: number | null }>({ link: null, reciting: null });
+  if (turned.link !== highlightId || turned.reciting !== reciting) {
+    const target = turned.reciting !== reciting ? reciting : highlightId;
+    setTurned({ link: highlightId, reciting });
+    if (target && !search) go(pageOf(target));
   }
 
   // Keep the name being said on screen.
@@ -155,22 +159,16 @@ export default function NinetyNineNamesPage() {
           {filtered.length === 0 ? (
             <p className="text-center text-sm text-gray-500 py-12">{t.noResults}</p>
           ) : (
-            <motion.div
-              key={page}
-              variants={staggerContainer}
-              initial="initial"
-              animate="animate"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
-            >
-              {shown.map((name) => {
+            <div key={page} className="page-enter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {filtered.map((name, index) => {
                 const isActive = current === name.arabic || (recital.playing && recited.id === name.id);
                 const isLoading = current === name.arabic && loading;
                 const isSpeaking = current === name.arabic && speaking;
                 return (
-                <motion.div
+                <div
                   key={name.id}
                   id={`name-${name.id}`}
-                  variants={staggerItem}
+                  hidden={!onPage(index)}
                   onClick={() => sayOne(name.arabic)}
                   className={`group rounded-xl border bg-white p-4 sm:p-5 transition-all duration-300 cursor-pointer scroll-mb-32 hover:shadow-md hover:border-emerald-200 ${
                     highlightId === name.id
@@ -231,10 +229,10 @@ export default function NinetyNineNamesPage() {
                       )}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               );
               })}
-            </motion.div>
+            </div>
           )}
           <Pager page={page} pages={pages} go={go} topId="names-list" />
           <RecitalBar

@@ -87,55 +87,35 @@ export function usePrayerTimes(): PrayerTimesState {
       minutes: parseTimeToMinutes(prayerTimes[name]),
     }));
 
-    const fajrMinutes = prayerMinutes[0].minutes;
-    // Far north, Isha can fall after midnight: it then belongs to the end of the day, not its start.
-    const ishaAfterMidnight = prayerMinutes[5].minutes < prayerMinutes[4].minutes;
-    if (ishaAfterMidnight) prayerMinutes[5].minutes += 24 * 60;
-
-    let current: PrayerName | null = null;
-    let next: PrayerName | null = null;
-
-    // Before Fajr (early morning hours, 0:00 - Fajr)
-    if (nowMinutes < fajrMinutes) {
-      // Still last night: its Isha period, unless that Isha has not begun yet.
-      const waiting = ishaAfterMidnight && nowMinutes < prayerMinutes[5].minutes - 24 * 60;
-      current = waiting ? "maghrib" : "isha";
-      next = waiting ? "isha" : "fajr";
-    } else {
-      // Daytime: iterate backwards through main prayers
-      for (let i = prayerMinutes.length - 1; i >= 0; i--) {
-        if (nowMinutes >= prayerMinutes[i].minutes) {
-          current = prayerMinutes[i].name;
-          if (i < prayerMinutes.length - 1) {
-            next = prayerMinutes[i + 1].name;
-          } else {
-            // After isha: next is fajr (tomorrow)
-            next = "fajr";
-          }
-          break;
-        }
-      }
+    // Far north, Maghrib and Isha can fall after midnight: they then belong to the end of the day.
+    for (let i = 1; i < prayerMinutes.length; i++) {
+      if (prayerMinutes[i].minutes < prayerMinutes[i - 1].minutes) prayerMinutes[i].minutes += 24 * 60;
     }
+
+    // Before Fajr it is still last night, which is the far end of the same list.
+    const at = nowMinutes < prayerMinutes[0].minutes ? nowMinutes + 24 * 60 : nowMinutes;
+    let index = prayerMinutes.length - 1;
+    while (index > 0 && at < prayerMinutes[index].minutes) index--;
+    const current: PrayerName = prayerMinutes[index].name;
+    const next: PrayerName = prayerMinutes[index + 1]?.name ?? "fajr";
 
     setCurrentPrayer(current);
     setNextPrayer(next);
 
     // Countdown to next prayer
-    if (next) {
-      let nextMin = parseTimeToMinutes(prayerTimes[next]);
-      const nowExact = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    let nextMin = parseTimeToMinutes(prayerTimes[next]);
+    const nowExact = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
 
-      if (nextMin <= nowExact) {
-        nextMin += 24 * 60; // next day
-      }
-      const diffSec = Math.round((nextMin - nowExact) * 60);
-      const h = Math.floor(diffSec / 3600);
-      const m = Math.floor((diffSec % 3600) / 60);
-      const s = diffSec % 60;
-      setCountdown(
-        `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}:${Math.max(0, s).toString().padStart(2, "0")}`,
-      );
+    if (nextMin <= nowExact) {
+      nextMin += 24 * 60; // next day
     }
+    const diffSec = Math.round((nextMin - nowExact) * 60);
+    const h = Math.floor(diffSec / 3600);
+    const m = Math.floor((diffSec % 3600) / 60);
+    const s = diffSec % 60;
+    setCountdown(
+      `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}:${Math.max(0, s).toString().padStart(2, "0")}`,
+    );
   }, [prayerTimes, recalculate]);
 
   useEffect(() => {

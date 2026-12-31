@@ -88,7 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       supabase,
     }}>
       {children}
-      {signOutFailed && <SignOutFailed />}
+      {signOutFailed && <SignOutFailed onClose={() => setSignOutFailed(false)} />}
     </AuthContext.Provider>
   );
 }

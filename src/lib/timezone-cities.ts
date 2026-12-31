@@ -1,11 +1,9 @@
 /**
  * Where to reckon prayer times when a visitor does not share their location: the city their
- * device's timezone is named after (or the country's capital). Makkah's times on a clock in
- * another part of the world would be hours wrong.
+ * device's timezone is named after, else the one whose clock is nearest to the device's. Times are
+ * written on that clock, so a city far from it would be hours wrong.
  */
 type City = { name: string; lat: number; lon: number };
-
-const MAKKAH: City = { name: "Makkah", lat: 21.4225, lon: 39.8262 };
 
 const CITIES: Record<string, City> = {
   "Asia/Dhaka": { name: "Dhaka", lat: 23.8103, lon: 90.4125 },
@@ -90,6 +88,12 @@ const CITIES: Record<string, City> = {
   "Australia/Brisbane": { name: "Brisbane", lat: -27.4698, lon: 153.0251 },
   "Australia/Perth": { name: "Perth", lat: -31.9505, lon: 115.8605 },
   "Pacific/Auckland": { name: "Auckland", lat: -36.8485, lon: 174.7633 },
+  "Australia/Adelaide": { name: "Adelaide", lat: -34.9285, lon: 138.6007 },
+  "Australia/Darwin": { name: "Darwin", lat: -12.4634, lon: 130.8456 },
+  "America/St_Johns": { name: "St. John's", lat: 47.5615, lon: -52.7126 },
+  "America/Anchorage": { name: "Anchorage", lat: 61.2181, lon: -149.9003 },
+  "Pacific/Honolulu": { name: "Honolulu", lat: 21.3099, lon: -157.8581 },
+  "Europe/Helsinki": { name: "Helsinki", lat: 60.1699, lon: 24.9384 },
 };
 
 /** For a timezone not listed above: the chosen country's main city. */
@@ -102,13 +106,20 @@ const BY_COUNTRY: Record<string, string> = {
 /** Older names that some devices still report. */
 const ALIASES: Record<string, string> = { "Asia/Katmandu": "Asia/Kathmandu", "Asia/Rangoon": "Asia/Yangon" };
 
-/** Times are written on the device's clock, so a stand-in city must keep the same time. */
+/** How many minutes a zone's clock is from the device's, the short way round the day. */
+function clockGap(now: Date, timeZone: string) {
+  const there = Date.parse(`${now.toLocaleString("sv-SE", { timeZone }).replace(" ", "T")}Z`);
+  const apart = Math.abs(Math.round((there - now.getTime()) / 60000) + now.getTimezoneOffset()) % 1440;
+  return Math.min(apart, 1440 - apart);
+}
+
+/** The listed city nearest the device's clock. Among equals: its own zone, the chosen country's, its region's. */
 export function fallbackCity(country: string): City {
   const now = new Date();
-  const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const clock = now.toLocaleString("en-US");
-  const zone = [ALIASES[here] ?? here, BY_COUNTRY[country], ...Object.keys(CITIES)].find(
-    (z) => z && CITIES[z] && now.toLocaleString("en-US", { timeZone: z }) === clock
-  );
-  return zone ? CITIES[zone] : MAKKAH;
+  const own = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const here = ALIASES[own] ?? own;
+  const all = Object.keys(CITIES);
+  const region = `${here.split("/")[0]}/`;
+  const [first, ...rest] = [here, BY_COUNTRY[country], ...all.filter((z) => z.startsWith(region)), ...all].filter((z): z is string => !!z && z in CITIES);
+  return CITIES[rest.reduce((best, z) => (clockGap(now, z) < clockGap(now, best) ? z : best), first)];
 }
