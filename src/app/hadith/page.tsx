@@ -119,7 +119,7 @@ export default function HadithPage() {
                   isFavorite={favorites.includes(hadith.id)}
                   onToggleFavorite={toggleFavorite}
                   lang={lang}
-                  isHighlighted={hadith.id === todaysHadith.id && !showFavorites}
+                  isHighlighted={!!today && hadith.id === todaysHadith.id && !showFavorites}
                 />
               ))}
             </motion.div>

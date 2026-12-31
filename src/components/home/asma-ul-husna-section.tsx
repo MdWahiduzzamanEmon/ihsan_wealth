@@ -98,7 +98,7 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
         className="mb-6"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
+        onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
         onBlur={() => setFocused(false)}
       >
         <div className="relative overflow-hidden rounded-2xl border border-emerald-200/60 bg-gradient-to-br from-emerald-50 via-white to-amber-50/40 p-5 sm:p-7 shadow-sm">

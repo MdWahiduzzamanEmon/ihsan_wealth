@@ -1,6 +1,7 @@
 "use client";
 
 import { useToday } from "@/hooks/use-today";
+import { Skeleton } from "@/components/ui/custom/loading-skeleton";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Moon } from "lucide-react";
@@ -19,9 +20,10 @@ export default function CalendarPage() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const hijriAdjust = useMemo(() => getHijriAdjustment(formData.country), [formData.country]);
   const today = useToday();
-  const todayHijri = useMemo(() => gregorianToHijri(new Date(), hijriAdjust), [hijriAdjust]);
+  const now = useMemo(() => new Date(`${today || "2026-01-01"}T12:00:00`), [today]);
+  const todayHijri = useMemo(() => gregorianToHijri(now, hijriAdjust), [now, hijriAdjust]);
   const monthName = getHijriMonthName(todayHijri.month);
-  const dayName = getHijriDayName(new Date().getDay());
+  const dayName = getHijriDayName(now.getDay());
   const lang = getLangFromCountry(formData.country);
   const calT = CALENDAR_PAGE_TEXTS[lang];
 
@@ -101,7 +103,7 @@ export default function CalendarPage() {
 
               {/* Gregorian equivalent */}
               <p className="text-emerald-300/60 text-sm mt-3">
-                {new Date().toLocaleDateString("en-US", {
+                {now.toLocaleDateString("en-US", {
                   weekday: "long",
                   year: "numeric",
                   month: "long",
@@ -137,7 +139,7 @@ export default function CalendarPage() {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <div className="rounded-2xl border border-emerald-200/60 bg-white/80 backdrop-blur-sm p-4 sm:p-6 shadow-lg shadow-emerald-900/5">
-                <HijriCalendar adjustment={hijriAdjust} lang={lang} />
+                {today ? <HijriCalendar key={today} adjustment={hijriAdjust} lang={lang} /> : <Skeleton className="h-96 rounded-xl" />}
               </div>
             </motion.div>
 
@@ -155,7 +157,7 @@ export default function CalendarPage() {
 
               {/* Islamic Events */}
               <div className="rounded-2xl border border-emerald-200/60 bg-white/80 backdrop-blur-sm p-4 sm:p-5 shadow-lg shadow-emerald-900/5">
-                <IslamicEvents adjustment={hijriAdjust} lang={lang} />
+                {today ? <IslamicEvents key={today} adjustment={hijriAdjust} lang={lang} /> : <Skeleton className="h-96 rounded-xl" />}
               </div>
             </motion.div>
           </div>
