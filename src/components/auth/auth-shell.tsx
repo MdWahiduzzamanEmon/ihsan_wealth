@@ -37,7 +37,7 @@ export function AuthShell({ lang, title, subtitle, children }: AuthShellProps) {
         <div aria-hidden className="absolute -bottom-40 -left-24 h-[28rem] w-[28rem] rounded-full border border-white/10" />
         <Brand className="relative self-start" />
         <div className="relative">
-          <p className="font-arabic text-3xl leading-loose text-amber-300" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p className="font-arabic text-3xl leading-loose text-amber-300" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <p className="mt-4 max-w-md text-3xl font-bold leading-snug">{t.headline}</p>
           <ul className="mt-8 space-y-4">
             {t.features.map((feature, i) => {

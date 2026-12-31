@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Amiri } from "next/font/google";
+import { Geist, Geist_Mono, Amiri, Hind_Siliguri } from "next/font/google";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { ServiceWorkerRegister } from "@/components/providers/sw-register";
 import { ChatFloatingWidget } from "@/components/chat/chat-floating-widget";
@@ -15,6 +15,14 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// Geist has no Bangla letters; this carries them.
+const bangla = Hind_Siliguri({
+  variable: "--font-bangla",
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  preload: false,
 });
 
 const amiri = Amiri({
@@ -117,13 +125,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // The font variables sit on <html>, where the font is chosen.
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${amiri.variable} ${bangla.variable}`}>
       <head>
         <link rel="preconnect" href="https://api.quran.com" />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${amiri.variable} antialiased`}
-      >
+      <body className="antialiased">
         <AuthProvider>
           <FloatingIslamicDecor />
           {children}
