@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { synthesize } from "@/lib/tts";
-import { AI_VOICES } from "@/lib/arabic-voices";
+import { SPEAKERS } from "@/lib/arabic-voices";
 import { allow, clientIp, tooMany } from "@/lib/rate-limit";
 
 // Male neural voices for each supported language (Microsoft Edge TTS)
@@ -15,7 +15,7 @@ const MALE_VOICES: Record<string, string> = {
 };
 
 // The Arabic voices a listener may choose (names, duas, takbeer).
-const ARABIC_VOICES: Record<string, string> = Object.fromEntries(AI_VOICES.map((v) => [v.id, v.speaker]));
+const ARABIC_VOICES: Record<string, string> = SPEAKERS;
 
 const MAX_TEXT = 2000;
 

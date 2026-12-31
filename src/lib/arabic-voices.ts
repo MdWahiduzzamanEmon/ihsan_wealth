@@ -9,6 +9,9 @@ export const AI_VOICES = [
 
 export type AiVoice = (typeof AI_VOICES)[number]["id"];
 
+/** The speech service's name for each. */
+export const SPEAKERS = Object.fromEntries(AI_VOICES.map((v) => [v.id, v.speaker])) as Record<AiVoice, string>;
+
 /** Slow enough for a child to repeat. */
 export const AI_RATE = "-25%";
 
@@ -29,9 +32,9 @@ function fingerprint(text: string): string {
 
 /**
  * Where the reading of a text made ahead of time is kept (scripts/make-readings.mjs).
- * The name comes from the words, so a changed text never plays an old file.
+ * The name comes from the words, the speaker and the pace, so a change to any of them never plays an old file.
  */
-export const readingPath = (voice: AiVoice, text: string) => `/audio/read/${voice}/${fingerprint(phrased(text))}.mp3`;
+export const readingPath = (voice: AiVoice, text: string) => `/audio/read/${voice}/${fingerprint(`${SPEAKERS[voice]}|${AI_RATE}|${phrased(text)}`)}.mp3`;
 
 /** The ways to have a text read, best first: the file made ahead of time, then the speech service now. */
 export function readingTakes(voice: AiVoice, text: string): string[][] {
