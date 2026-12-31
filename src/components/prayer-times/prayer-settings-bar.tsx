@@ -24,7 +24,7 @@ export function PrayerSettingsBar({ t, method, setMethod, asrJuristic, setAsrJur
       </div>
       <Select value={method} onValueChange={(v) => v && setMethod(v)}>
         <SelectTrigger aria-label={t.method} className="h-8 text-xs min-w-[180px]">
-          <SelectValue />
+          <SelectValue>{CALCULATION_METHODS[method]?.name ?? method}</SelectValue>
         </SelectTrigger>
         <SelectContent>
           {Object.entries(CALCULATION_METHODS).map(([key, m]) => (

@@ -56,7 +56,9 @@ export default function TimetablePage() {
   }, [month, latitude, longitude, ramadan, today, adjustment, method, asrJuristic]);
 
   const clock = useMemo(() => new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }), [locale]);
-  const time = (times: PrayerTimes, column: Column) => clock.format(new Date(2000, 0, 1, 0, parseTimeToMinutes(times[column])));
+  // As printed timetables do, no AM or PM: the column says which it is.
+  const time = (times: PrayerTimes, column: Column) =>
+    clock.formatToParts(new Date(2000, 0, 1, 0, parseTimeToMinutes(times[column]))).filter((part) => part.type !== "dayPeriod").map((part) => part.value).join("").trim();
   const number = dailyNumber(lang);
 
   const hijri = (date: Date) => {
@@ -74,7 +76,7 @@ export default function TimetablePage() {
       : month.toLocaleDateString(locale, { month: "long", year: "numeric" });
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20" dir={lang === "ar" || lang === "ur" ? "rtl" : "ltr"}>
+    <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20 print:bg-none" dir={lang === "ar" || lang === "ur" ? "rtl" : "ltr"}>
       <Header countryCode={formData.country} />
 
       <main className="flex-1">
@@ -125,12 +127,12 @@ export default function TimetablePage() {
             <ListSkeleton rows={10} label={pageText.detectingLocation} />
           ) : (
             <div className="overflow-x-auto rounded-xl border border-emerald-100 bg-white print:overflow-visible print:border-0" tabIndex={0} role="region" aria-label={t.timetable}>
-              <table className="w-full text-center text-xs sm:text-sm print:text-[10px]">
+              <table className="w-full text-center text-[11px] sm:text-sm print:text-[10px]">
                 <thead className="bg-emerald-700 text-white print:bg-transparent print:text-black">
                   <tr>
-                    {ramadan && <th scope="col" className="px-2 py-2 print:py-1">{t.day}</th>}
-                    <th scope="col" className="px-2 py-2 text-start print:py-1">{t.date}</th>
-                    {columns.map((column) => <th key={column} scope="col" className="px-2 py-2 print:py-1">{label(column)}</th>)}
+                    {ramadan && <th scope="col" className="px-1 py-2 sm:px-2 print:py-1">{t.day}</th>}
+                    <th scope="col" className="px-1.5 py-2 text-start sm:px-2 print:py-1">{t.date}</th>
+                    {columns.map((column) => <th key={column} scope="col" className="px-0.5 py-2 sm:px-2 print:py-1">{label(column)}</th>)}
                   </tr>
                 </thead>
                 <tbody>
@@ -138,12 +140,12 @@ export default function TimetablePage() {
                     const isToday = date.toLocaleDateString("en-CA") === today;
                     return (
                       <tr key={date.getTime()} aria-current={isToday ? "date" : undefined} className={cn("break-inside-avoid border-t border-emerald-100", isToday ? "bg-amber-100 font-semibold" : date.getDay() === 5 && "bg-emerald-50")}>
-                        {ramadan && <td className="px-2 py-1.5 print:py-0.5">{number(i + 1)}</td>}
-                        <th scope="row" className="whitespace-nowrap px-2 py-1.5 text-start font-medium print:py-0.5">
+                        {ramadan && <td className="px-1 py-1.5 sm:px-2 print:py-0.5">{number(i + 1)}</td>}
+                        <th scope="row" className="px-1.5 py-1.5 text-start font-medium sm:whitespace-nowrap sm:px-2 print:whitespace-nowrap print:py-0.5">
                           {date.toLocaleDateString(locale, { day: "numeric", month: "short", weekday: "short" })}
                           <span className="block text-[10px] font-normal text-gray-600 print:inline print:ms-1">{hijri(date)}</span>
                         </th>
-                        {columns.map((column) => <td key={column} className="whitespace-nowrap px-2 py-1.5 print:py-0.5">{time(times, column)}</td>)}
+                        {columns.map((column) => <td key={column} className="whitespace-nowrap px-0.5 py-1.5 sm:px-2 print:py-0.5">{time(times, column)}</td>)}
                       </tr>
                     );
                   })}

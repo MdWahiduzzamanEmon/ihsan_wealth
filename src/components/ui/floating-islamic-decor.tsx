@@ -39,7 +39,7 @@ export function FloatingIslamicDecor() {
           animation: float-up var(--dur) var(--del) linear infinite;
         }
       `}</style>
-      <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden>
+      <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden print:hidden" aria-hidden>
         {DECORS.map((d, i) => (
           <div
             key={i}
