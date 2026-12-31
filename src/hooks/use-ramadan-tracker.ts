@@ -41,7 +41,7 @@ const DEFAULT_DAY_DATA: RamadanDayData = {
 export function useRamadanTracker(countryCode?: string, selectedDate?: string) {
   const { user, isAuthenticated, supabase } = useAuth();
   const [records, setRecords] = useState<RamadanRecord[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
 
   // Use selectedDate if provided, otherwise use today

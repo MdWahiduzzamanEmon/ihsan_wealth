@@ -177,3 +177,21 @@
     margin: 0;
   }
 }
+/* Loading placeholders: a light passes over a still block. */
+.skeleton {
+  background: linear-gradient(100deg, rgb(6 95 70 / 0.08) 40%, rgb(6 95 70 / 0.16) 50%, rgb(6 95 70 / 0.08) 60%);
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { animation: skeleton-shimmer 1.4s linear infinite; }
+  @keyframes skeleton-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+  /* A page settles into place when it opens. Movement only: a faded-out first paint looks blank. */
+  .page-enter { animation: page-enter 0.35s ease-out; }
+  @keyframes page-enter { from { transform: translateY(10px); } to { transform: none; } }
+
+  /* Buttons give under the finger. */
+  button:not(:disabled):active { scale: 0.97; }
+  button { transition-property: color, background-color, border-color, box-shadow, scale, translate; transition-duration: 150ms; }
+}

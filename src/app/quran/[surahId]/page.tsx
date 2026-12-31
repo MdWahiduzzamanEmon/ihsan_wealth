@@ -16,6 +16,7 @@ import { staggerContainer } from "@/lib/animations";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
+import { VerseSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 export default function SurahPage({ params }: { params: Promise<{ surahId: string }> }) {
   const { surahId } = use(params);
@@ -27,7 +28,9 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   const isRtl = lang === "ar" || lang === "ur";
 
   // Instant chapter info from localStorage (no network wait)
-  const [cachedChapter] = useState(() => getChapterFromCache(surahNum));
+  // Read after mounting, so the server's first draw and the browser's are the same.
+  const [cachedChapter, setCachedChapter] = useState<ReturnType<typeof getChapterFromCache>>();
+  useEffect(() => setCachedChapter(getChapterFromCache(surahNum)), [surahNum]);
   const { chapters } = useChapters();
   const { verses, loading, loadingMore, hasMore, loadMore, currentPage, totalPages } = useVerses(surahNum, lang, isFormLoaded);
 
@@ -45,6 +48,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
     totalVerses: chapter?.verses_count || 0,
     verses,
     lang,
+    surahName: chapter?.name_simple ?? "",
   });
 
   // Auto-scroll to currently playing verse
@@ -54,39 +58,24 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
     else verseRefs.current.delete(verseNumber);
   }, []);
 
-  // Auto-load next page when audio plays beyond loaded verses
-  const autoLoadTriggered = useRef(false);
+  // Load further pages until the verse being played is on the screen.
+  const lastLoadedVerse = verses.length > 0 ? verses[verses.length - 1].verse_number : 0;
   useEffect(() => {
-    if (!audio.currentVerseNumber || !audio.isPlaying || !hasMore || loadingMore) return;
-    const lastLoadedVerse = verses.length > 0 ? verses[verses.length - 1].verse_number : 0;
-    // When audio is within 2 verses of the end of loaded verses, pre-load next page
-    if (audio.currentVerseNumber >= lastLoadedVerse - 1 && !autoLoadTriggered.current) {
-      autoLoadTriggered.current = true;
-      loadMore();
-    }
-  }, [audio.currentVerseNumber, audio.isPlaying, verses, hasMore, loadingMore, loadMore]);
+    if (audio.verse && audio.verse >= lastLoadedVerse && hasMore && !loadingMore) loadMore();
+  }, [audio.verse, lastLoadedVerse, hasMore, loadingMore, loadMore]);
 
-  // Reset auto-load trigger when new verses arrive
+  // Where the user was in this surah, so "Play Surah" goes on from there.
+  const [lastVerse, setLastVerse] = useLocalStorage(`quran-last-verse-${surahNum}`, 1);
   useEffect(() => {
-    autoLoadTriggered.current = false;
-  }, [verses.length]);
+    if (audio.verse) setLastVerse(audio.verse);
+  }, [audio.verse, setLastVerse]);
 
-  // Track the last played verse so "Play Full Surah" can resume
-  const lastPlayedVerse = useRef<number>(1);
+  const onScreen = audio.verse !== null && audio.verse <= lastLoadedVerse;
   useEffect(() => {
-    if (audio.currentVerseNumber) {
-      lastPlayedVerse.current = audio.currentVerseNumber;
-    }
-  }, [audio.currentVerseNumber]);
-
-  useEffect(() => {
-    if (audio.currentVerseNumber && audio.isPlaying) {
-      const el = verseRefs.current.get(audio.currentVerseNumber);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
-  }, [audio.currentVerseNumber, audio.isPlaying]);
+    if (!onScreen || audio.verse === null) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    verseRefs.current.get(audio.verse)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  }, [audio.verse, onScreen]);
 
   return (
     <div
@@ -96,7 +85,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
       <Header countryCode={formData.country} />
 
       <main className="flex-1">
-        <div className="mx-auto max-w-3xl px-4 py-6 pb-32">
+        <div className="mx-auto max-w-3xl px-4 py-6 pb-52">
           {/* Back link */}
           <Link
             href="/quran"
@@ -129,24 +118,25 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
               {/* Play Surah + Reciter */}
               <div className="flex items-center justify-center gap-2 mt-4">
                 <button
-                  onClick={() => audio.playFullSurah(audio.currentVerseNumber || lastPlayedVerse.current)}
+                  onClick={() => audio.playFrom(audio.verse ?? lastVerse)}
                   className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-700 px-4 py-2 text-white text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-emerald-800 transition-all active:scale-95"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
                   {t.playFullSurah}
                 </button>
-                <button
-                  onClick={() => {
-                    const idx = RECITERS.findIndex((r) => r.id === audio.reciterId);
-                    const next = RECITERS[(idx + 1) % RECITERS.length];
-                    audio.setReciter(next.id);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 py-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 transition-colors"
-                  title={t.selectReciter}
-                >
-                  <Mic2 className="h-3.5 w-3.5" />
-                  {RECITERS.find((r) => r.id === audio.reciterId)?.name?.split(" ")[0] || "Alafasy"}
-                </button>
+                <label className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-xs font-medium text-emerald-800">
+                  <Mic2 className="h-3.5 w-3.5" aria-hidden />
+                  <span className="sr-only">{t.selectReciter}</span>
+                  <select
+                    className="bg-transparent py-0.5"
+                    value={audio.reciter.id}
+                    onChange={(e) => audio.setReciter(Number(e.target.value))}
+                  >
+                    {RECITERS.map((r) => (
+                      <option key={r.id} value={r.id}>{r.name}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
             </div>
           ) : (
@@ -165,30 +155,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
           )}
 
           {/* Loading state with spinner + skeleton */}
-          {loading && (
-            <div className="space-y-4">
-              <div className="flex items-center justify-center gap-2 text-sm text-emerald-600 py-4">
-                <Loader2 className="h-5 w-5 animate-spin" />
-                <span>{t.loading}</span>
-              </div>
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="rounded-xl border border-emerald-100 bg-white p-5 shadow-sm">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="h-8 w-8 rounded-full bg-emerald-100 animate-pulse" />
-                    <div className="h-3 w-12 rounded bg-gray-100 animate-pulse" />
-                  </div>
-                  <div className="space-y-2 mb-4">
-                    <div className="h-6 w-full rounded bg-emerald-50 animate-pulse" />
-                    <div className="h-6 w-3/4 rounded bg-emerald-50 animate-pulse ml-auto" />
-                  </div>
-                  <div className="pt-4 border-t border-emerald-50 space-y-2">
-                    <div className="h-3 w-full rounded bg-gray-50 animate-pulse" />
-                    <div className="h-3 w-5/6 rounded bg-gray-50 animate-pulse" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          {loading && <VerseSkeleton label={t.loading} />}
 
           {/* Verses */}
           {!loading && verses.length > 0 && (
@@ -207,7 +174,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
                     verse={verse}
                     lang={lang}
                     t={t}
-                    isCurrentlyPlaying={audio.currentVerseNumber === verse.verse_number && audio.isPlaying}
+                    isCurrentlyPlaying={audio.verse === verse.verse_number && audio.isPlaying}
                     onPlayVerse={audio.playVerse}
                   />
                 </div>
@@ -246,30 +213,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
 
       {/* Audio Player */}
       {chapter && (
-        <SurahAudioPlayer
-          surahName={chapter.name_simple}
-          currentVerseNumber={audio.currentVerseNumber}
-          totalVerses={chapter.verses_count}
-          isPlaying={audio.isPlaying}
-          progress={audio.progress}
-          duration={audio.duration}
-          currentTime={audio.currentTime}
-          reciterId={audio.reciterId}
-          isFullSurahMode={audio.isFullSurahMode}
-          audioLoading={audio.audioLoading}
-          onPlayFullSurah={() => audio.playFullSurah(audio.currentVerseNumber || lastPlayedVerse.current)}
-          onPause={audio.pause}
-          onResume={audio.resume}
-          onStop={audio.stop}
-          onSeekTo={audio.seekTo}
-          onSetReciter={audio.setReciter}
-          onNextVerse={audio.nextVerse}
-          onPrevVerse={audio.prevVerse}
-          translationEnabled={audio.translationEnabled}
-          isSpeakingTranslation={audio.isSpeakingTranslation}
-          onToggleTranslation={() => audio.setTranslationEnabled(!audio.translationEnabled)}
-          t={t}
-        />
+        <SurahAudioPlayer audio={audio} surahName={chapter.name_simple} totalVerses={chapter.verses_count} lang={lang} />
       )}
     </div>
   );

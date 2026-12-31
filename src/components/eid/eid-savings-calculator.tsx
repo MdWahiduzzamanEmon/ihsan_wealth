@@ -9,6 +9,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { EID_PAGE_TEXTS } from "@/lib/eid-content";
 import type { TransLang } from "@/lib/islamic-content";
 import { SITE_HOST } from "@/lib/constants";
+import { ListSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 interface EidSavingsCalculatorProps {
   lang: TransLang;
@@ -157,9 +158,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
   // Auth loading
   if (authLoading) {
     return (
-      <div className="flex justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-      </div>
+      <ListSkeleton rows={3} />
     );
   }
 
@@ -188,9 +187,7 @@ export function EidSavingsCalculator({ lang }: EidSavingsCalculatorProps) {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-      </div>
+      <ListSkeleton rows={3} />
     );
   }
 

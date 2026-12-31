@@ -267,3 +267,13 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
     signIn: "Masuk",
   },
 };
+
+export const GOOGLE_TEXTS: Record<TransLang, { button: string; or: string }> = {
+  en: { button: "Continue with Google", or: "or" },
+  bn: { button: "Google দিয়ে চালিয়ে যান", or: "অথবা" },
+  ur: { button: "Google کے ساتھ جاری رکھیں", or: "یا" },
+  ar: { button: "المتابعة باستخدام Google", or: "أو" },
+  tr: { button: "Google ile devam et", or: "veya" },
+  ms: { button: "Teruskan dengan Google", or: "atau" },
+  id: { button: "Lanjutkan dengan Google", or: "atau" },
+};

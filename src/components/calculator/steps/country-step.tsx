@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { COUNTRIES } from "@/lib/constants";
 import { SectionCard } from "@/components/ui/custom/section-card";
 import { LiveBadge } from "@/components/ui/custom/live-badge";
-import { PriceSkeleton } from "@/components/ui/custom/loading-skeleton";
+import { PriceSkeleton, Skeleton } from "@/components/ui/custom/loading-skeleton";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -222,7 +222,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                 )}
               </div>
               {pricesLoading && !prices ? (
-                <div className="h-6 w-28 rounded bg-amber-200 animate-pulse" />
+                <Skeleton className="h-6 w-28" />
               ) : prices ? (
                 <>
                   <p className="text-lg font-bold text-amber-900">
@@ -264,7 +264,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                 )}
               </div>
               {pricesLoading && !prices ? (
-                <div className="h-6 w-28 rounded bg-gray-200 animate-pulse" />
+                <Skeleton className="h-6 w-28" />
               ) : prices ? (
                 <p className="text-lg font-bold text-gray-900">
                   {formatCurrency(nisabSilver, formData.currency)}

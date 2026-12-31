@@ -7,6 +7,9 @@ import { staggerItem } from "@/lib/animations";
 import type { Verse, QURAN_TEXTS } from "@/lib/quran-config";
 import { HAS_MAUDUDI_FOOTNOTES, TAFSIR_IDS } from "@/lib/quran-config";
 import type { TransLang } from "@/lib/islamic-content";
+import { speechUrl, splitForSpeech, stripHtml } from "@/lib/speech-text";
+import { takeAudioFocus } from "@/lib/audio-focus";
+import { LinesSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 interface VerseDisplayProps {
   verse: Verse;
@@ -19,10 +22,6 @@ interface VerseDisplayProps {
 function extractFootnoteIds(text: string): string[] {
   const matches = text.matchAll(/foot_note="(\d+)"/g);
   return [...matches].map((m) => m[1]);
-}
-
-function stripHtml(text: string): string {
-  return text.replace(/<[^>]*>/g, "");
 }
 
 function formatPlainText(text: string): string {
@@ -85,36 +84,6 @@ function formatPlainText(text: string): string {
 
 /** Threshold (in chars) above which tafsir content is initially collapsed */
 const TAFSIR_COLLAPSE_THRESHOLD = 600;
-
-const LANG_TO_TTS: Record<string, string> = {
-  en: "en", bn: "bn", ur: "ur", ar: "ar", tr: "tr", ms: "ms", id: "id",
-};
-
-// Split text into chunks that fit within the TTS API limit (2000 chars)
-function splitIntoChunks(texts: string[]): string[] {
-  const MAX_LEN = 1800;
-  const chunks: string[] = [];
-  for (const raw of texts) {
-    const clean = stripHtml(raw).trim();
-    if (!clean) continue;
-    if (clean.length <= MAX_LEN) {
-      chunks.push(clean);
-    } else {
-      const sentences = clean.split(/(?<=[.!?।])\s+/);
-      let current = "";
-      for (const sentence of sentences) {
-        if (current.length + sentence.length + 1 > MAX_LEN) {
-          if (current) chunks.push(current.trim());
-          current = sentence;
-        } else {
-          current += (current ? " " : "") + sentence;
-        }
-      }
-      if (current) chunks.push(current.trim());
-    }
-  }
-  return chunks;
-}
 
 export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }: VerseDisplayProps) {
   const [tafsirOpen, setTafsirOpen] = useState(false);
@@ -186,6 +155,7 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }
     if (audio) {
       audio.onended = null;
       audio.onerror = null;
+      audio.onpause = null;
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
@@ -203,14 +173,15 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }
       const audio = tafsirAudioRef.current;
       audio.onended = null;
       audio.onerror = null;
+      audio.onpause = null;
       audio.pause();
-
-      const ttsLang = LANG_TO_TTS[lang] || "en";
-      const url = `/api/tts?lang=${ttsLang}&text=${encodeURIComponent(text)}&rate=-5%`;
 
       audio.onended = () => resolve();
       audio.onerror = () => reject(new Error("TTS failed"));
-      audio.src = url;
+      audio.src = speechUrl(lang, text, "-5%");
+      takeAudioFocus(audio);
+      // Another player took over.
+      audio.onpause = () => !audio.ended && reject(new Error("Paused"));
       audio.play().catch(reject);
     });
   }, [lang]);
@@ -223,7 +194,7 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }
 
     if (tafsirTexts.length === 0) return;
 
-    const chunks = splitIntoChunks(tafsirTexts);
+    const chunks = splitForSpeech(tafsirTexts);
     if (chunks.length === 0) return;
 
     cancelledRef.current = false;
@@ -368,10 +339,7 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }
                   {/* Tafsir body */}
                   <div className="px-4 sm:px-5 py-4">
                     {tafsirLoading ? (
-                      <div className="flex items-center justify-center gap-2 text-sm text-amber-600 py-6">
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        {t.loading}
-                      </div>
+                      <LinesSkeleton label={t.loading} />
                     ) : (
                       <>
                         <div

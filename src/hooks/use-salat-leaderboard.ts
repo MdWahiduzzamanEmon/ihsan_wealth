@@ -19,7 +19,7 @@ export type LeaderboardCategory = "streak" | "consistent" | "jamaah" | "on_time"
 export function useSalatLeaderboard() {
   const { user, isAuthenticated, supabase } = useAuth();
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
 
   const fetchLeaderboard = useCallback(async () => {
@@ -58,7 +58,7 @@ export function useSalatLeaderboard() {
   }, [supabase]);
 
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated) return setIsLoading(false);
     fetchLeaderboard();
   }, [isAuthenticated, fetchLeaderboard]);
 

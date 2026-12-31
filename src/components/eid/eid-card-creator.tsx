@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Download,
@@ -63,10 +63,14 @@ const EXPORT_DIMENSIONS: Record<CardLayout, { width: number; height: number }> =
   square: { width: 1080, height: 1080 },
 };
 
+const subscribeNever = () => () => {};
+
 export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trackAction }: EidCardCreatorProps) {
   const t = EID_PAGE_TEXTS[lang];
   const isRTL = lang === "ar" || lang === "ur";
 
+  // False on the server and on the first draw, so both draw the same page.
+  const canCopyImage = useSyncExternalStore(subscribeNever, () => "ClipboardItem" in window, () => false);
   const [selectedDesign, setSelectedDesign] = useState<CardDesign>(CARD_DESIGNS[0]);
   const [name, setName] = useState("");
   const [messageSize, setMessageSize] = useState<TextSize>("medium");
@@ -404,7 +408,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
           <MessageCircle className="h-4 w-4" />
           {t.shareWhatsApp}
         </Button>
-        {"ClipboardItem" in (typeof window !== "undefined" ? window : {}) && (
+        {canCopyImage && (
           <Button onClick={handleCopyClipboard} variant="outline" className={`gap-2 rounded-xl px-5 h-10 ${copiedClipboard ? "border-emerald-400 text-emerald-600 bg-emerald-50" : "border-gray-300 text-gray-600 hover:bg-gray-50"}`}>
             {copiedClipboard ? <Check className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
             {copiedClipboard ? t.copiedToClipboard : t.copyToClipboard}

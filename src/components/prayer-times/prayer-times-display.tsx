@@ -7,7 +7,6 @@ import {
   Settings2,
   Calendar,
   Clock,
-  Loader2,
   GraduationCap,
 } from "lucide-react";
 import { staggerContainer, fadeIn, slideUp } from "@/lib/animations";
@@ -28,6 +27,7 @@ import type { PrayerTimesState, PrayerName } from "@/hooks/use-prayer-times";
 import { useReverseGeocode } from "@/hooks/use-reverse-geocode";
 import type { PRAYER_PAGE_TEXTS } from "@/lib/islamic-content";
 import type { TransLang } from "@/lib/islamic-content";
+import { DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 const MAIN_PRAYERS: PrayerName[] = [
   "fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha",
@@ -74,15 +74,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
 
   if (isLoading) {
     return (
-      <motion.div
-        variants={fadeIn}
-        initial="initial"
-        animate="animate"
-        className="flex flex-col items-center justify-center gap-4 py-20"
-      >
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-        <p className="text-sm text-gray-500">{t.detectingLocation}</p>
-      </motion.div>
+      <DashboardSkeleton label={t.detectingLocation} stats={1} rows={6} />
     );
   }
 

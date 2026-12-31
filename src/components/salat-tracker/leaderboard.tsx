@@ -10,6 +10,7 @@ import {
   type LeaderboardEntry,
 } from "@/hooks/use-salat-leaderboard";
 import type { SalatTrackerTexts } from "@/lib/salat-tracker-texts";
+import { ListSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 interface LeaderboardProps {
   t: SalatTrackerTexts;
@@ -74,11 +75,7 @@ export function Leaderboard({ t }: LeaderboardProps) {
 
       {/* Ranking list */}
       {isLoading ? (
-        <div className="space-y-2">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-14 rounded-xl bg-gray-50 animate-pulse" />
-          ))}
-        </div>
+        <ListSkeleton rows={5} />
       ) : ranking.length === 0 ? (
         <div className="text-center py-8">
           <p className="text-gray-400 text-sm">{t.noData}</p>

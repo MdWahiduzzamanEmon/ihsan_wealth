@@ -17,7 +17,7 @@ export interface TasbihSession {
 export function useTasbihHistory() {
   const { user, isAuthenticated, supabase } = useAuth();
   const [sessions, setSessions] = useState<TasbihSession[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
 
   const fetchSessions = useCallback(async () => {

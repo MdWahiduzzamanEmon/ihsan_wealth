@@ -15,6 +15,7 @@ export function createClient() {
         storageKey: "sb-auth-token",
         autoRefreshToken: true,
         detectSessionInUrl: true,
+        flowType: "pkce",
       },
     }
   );

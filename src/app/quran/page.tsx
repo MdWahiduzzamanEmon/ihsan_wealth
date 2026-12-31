@@ -12,6 +12,7 @@ import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { staggerContainer } from "@/lib/animations";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { CardGridSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 export default function QuranPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -67,16 +68,7 @@ export default function QuranPage() {
           </div>
 
           {/* Loading skeleton */}
-          {loading && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {Array.from({ length: 12 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-20 rounded-lg bg-emerald-50/50 animate-pulse"
-                />
-              ))}
-            </div>
-          )}
+          {loading && <CardGridSkeleton count={12} />}
 
           {/* Surah grid — 3 columns on desktop for density */}
           {!loading && filteredChapters.length > 0 && (

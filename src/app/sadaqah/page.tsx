@@ -15,7 +15,8 @@ import { fadeIn } from "@/lib/animations";
 import { COUNTRIES } from "@/lib/constants";
 import { getLangFromCountry, SADAQAH_PAGE_TEXTS } from "@/lib/islamic-content";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
-import { ArrowLeft, Heart, LogIn, Loader2 } from "lucide-react";
+import { ArrowLeft, Heart, LogIn } from "lucide-react";
+import { DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 export default function SadaqahPage() {
   const { isAuthenticated, loading: authLoading } = useAuth();
@@ -85,10 +86,7 @@ export default function SadaqahPage() {
 
           {/* Auth Gate */}
           {authLoading ? (
-            <div className="flex flex-col items-center justify-center py-20 gap-4">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-              <p className="text-sm text-gray-500">{t.loading}</p>
-            </div>
+            <DashboardSkeleton label={t.loading} />
           ) : !isAuthenticated ? (
             <motion.div
               variants={fadeIn}
@@ -146,10 +144,7 @@ export default function SadaqahPage() {
               )}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-20 gap-4">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-              <p className="text-sm text-gray-500">{t.loadingRecords}</p>
-            </div>
+            <DashboardSkeleton label={t.loadingRecords} />
           )}
         </div>
       </main>

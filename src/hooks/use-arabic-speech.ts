@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import { takeAudioFocus } from "@/lib/audio-focus";
+import { speechUrl } from "@/lib/speech-text";
 
 interface UseArabicSpeechOptions {
   lang?: string;
@@ -41,14 +43,16 @@ export function useArabicSpeech(options: UseArabicSpeechOptions = {}) {
 
       setLoading(true);
 
-      const ttsUrl = `/api/tts?lang=${lang}&text=${encodeURIComponent(text)}`;
-      audio.src = ttsUrl;
+      audio.onpause = null;
+      audio.src = speechUrl(lang, text);
+      takeAudioFocus(audio);
 
       audio.oncanplaythrough = () => {
         setLoading(false);
         setSpeaking(true);
       };
       audio.onended = () => setSpeaking(false);
+      audio.onpause = () => setSpeaking(false);
       audio.onerror = () => {
         setLoading(false);
         setSpeaking(false);

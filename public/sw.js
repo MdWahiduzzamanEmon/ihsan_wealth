@@ -30,6 +30,9 @@ self.addEventListener("fetch", (event) => {
   // Only handle http/https requests - ignore chrome-extension://, etc.
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
+  // Sound is left to the browser: a partial answer served from here breaks playing and seeking
+  if (event.request.destination === "audio" || event.request.headers.has("range")) return;
+
   // Never cache Supabase API requests (auth, DB queries, etc.)
   if (url.hostname.includes("supabase")) return;
 

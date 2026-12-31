@@ -7,6 +7,7 @@ import { useReverseGeocode } from "@/hooks/use-reverse-geocode";
 import { PRAYER_PAGE_TEXTS } from "@/lib/islamic-content";
 import { isFriday } from "@/lib/hijri-utils";
 import type { TransLang } from "@/lib/islamic-content";
+import { CardGridSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 const PRAYER_ARABIC: Record<string, string> = {
   fajr: "الفجر",
@@ -28,7 +29,9 @@ export function CurrentPrayerWidget({ lang }: CurrentPrayerWidgetProps) {
   const locationName = useReverseGeocode(latitude, longitude);
   const t = PRAYER_PAGE_TEXTS[lang];
 
-  if (isLoading || !currentPrayer || !prayerTimes) return null;
+  // Holds its place while the location is found, so the page does not jump.
+  if (isLoading) return <CardGridSkeleton count={1} card="h-32" className="mx-auto max-w-5xl grid-cols-1 py-2" />;
+  if (!currentPrayer || !prayerTimes) return null;
 
   // On Friday, display "jummah" instead of "dhuhr"
   const displayPrayer = currentPrayer === "dhuhr" && isFriday() ? "jummah" : currentPrayer;

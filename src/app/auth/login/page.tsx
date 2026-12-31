@@ -15,6 +15,7 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, ZakatFormData } from "@/types/zakat";
 import { getLangFromCountry } from "@/lib/islamic-content";
 import { LOGIN_PAGE_TEXTS } from "@/lib/auth-texts";
+import { GoogleSignIn } from "@/components/auth/google-sign-in";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -110,6 +111,8 @@ export default function LoginPage() {
                 {loading ? t.signingIn : t.signIn}
               </Button>
             </form>
+
+            <GoogleSignIn lang={lang} />
 
             <div className="mt-4 text-center text-sm text-muted-foreground">
               {t.noAccount}{" "}

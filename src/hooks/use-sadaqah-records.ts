@@ -7,7 +7,7 @@ import type { SadaqahRecord } from "@/components/sadaqah/sadaqah-form";
 export function useSadaqahRecords() {
   const { user, isAuthenticated, supabase } = useAuth();
   const [records, setRecords] = useState<SadaqahRecord[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
 
   const fetchRecords = useCallback(async () => {

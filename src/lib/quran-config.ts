@@ -22,6 +22,46 @@ export const RECITERS = [
 ];
 export const DEFAULT_RECITER_ID = 7;
 
+// The audio player's words; other languages use the English ones.
+export const PLAYER_TEXTS: Partial<Record<TransLang, Record<string, string>>> & { en: Record<string, string> } = {
+  en: {
+    player: "Quran player",
+    verse: "Verse",
+    play: "Play",
+    pause: "Pause",
+    previous: "Previous verse",
+    next: "Next verse",
+    seek: "Position in this verse",
+    close: "Close player",
+    reciter: "Reciter",
+    speed: "Speed",
+    repeatOff: "Repeat: off",
+    repeatSurah: "Repeat: surah",
+    repeatVerse: "Repeat: this verse",
+    readTranslation: "Read the translation aloud",
+    translation: "Translation",
+    failed: "Could not play. Check your internet and press play.",
+  },
+  bn: {
+    player: "কুরআন প্লেয়ার",
+    verse: "আয়াত",
+    play: "চালান",
+    pause: "বিরতি",
+    previous: "আগের আয়াত",
+    next: "পরের আয়াত",
+    seek: "আয়াতের কোথায় আছে",
+    close: "প্লেয়ার বন্ধ করুন",
+    reciter: "ক্বারী",
+    speed: "গতি",
+    repeatOff: "রিপিট: বন্ধ",
+    repeatSurah: "রিপিট: পুরো সূরা",
+    repeatVerse: "রিপিট: এই আয়াত",
+    readTranslation: "অনুবাদ পড়ে শোনাও",
+    translation: "অনুবাদ",
+    failed: "চালানো গেল না। ইন্টারনেট দেখে আবার চালান চাপুন।",
+  },
+};
+
 // UI texts for the Quran reader
 export const QURAN_TEXTS: Record<TransLang, {
   pageTitle: string;

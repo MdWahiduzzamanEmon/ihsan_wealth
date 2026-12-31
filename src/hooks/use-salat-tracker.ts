@@ -98,7 +98,7 @@ export interface QazaEntry {
 export function useSalatTracker(countryCode?: string) {
   const { user, isAuthenticated, supabase } = useAuth();
   const [records, setRecords] = useState<SalatRecord[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
 
   // Sunnah visibility toggle — persisted in localStorage

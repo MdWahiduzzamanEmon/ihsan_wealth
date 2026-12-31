@@ -16,7 +16,7 @@ import { staggerContainer, staggerItem, fadeIn } from "@/lib/animations";
 import { formatCurrency } from "@/lib/format";
 import {
   Calendar, Trash2, CheckCircle, ArrowLeft,
-  BarChart3, Loader2, LogIn, Plus, DollarSign, FileText,
+  BarChart3, LogIn, Plus, DollarSign, FileText,
   Pencil, X, Check
 } from "lucide-react";
 import { recordToCertificateData } from "@/components/dashboard/zakat-certificate";
@@ -29,6 +29,7 @@ import {
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { getLangFromCountry, HISTORY_PAGE_TEXTS, type TransLang } from "@/lib/islamic-content";
+import { PageSkeleton, ListSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 export default function HistoryPage() {
   const { user, isAuthenticated, loading: authLoading } = useAuth();
@@ -168,9 +169,7 @@ export default function HistoryPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-      </div>
+      <PageSkeleton />
     );
   }
 
@@ -330,9 +329,7 @@ export default function HistoryPage() {
 
           {/* Records */}
           {loading && records.length === 0 ? (
-            <div className="flex justify-center py-16">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-            </div>
+            <ListSkeleton />
           ) : filteredRecords.length === 0 ? (
             <motion.div className="text-center py-20 space-y-4" variants={fadeIn} initial="initial" animate="animate">
               <Calendar className="h-12 w-12 mx-auto text-muted-foreground/40" />

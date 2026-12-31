@@ -8,12 +8,13 @@ export function useFavoriteHadiths() {
   const { user, isAuthenticated, supabase } = useAuth();
   const [localFavorites, setLocalFavorites] = useLocalStorage<string[]>("favorite-hadiths", []);
   const [dbFavorites, setDbFavorites] = useState<string[] | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
 
   useEffect(() => {
     if (!isAuthenticated || !user) {
       setDbFavorites(null);
+      setIsLoading(false);
       return;
     }
 
