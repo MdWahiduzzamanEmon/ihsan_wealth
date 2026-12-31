@@ -17,6 +17,8 @@ import { useToday } from "@/hooks/use-today";
 import { fardSlot } from "@/hooks/use-salat-tracker";
 import { getLocalDateStr } from "@/lib/date-utils";
 import { SaveFailed } from "@/components/ui/custom/save-failed";
+import { ListSkeleton, Skeleton } from "@/components/ui/custom/loading-skeleton";
+import { ACTION_TEXTS } from "@/lib/action-texts";
 
 export function SalatHomeWidget() {
   const { isAuthenticated } = useAuth();
@@ -91,7 +93,7 @@ export function SalatHomeWidget() {
                   style={{ width: `${completionPercent}%` }}
                 />
               </div>
-              <span className="text-[10px] font-semibold text-emerald-300">{done}/5</span>
+              {tracker.isLoading ? <Skeleton className="h-3 w-5" /> : <span className="text-[10px] font-semibold text-emerald-300">{done}/5</span>}
             </div>
 
             {stats.currentStreak > 0 && (
@@ -108,7 +110,12 @@ export function SalatHomeWidget() {
         {tracker.saveFailed && <SaveFailed lang={lang} />}
 
         {/* Prayer cards */}
+        {tracker.loadFailed && <p role="alert" className="px-3 pt-3 text-center text-xs text-red-700">{ACTION_TEXTS[lang].loadFailed}</p>}
         <div className="p-3 space-y-1.5">
+          {tracker.isLoading ? (
+            <ListSkeleton rows={5} />
+          ) : (
+          <>
           {friday && (
             <JummahCard
               record={todayRecords.find((r) => r.prayer_name === "jummah") ?? todayRecords.find((r) => r.prayer_name === "dhuhr")}
@@ -131,6 +138,8 @@ export function SalatHomeWidget() {
               compact
             />
           ))}
+          </>
+          )}
         </div>
 
         {/* Bottom stats */}

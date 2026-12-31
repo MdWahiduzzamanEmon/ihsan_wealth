@@ -11,6 +11,8 @@ import { gregorianToHijri, getHijriMonthName, getHijriAdjustment } from "@/lib/h
 import { fadeIn, staggerContainer, staggerItem } from "@/lib/animations";
 import type { TransLang } from "@/lib/islamic-content";
 import { userProfile } from "@/lib/user-profile";
+import { Skeleton } from "@/components/ui/custom/loading-skeleton";
+import { ACTION_TEXTS } from "@/lib/action-texts";
 
 const DASH_TEXTS: Record<TransLang, {
   greeting: string;
@@ -114,6 +116,9 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
   const hasFormData = formData.country !== DEFAULT_FORM_DATA.country || formData.cashOnHand > 0;
 
   const { stats } = tracker;
+  // A figure still on its way, or one that could not be read, is not a zero.
+  const figure = (value: string | number) =>
+    tracker.isLoading ? <Skeleton className="h-6 w-9" /> : <span className="text-lg font-bold text-gray-900">{tracker.loadFailed ? "—" : value}</span>;
 
   return (
     <motion.section
@@ -181,25 +186,26 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
           <div className="flex flex-col items-center py-3 px-2">
             <div className="flex items-center gap-1 mb-0.5">
               <Flame className="h-3.5 w-3.5 text-orange-500" />
-              <span className="text-lg font-bold text-gray-900">{stats.currentStreak}</span>
+              {figure(stats.currentStreak)}
             </div>
             <span className="text-[9px] text-gray-400 text-center">{t.prayerStreak}</span>
           </div>
           <div className="flex flex-col items-center py-3 px-2">
             <div className="flex items-center gap-1 mb-0.5">
               <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
-              <span className="text-lg font-bold text-gray-900">{stats.completionRate}%</span>
+              {figure(`${stats.completionRate}%`)}
             </div>
             <span className="text-[9px] text-gray-400 text-center">{t.completionRate}</span>
           </div>
           <div className="flex flex-col items-center py-3 px-2">
             <div className="flex items-center gap-1 mb-0.5">
               <Star className="h-3.5 w-3.5 text-amber-500" />
-              <span className="text-lg font-bold text-gray-900">{stats.totalFardPrayed}</span>
+              {figure(stats.totalFardPrayed)}
             </div>
             <span className="text-[9px] text-gray-400 text-center">{t.daysTracked}</span>
           </div>
         </motion.div>
+        {tracker.loadFailed && <p role="alert" className="border-t border-gray-100 px-3 py-2 text-center text-xs text-red-700">{ACTION_TEXTS[lang].loadFailed}</p>}
       </div>
     </motion.section>
   );

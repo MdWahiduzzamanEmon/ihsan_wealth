@@ -18,10 +18,14 @@ export function EidTakbeerPlayer({ lang }: EidTakbeerPlayerProps) {
   const [isLoading, setIsLoading] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const urlRef = useRef<string | null>(null);
+  /** Set once the page is left, so a sound still on its way does not start. */
+  const gone = useRef(false);
 
   // Cleanup on unmount
   useEffect(() => {
+    gone.current = false;
     return () => {
+      gone.current = true;
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
@@ -60,6 +64,7 @@ export function EidTakbeerPlayer({ lang }: EidTakbeerPlayerProps) {
       if (!res.ok) throw new Error("TTS failed");
 
       const blob = await res.blob();
+      if (gone.current) return;
       // Cleanup old URL
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       const url = URL.createObjectURL(blob);
@@ -77,6 +82,7 @@ export function EidTakbeerPlayer({ lang }: EidTakbeerPlayerProps) {
       await audio.play();
       setIsPlaying(true);
     } catch {
+      if (gone.current) return;
       // Fallback: browser speech synthesis with Arabic voice
       try {
         if ("speechSynthesis" in window) {

@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import type { PrayerName, PrayerStatus } from "@/hooks/use-salat-tracker";
 import { ACTION_TEXTS } from "@/lib/action-texts";
 import { SaveFailed } from "@/components/ui/custom/save-failed";
+import { DashboardSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 type Tab = "today" | "reports" | "leaderboard" | "qaza";
 
@@ -134,7 +135,9 @@ export default function SalatTrackerPage() {
               {tracker.loadFailed && (
                 <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm text-red-700">{ACTION_TEXTS[lang].loadFailed}</p>
               )}
-              {activeTab === "today" && (
+              {tracker.isLoading && activeTab !== "leaderboard" && <DashboardSkeleton />}
+
+              {!tracker.isLoading && activeTab === "today" && (
                 <TodayView
                   selectedDate={tracker.selectedDate}
                   selectedDateRecords={tracker.selectedDateRecords}
@@ -160,7 +163,7 @@ export default function SalatTrackerPage() {
                 />
               )}
 
-              {activeTab === "reports" && (
+              {!tracker.isLoading && activeTab === "reports" && (
                 <div className="space-y-4">
                   <ReportView
                     records={tracker.records}
@@ -174,7 +177,7 @@ export default function SalatTrackerPage() {
 
               {activeTab === "leaderboard" && <Leaderboard t={t} lang={lang} />}
 
-              {activeTab === "qaza" && (
+              {!tracker.isLoading && activeTab === "qaza" && (
                 <div className="max-w-2xl mx-auto">
                   <QazaLog
                     qazaLog={tracker.qazaLog}

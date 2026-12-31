@@ -63,19 +63,17 @@ export function useDeviceOrientation(): DeviceOrientationState {
 
   const handleOrientation = useCallback(
     (event: DeviceOrientationEvent) => {
-      // webkitCompassHeading for iOS, alpha for Android (alpha is 0-360 counterclockwise)
-      let compassHeading: number | null = null;
+      const ios = (event as DeviceOrientationEvent & { webkitCompassHeading?: number }).webkitCompassHeading;
+      let compassHeading: number;
+      if (typeof ios === "number") compassHeading = ios;
+      // Elsewhere alpha (counterclockwise) points north only when the event is absolute; otherwise its
+      // zero is wherever the phone happened to be, and the arrow would point anywhere.
+      else if (event.absolute && event.alpha !== null) compassHeading = 360 - event.alpha;
+      else return;
 
-      if ("webkitCompassHeading" in event) {
-        compassHeading = (event as DeviceOrientationEvent & { webkitCompassHeading: number })
-          .webkitCompassHeading;
-      } else if (event.alpha !== null) {
-        // Android: alpha is the compass heading but measured counterclockwise
-        compassHeading = (360 - event.alpha) % 360;
-      }
-
-      if (compassHeading !== null && !isNaN(compassHeading)) {
-        setHeading(smoothHeading(compassHeading));
+      if (!isNaN(compassHeading)) {
+        // Turned on its side, the top of the screen is no longer the top of the phone.
+        setHeading(smoothHeading((compassHeading + (screen.orientation?.angle ?? 0)) % 360));
       }
     },
     [smoothHeading]
@@ -86,11 +84,13 @@ export function useDeviceOrientation(): DeviceOrientationState {
     if (permissionState !== "granted" || listening.current) return;
 
     listening.current = true;
-    window.addEventListener("deviceorientation", handleOrientation, true);
+    // Android gives north only through the "absolute" event.
+    const type = "ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation";
+    addEventListener(type, handleOrientation, true);
 
     return () => {
       listening.current = false;
-      window.removeEventListener("deviceorientation", handleOrientation, true);
+      removeEventListener(type, handleOrientation, true);
     };
   }, [permissionState, handleOrientation]);
 
