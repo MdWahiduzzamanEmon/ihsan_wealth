@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { EID_PAGE_TEXTS } from "@/lib/eid-content";
 import type { TransLang } from "@/lib/islamic-content";
+import { useArabicSpeech } from "@/hooks/use-arabic-speech";
+import { useDuaVoice } from "@/hooks/use-dua-speech";
+import { recitedUrls } from "@/lib/arabic-voices";
 
 interface EidTakbeerPlayerProps {
   lang: TransLang;
@@ -14,103 +17,11 @@ const TAKBEER_TEXT = "الله أكبر، الله أكبر، لا إله إلا
 
 export function EidTakbeerPlayer({ lang }: EidTakbeerPlayerProps) {
   const t = EID_PAGE_TEXTS[lang];
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const urlRef = useRef<string | null>(null);
-  /** Set once the page is left, so a sound still on its way does not start. */
-  const gone = useRef(false);
-
-  // Cleanup on unmount
-  useEffect(() => {
-    gone.current = false;
-    return () => {
-      gone.current = true;
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-      if (urlRef.current) {
-        URL.revokeObjectURL(urlRef.current);
-      }
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
-
-  const stop = useCallback(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    setIsPlaying(false);
-  }, []);
-
-  const play = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      // Use the app's TTS endpoint (GET with query params)
-      const params = new URLSearchParams({
-        text: TAKBEER_TEXT,
-        lang: "ar",
-        rate: "-20%", // Slower for recitation feel
-      });
-      const res = await fetch(`/api/tts?${params.toString()}`);
-
-      if (!res.ok) throw new Error("TTS failed");
-
-      const blob = await res.blob();
-      if (gone.current) return;
-      // Cleanup old URL
-      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-      const url = URL.createObjectURL(blob);
-      urlRef.current = url;
-
-      // Stop any existing playback
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-
-      const audio = new Audio(url);
-      audioRef.current = audio;
-      audio.onended = () => setIsPlaying(false);
-      audio.onerror = () => setIsPlaying(false);
-      await audio.play();
-      setIsPlaying(true);
-    } catch {
-      if (gone.current) return;
-      // Fallback: browser speech synthesis with Arabic voice
-      try {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(TAKBEER_TEXT);
-          utterance.lang = "ar-SA";
-          utterance.rate = 0.7;
-          utterance.pitch = 0.9;
-          utterance.onend = () => setIsPlaying(false);
-          utterance.onerror = () => setIsPlaying(false);
-          window.speechSynthesis.speak(utterance);
-          setIsPlaying(true);
-        }
-      } catch {
-        // No audio available
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  const handleToggle = useCallback(() => {
-    if (isPlaying) {
-      stop();
-    } else {
-      play();
-    }
-  }, [isPlaying, stop, play]);
+  const [voice] = useDuaVoice();
+  const takesFor = useCallback(() => [recitedUrls(voice, TAKBEER_TEXT)], [voice]);
+  const { speak, speaking: isPlaying, loading: isLoading } = useArabicSpeech({ takesFor });
+  // The same text again stops it.
+  const handleToggle = () => speak(TAKBEER_TEXT);
 
   return (
     <button

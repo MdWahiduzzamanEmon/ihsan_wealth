@@ -13,6 +13,9 @@ export const TRANSLATION_IDS: Record<TransLang, number> = {
 
 export const QURAN_API_BASE = "https://api.quran.com/api/v4";
 
+/** Where the recitations of single verses are served from. */
+export const AUDIO_CDN_BASE = "https://verses.quran.com/";
+
 // Reciters for audio playback
 export const RECITERS = [
   { id: 7, name: "Mishary Alafasy", nameAr: "مشاري العفاسي" },

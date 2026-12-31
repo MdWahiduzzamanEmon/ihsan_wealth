@@ -864,8 +864,8 @@ export const DUAS: Dua[] = [
   },
   {
     id: "forgiveness-parents",
-    arabic: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
-    transliteration: "Rabbighfir li wa liwalidayya wa lil-mu'mineena yawma yaqumul-hisab.",
+    arabic: "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+    transliteration: "Rabbana-ghfir li wa liwalidayya wa lil-mu'mineena yawma yaqumul-hisab.",
     translation: "Our Lord, forgive me and my parents and the believers the Day the account is established.",
     translations: {
       bn: "হে আমাদের রব, আমাকে, আমার পিতা-মাতাকে এবং সকল মুমিনকে ক্ষমা করুন যেদিন হিসাব প্রতিষ্ঠিত হবে।",

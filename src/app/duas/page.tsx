@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { useFavoriteDuas } from "@/hooks/use-favorite-duas";
 import { DUAS, type DuaCategory } from "@/lib/duas-data";
 import { DuaCard } from "@/components/duas/dua-card";
+import { DuaVoicePicker } from "@/components/duas/dua-voice-picker";
 import { DuasFilter } from "@/components/duas/duas-filter";
 import { Pager, usePaged } from "@/components/ui/custom/pager";
 import {
@@ -102,6 +103,8 @@ export default function DuasPage() {
               lang={lang}
             />
           </div>
+
+          <DuaVoicePicker lang={lang} />
 
           {/* Results count */}
           <p id="duas-list" className="scroll-mt-20 text-xs text-gray-500 mb-4">

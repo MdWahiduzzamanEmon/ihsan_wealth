@@ -2,12 +2,11 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import { useLocalStorage } from "@/hooks/use-local-storage";
-import { DEFAULT_RECITER_ID, RECITERS, TRANSLATION_IDS, type Verse } from "@/lib/quran-config";
+import { DEFAULT_RECITER_ID, RECITERS, TRANSLATION_IDS, type Verse, AUDIO_CDN_BASE } from "@/lib/quran-config";
 import { takeAudioFocus } from "@/lib/audio-focus";
 import { speechUrl, splitForSpeech } from "@/lib/speech-text";
 import type { TransLang } from "@/lib/islamic-content";
 
-const AUDIO_CDN_BASE = "https://verses.quran.com/";
 /** After this many verses in a row fail to play, the player stops and says so. */
 const MAX_FAILURES = 3;
 export const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5];

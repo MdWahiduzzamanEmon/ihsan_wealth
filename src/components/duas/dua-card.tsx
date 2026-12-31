@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils";
 import type { Dua } from "@/lib/duas-data";
 import { Copy, Check, Heart, ChevronDown, ChevronUp, Volume2, VolumeX, Loader2, LogIn } from "lucide-react";
 import { staggerItem } from "@/lib/animations";
-import { useArabicSpeech } from "@/hooks/use-arabic-speech";
+import { useDuaSpeech } from "@/hooks/use-dua-speech";
+import { DUA_RECITER, duaRecitationUrls } from "@/lib/dua-recitations";
 
 const DUA_CARD_TEXTS: Record<string, { loginRequired: string; signIn: string; removeFromFavorites: string; addToFavorites: string }> = {
   en: { loginRequired: "Login required to save favorites", signIn: "Sign in", removeFromFavorites: "Remove from favorites", addToFavorites: "Add to favorites" },
@@ -33,7 +34,7 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
-  const { speak, speaking, loading: loadingVoice } = useArabicSpeech();
+  const { speak, speaking, loading: loadingVoice } = useDuaSpeech(dua.id, dua.arabic);
   const dt = DUA_CARD_TEXTS[lang || "en"] || DUA_CARD_TEXTS.en;
 
   const translationText = (lang && dua.translations?.[lang]) || dua.translation;
@@ -123,11 +124,12 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
             <span className="inline-block rounded-full bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
               {dua.source}
             </span>
+            {duaRecitationUrls(dua.id) && <span className="mx-2 text-[11px] text-gray-500">{DUA_RECITER}</span>}
 
             {/* Action buttons */}
             <div className="flex items-center gap-1">
               <button
-                onClick={() => speak(dua.arabic)}
+                onClick={() => speak(dua.id)}
                 className={cn(
                   "rounded-full p-2 transition-colors",
                   speaking
