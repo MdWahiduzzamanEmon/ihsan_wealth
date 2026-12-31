@@ -4,25 +4,19 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   MapPin,
-  Settings2,
+  CalendarDays,
   Calendar,
   Clock,
   GraduationCap,
 } from "lucide-react";
 import { staggerContainer, fadeIn, slideUp } from "@/lib/animations";
-import { CALCULATION_METHODS } from "@/lib/prayer-times-calc";
+import { PrayerSettingsBar } from "@/components/prayer-times/prayer-settings-bar";
+import { TOOL_TEXTS } from "@/lib/tool-texts";
 import { formatHijriDateArabic, isFriday } from "@/lib/hijri-utils";
 import { PrayerCard } from "@/components/prayer-times/prayer-card";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import type { PrayerTimesState, PrayerName } from "@/hooks/use-prayer-times";
 import { useReverseGeocode } from "@/hooks/use-reverse-geocode";
 import type { PRAYER_PAGE_TEXTS } from "@/lib/islamic-content";
@@ -156,59 +150,14 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
       )}
 
       {/* Settings Row */}
-      <motion.div
-        variants={slideUp}
-        initial="initial"
-        animate="animate"
-        className="flex flex-wrap items-center gap-3"
-      >
-        <div className="flex items-center gap-1.5 text-xs font-medium text-gray-600">
-          <Settings2 className="h-3.5 w-3.5" />
-          <span>{t.method}</span>
-        </div>
-        <Select value={method} onValueChange={(v) => v && setMethod(v)}>
-          <SelectTrigger aria-label={t.method} className="h-8 text-xs min-w-[180px]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(CALCULATION_METHODS).map(([key, m]) => (
-              <SelectItem key={key} value={key}>
-                {m.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <div className="flex items-center gap-1.5 text-xs font-medium text-gray-600 ml-auto sm:ml-0">
-          <span>{t.asr}</span>
-        </div>
-        <div className="flex rounded-lg border border-gray-200 overflow-hidden text-xs">
-          <button
-            type="button"
-            aria-pressed={asrJuristic === "standard"}
-            onClick={() => setAsrJuristic("standard")}
-            className={`px-3 py-1.5 transition-colors ${
-              asrJuristic === "standard"
-                ? "bg-emerald-700 text-white"
-                : "bg-white text-gray-600 hover:bg-gray-50"
-            }`}
-          >
-            {t.standard}
-          </button>
-          <button
-            type="button"
-            aria-pressed={asrJuristic === "hanafi"}
-            onClick={() => setAsrJuristic("hanafi")}
-            className={`px-3 py-1.5 transition-colors ${
-              asrJuristic === "hanafi"
-                ? "bg-emerald-700 text-white"
-                : "bg-white text-gray-600 hover:bg-gray-50"
-            }`}
-          >
-            {t.hanafi}
-          </button>
-        </div>
+      <motion.div variants={slideUp} initial="initial" animate="animate">
+        <PrayerSettingsBar t={t} method={method} setMethod={setMethod} asrJuristic={asrJuristic} setAsrJuristic={setAsrJuristic} />
       </motion.div>
+
+      <Link href="/prayer-times/timetable" className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white text-sm font-medium text-emerald-800 hover:bg-emerald-50">
+        <CalendarDays className="h-4 w-4" aria-hidden />
+        {TOOL_TEXTS[lang].timetable} · {TOOL_TEXTS[lang].ramadan}
+      </Link>
 
       {/* Prayer Cards Grid */}
       {prayerTimes && (

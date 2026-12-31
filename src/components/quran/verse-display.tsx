@@ -2,13 +2,14 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronUp, BookOpen, Loader2, Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { ChevronDown, ChevronUp, BookOpen, Loader2, Play, Pause, Volume2, VolumeX, Bookmark } from "lucide-react";
 import { staggerItem } from "@/lib/animations";
 import type { Verse, QURAN_TEXTS } from "@/lib/quran-config";
 import { HAS_MAUDUDI_FOOTNOTES, TAFSIR_IDS } from "@/lib/quran-config";
 import type { TransLang } from "@/lib/islamic-content";
 import { speechUrl, splitForSpeech, stripHtml } from "@/lib/speech-text";
 import { takeAudioFocus } from "@/lib/audio-focus";
+import { TOOL_TEXTS } from "@/lib/tool-texts";
 import { LinesSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 interface VerseDisplayProps {
@@ -17,6 +18,8 @@ interface VerseDisplayProps {
   t: (typeof QURAN_TEXTS)[keyof typeof QURAN_TEXTS];
   isCurrentlyPlaying?: boolean;
   onPlayVerse?: (verseNumber: number) => void;
+  bookmarked?: boolean;
+  onBookmark?: (verseNumber: number) => void;
 }
 
 function extractFootnoteIds(text: string): string[] {
@@ -85,7 +88,7 @@ function formatPlainText(text: string): string {
 /** Threshold (in chars) above which tafsir content is initially collapsed */
 const TAFSIR_COLLAPSE_THRESHOLD = 600;
 
-export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }: VerseDisplayProps) {
+export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse, bookmarked, onBookmark }: VerseDisplayProps) {
   const [tafsirOpen, setTafsirOpen] = useState(false);
   const [tafsirTexts, setTafsirTexts] = useState<string[]>([]);
   const [tafsirLoading, setTafsirLoading] = useState(false);
@@ -236,10 +239,24 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }
           {verse.verse_number}
         </span>
         <span className="text-[11px] text-gray-500">{verse.verse_key}</span>
+        {bookmarked && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800">{TOOL_TEXTS[lang].marked}</span>}
+        <div className="ms-auto flex items-center gap-1">
+        {onBookmark && (
+          <button
+            type="button"
+            onClick={() => onBookmark(verse.verse_number)}
+            aria-pressed={bookmarked}
+            aria-label={TOOL_TEXTS[lang].markHere}
+            title={TOOL_TEXTS[lang].markHere}
+            className={`rounded-full p-2 transition-colors ${bookmarked ? "bg-amber-100 text-amber-700" : "text-gray-500 hover:bg-emerald-50 hover:text-emerald-700"}`}
+          >
+            <Bookmark className={`h-4 w-4 ${bookmarked ? "fill-current" : ""}`} aria-hidden />
+          </button>
+        )}
         {onPlayVerse && (
           <button
             onClick={() => onPlayVerse(verse.verse_number)}
-            className={`ml-auto rounded-full p-2 transition-all ${
+            className={`rounded-full p-2 transition-all ${
               isCurrentlyPlaying
                 ? "text-emerald-700 bg-emerald-100 shadow-sm"
                 : "text-gray-500 hover:text-emerald-700 hover:bg-emerald-50"
@@ -254,6 +271,7 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse }
             )}
           </button>
         )}
+        </div>
       </div>
 
       {/* Arabic text */}

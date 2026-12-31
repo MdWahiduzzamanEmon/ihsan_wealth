@@ -1,9 +1,13 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { BookOpenText, Search } from "lucide-react";
+import { Bookmark, BookOpenText, Search } from "lucide-react";
 import { useChapters } from "@/hooks/use-quran";
+import { useQuranBookmark } from "@/hooks/use-quran-bookmark";
+import { dailyNumber } from "@/lib/daily-report-texts";
+import { TOOL_TEXTS } from "@/lib/tool-texts";
 import { SurahCard } from "@/components/quran/surah-card";
 import { QURAN_TEXTS } from "@/lib/quran-config";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
@@ -21,6 +25,8 @@ export default function QuranPage() {
   const lang = getLangFromCountry(formData.country) as TransLang;
   const t = QURAN_TEXTS[lang];
   const isRtl = lang === "ar" || lang === "ur";
+  const [bookmark] = useQuranBookmark();
+  const tools = TOOL_TEXTS[lang];
 
   const filteredChapters = useMemo(() => {
     if (!searchQuery.trim()) return chapters;
@@ -54,6 +60,16 @@ export default function QuranPage() {
             </p>
             <p className="text-sm text-gray-500 max-w-lg mx-auto">{t.subtitle}</p>
           </div>
+
+          {bookmark && (
+            <Link href={`/quran/${bookmark.surah}?v=${bookmark.verse}`} className="mx-auto mb-4 flex max-w-md items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 hover:border-amber-400">
+              <Bookmark className="h-5 w-5 shrink-0 fill-current text-amber-700" aria-hidden />
+              <span className="min-w-0">
+                <span className="block text-xs font-medium text-amber-800">{tools.continueReading}</span>
+                <span className="block truncate text-sm font-semibold text-emerald-900">{bookmark.name} · {tools.verse} {dailyNumber(lang)(bookmark.verse)}</span>
+              </span>
+            </Link>
+          )}
 
           {/* Search */}
           <div className="relative max-w-md mx-auto mb-6">

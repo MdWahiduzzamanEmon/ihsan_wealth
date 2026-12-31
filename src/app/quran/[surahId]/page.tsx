@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, BookOpenText, Loader2, Play, Mic2 } from "lucide-react";
 import { useChapters, useVerses } from "@/hooks/use-quran";
 import { useQuranAudio } from "@/hooks/use-quran-audio";
+import { useQuranBookmark } from "@/hooks/use-quran-bookmark";
 import { VerseDisplay } from "@/components/quran/verse-display";
 import { SurahAudioPlayer } from "@/components/quran/surah-audio-player";
 import { QURAN_TEXTS, RECITERS } from "@/lib/quran-config";
@@ -50,12 +51,31 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
     else verseRefs.current.delete(verseNumber);
   }, []);
 
-  // Load further pages until the verse being played is on the screen.
+  const [bookmark, setBookmark] = useQuranBookmark();
+  const marked = bookmark?.surah === surahNum ? bookmark.verse : null;
+  const surahName = chapter?.name_simple ?? `Surah ${surahNum}`;
+  // Pressed again, the mark is taken off.
+  const mark = (verse: number) => setBookmark(verse === marked ? null : { surah: surahNum, verse, name: surahName });
+
+  // Arriving at ?v=25, from "continue reading": the verse to bring into view.
+  const wanted = useRef(0);
+  useEffect(() => {
+    wanted.current = Number(new URLSearchParams(window.location.search).get("v")) || 0;
+  }, []);
+
+  // Load further pages until the verse being played, or looked for, is on the screen.
   const lastLoadedVerse = verses.length > 0 ? verses[verses.length - 1].verse_number : 0;
   useEffect(() => {
     // After a failure only the reader's own "load more" tries again.
-    if (audio.verse && audio.verse >= lastLoadedVerse && hasMore && !loadingMore && !error) loadMore();
+    const needed = (audio.verse !== null && audio.verse >= lastLoadedVerse) || wanted.current > lastLoadedVerse;
+    if (needed && hasMore && !loadingMore && !error) loadMore();
   }, [audio.verse, lastLoadedVerse, hasMore, loadingMore, error, loadMore]);
+
+  useEffect(() => {
+    if (!wanted.current || wanted.current > lastLoadedVerse) return;
+    verseRefs.current.get(wanted.current)?.scrollIntoView({ block: "center" });
+    wanted.current = 0;
+  }, [lastLoadedVerse]);
 
   // Where the user was in this surah, so "Play Surah" goes on from there.
   const [lastVerse, setLastVerse] = useLocalStorage(`quran-last-verse-${surahNum}`, 1);
@@ -169,6 +189,8 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
                     t={t}
                     isCurrentlyPlaying={audio.verse === verse.verse_number && audio.isPlaying}
                     onPlayVerse={audio.playVerse}
+                    bookmarked={marked === verse.verse_number}
+                    onBookmark={mark}
                   />
                 </div>
               ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ZakatReminder } from "@/components/zakat/zakat-reminder";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -86,6 +87,8 @@ export default function HistoryPage() {
   }, [isAuthenticated]);
 
   const years = [...new Set(records.map((r) => r.year))].sort((a, b) => b - a);
+  // The newest year on which zakat was due: its anniversary is the next one.
+  const latestDue = records.filter((r) => r.zakat_amount > 0).sort((a, b) => b.calculated_at.localeCompare(a.calculated_at))[0];
   const filteredRecords = selectedYear
     ? records.filter((r) => r.year === selectedYear)
     : records;
@@ -353,6 +356,8 @@ export default function HistoryPage() {
               </Card>
             </motion.div>
           )}
+
+          {latestDue && <div className="mb-4"><ZakatReminder lang={lang} country={formData.country} paidOn={latestDue.calculated_at} /></div>}
 
           {/* Records */}
           {loading && records.length === 0 ? (

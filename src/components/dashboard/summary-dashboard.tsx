@@ -1,5 +1,6 @@
 "use client";
 
+import { ZakatReminder } from "@/components/zakat/zakat-reminder";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -381,6 +382,8 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
           </Card>
         </motion.div>
       )}
+
+      {result.isAboveNisab && <ZakatReminder lang={lang} country={countryCode} />}
 
       {/* Actions */}
       <motion.div variants={staggerItem} className="flex gap-3 justify-center flex-wrap">
