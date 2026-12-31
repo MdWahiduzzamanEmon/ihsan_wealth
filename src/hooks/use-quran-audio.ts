@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import { useLocalStorage } from "@/hooks/use-local-storage";
-import { DEFAULT_RECITER_ID, RECITERS, TRANSLATION_IDS, type Verse, AUDIO_CDN_BASE } from "@/lib/quran-config";
+import { useLocalStorage, writeStored } from "@/hooks/use-local-storage";
+import { LISTENING_KEY } from "@/hooks/use-quran-bookmark";
+import { SURAHS } from "@/lib/surah-names";
+import { DEFAULT_RECITER_ID, RECITERS, TRANSLATION_IDS, type Verse } from "@/lib/quran-config";
 import { takeAudioFocus } from "@/lib/audio-focus";
 import { speechUrl, splitForSpeech } from "@/lib/speech-text";
+import { isKept, opensWithBismillah, playableUrl, recitationUrls } from "@/lib/quran-offline";
 import type { TransLang } from "@/lib/islamic-content";
 
 /** After this many verses in a row fail to play, the player stops and says so. */
@@ -19,51 +22,28 @@ const DEFAULT_SETTINGS = {
   translation: false,
   repeat: "off" as RepeatMode,
   rate: 1,
+  /** A surah that ends is followed by the next one, to the end of the Quran. */
+  autoNext: true,
 };
 
 /** What the audio element is holding: a verse's recitation, or one piece of its translation. */
 interface Track {
+  surah: number;
   verse: number;
   /** Empty for the recitation. */
   pieces: string[];
   piece: number;
+  /** The Bismillah a surah is begun with, before its first verse. */
+  opening?: boolean;
 }
 
-const recitations = new Map<string, Promise<Map<number, string>>>();
-
-/** Every verse's recitation address for one reciter and surah, asked for once. */
-function recitationUrls(reciterId: number, surahId: number) {
-  const key = `${reciterId}-${surahId}`;
-  let urls = recitations.get(key);
-  if (!urls) {
-    urls = fetch(`/api/quran?path=recitations/${reciterId}/by_chapter/${surahId}&per_page=300`)
-      .then((res) => res.json())
-      .then((data: { audio_files: { verse_key: string; url: string }[] }) =>
-        new Map(
-          data.audio_files.map((file) => [
-            Number(file.verse_key.split(":")[1]),
-            file.url.startsWith("http") ? file.url : `${AUDIO_CDN_BASE}${file.url.replace(/^\/+/, "")}`,
-          ])
-        )
-      );
-    urls.catch(() => recitations.delete(key));
-    recitations.set(key, urls);
-  }
-  return urls;
-}
-
-interface Options {
-  surahId: number;
-  totalVerses: number;
-  /** Verses already on the page; the translation of any other is fetched when needed. */
-  verses: Verse[];
-  lang: TransLang;
-  surahName: string;
-}
-
-export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }: Options) {
+const LAST_SURAH = SURAHS.length;
+const versesIn = (surah: number) => SURAHS[surah - 1]?.[2] ?? 0;
+/** The recitation: any surah, verse by verse, and on into the next. One of these serves the whole site. */
+export function useQuranAudio(lang: TransLang) {
   const [settings, setSettings] = useLocalStorage("quran-player", DEFAULT_SETTINGS);
   const [verse, setVerse] = useState<number | null>(null);
+  const [surah, setSurah] = useState<number | null>(null);
   const [status, setStatusState] = useState<PlayerStatus>("idle");
   const [translating, setTranslating] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -71,14 +51,25 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
   const [duration, setDuration] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  /** The blob address the element holds when it plays a saved copy. */
+  const blob = useRef("");
+  const release = useCallback((next = "") => {
+    if (blob.current) URL.revokeObjectURL(blob.current);
+    blob.current = next.startsWith("blob:") ? next : "";
+  }, []);
   const trackRef = useRef<Track | null>(null);
   const statusRef = useRef<PlayerStatus>("idle");
   /** Each load has a number; an answer for an older one is dropped. */
   const request = useRef(0);
   const wantPlay = useRef(false);
   const failures = useRef(0);
-  const latest = useRef({ settings, verses, lang, surahId, totalVerses });
-  latest.current = { settings, verses, lang, surahId, totalVerses };
+  const latest = useRef({ settings, lang });
+  latest.current = { settings, lang };
+  /** The verses a surah page already has on it; the translation of any other is fetched when needed. */
+  const known = useRef<{ surah: number; verses: Verse[] }>({ surah: 0, verses: [] });
+  const offerVerses = useCallback((surah: number, verses: Verse[]) => {
+    known.current = { surah, verses };
+  }, []);
 
   const setStatus = useCallback((next: PlayerStatus) => {
     statusRef.current = next;
@@ -95,12 +86,14 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
       audio.removeAttribute("src");
       audio.load();
     }
+    release();
     setStatus("idle");
+    setSurah(null);
     setVerse(null);
     setFailed(false);
     setTime(0);
     setDuration(0);
-  }, [setStatus]);
+  }, [setStatus, release]);
 
   const load = useCallback(
     async (track: Track) => {
@@ -109,28 +102,44 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
       const id = ++request.current;
       trackRef.current = track;
       setStatus(wantPlay.current ? "loading" : "paused");
+      setSurah(track.surah);
       setVerse(track.verse);
       setTranslating(track.pieces.length > 0);
       setFailed(false);
       setTime(0);
       setDuration(0);
       audio.pause();
+      writeStored(LISTENING_KEY, { surah: track.surah, verse: track.verse });
 
-      const { settings, lang, surahId, totalVerses } = latest.current;
+      const { settings, lang } = latest.current;
       let url: string | undefined;
       if (track.pieces.length) {
         url = speechUrl(lang, track.pieces[track.piece]);
+      } else if (track.opening) {
+        // The first verse of Al-Fatihah is the Bismillah, in the same reciter's voice.
+        url = (await recitationUrls(settings.reciterId, 1).catch(() => null))?.get(1);
       } else {
-        const urls = await recitationUrls(settings.reciterId, surahId).catch(() => null);
+        const urls = await recitationUrls(settings.reciterId, track.surah).catch(() => null);
         url = urls?.get(track.verse);
         // Warm up the next verse so the gap between verses stays short.
         const next = urls?.get(track.verse + 1);
-        if (next && track.verse < totalVerses) new Audio(next).preload = "auto";
+        if (next) void isKept(next).then((saved) => !saved && (new Audio(next).preload = "auto"));
+        // Near the end, have the next surah's list in hand: with the phone locked there is no time to spare.
+        if (settings.autoNext !== false && track.surah < LAST_SURAH && versesIn(track.surah) - track.verse <= 2) {
+          void recitationUrls(settings.reciterId, track.surah + 1).catch(() => {});
+          void recitationUrls(settings.reciterId, 1).catch(() => {});
+        }
       }
-      if (id !== request.current) return;
+      // A saved copy plays without internet.
+      const src = url && (await playableUrl(url).catch(() => url));
+      if (id !== request.current) {
+        if (src?.startsWith("blob:")) URL.revokeObjectURL(src);
+        return;
+      }
 
       // A missing address fails the same way as one that will not play: through the error event.
-      audio.src = url ?? "data:audio/mpeg;base64,";
+      audio.src = src ?? "data:audio/mpeg;base64,";
+      release(src);
       audio.defaultPlaybackRate = audio.playbackRate = settings.rate;
       if (!wantPlay.current) return;
       takeAudioFocus(audio);
@@ -142,51 +151,69 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
         }
       });
     },
-    [setStatus]
+    [setStatus, release]
   );
 
-  const loadVerse = useCallback((n: number) => load({ verse: n, pieces: [], piece: 0 }), [load]);
+  const loadVerse = useCallback((surah: number, n: number) => load({ surah, verse: n, pieces: [], piece: 0 }), [load]);
+
+  /** Starts a surah at a verse; from the first, with its Bismillah. */
+  const enter = useCallback(
+    (surah: number, n = 1) => load({ surah, verse: n, pieces: [], piece: 0, opening: n === 1 && opensWithBismillah(surah) }),
+    [load]
+  );
 
   /** What follows the track that just ended. */
   const advance = useCallback(async () => {
     const track = trackRef.current;
     if (!track) return;
     failures.current = 0;
-    const { settings, verses, lang, surahId, totalVerses } = latest.current;
+    const { settings, lang } = latest.current;
+    const { surah, verse } = track;
 
+    if (track.opening) return load({ ...track, opening: false });
     if (track.pieces.length && track.piece + 1 < track.pieces.length) {
       return load({ ...track, piece: track.piece + 1 });
     }
-    if (!track.pieces.length && settings.translation) {
+    // The translation is made into speech on the server, so offline it is passed over.
+    if (!track.pieces.length && settings.translation && navigator.onLine) {
       const id = request.current;
-      let text = verses.find((v) => v.verse_number === track.verse)?.translations?.[0]?.text;
+      let text = known.current.surah === surah ? known.current.verses.find((v) => v.verse_number === verse)?.translations?.[0]?.text : undefined;
       if (!text) {
-        text = await fetch(`/api/quran?path=verses/by_key/${surahId}:${track.verse}&translations=${TRANSLATION_IDS[lang]}`)
+        text = await fetch(`/api/quran?path=verses/by_key/${surah}:${verse}&translations=${TRANSLATION_IDS[lang]}`)
           .then((res) => res.json())
           .then((data) => data.verse?.translations?.[0]?.text as string | undefined)
           .catch(() => undefined);
         if (id !== request.current) return;
       }
       const pieces = text ? splitForSpeech([text]) : [];
-      if (pieces.length) return load({ verse: track.verse, pieces, piece: 0 });
+      if (pieces.length) return load({ surah, verse, pieces, piece: 0 });
     }
 
-    if (settings.repeat === "verse") return loadVerse(track.verse);
-    if (track.verse < totalVerses) return loadVerse(track.verse + 1);
-    if (settings.repeat === "surah") return loadVerse(1);
+    if (settings.repeat === "verse") return loadVerse(surah, verse);
+    if (verse < versesIn(surah)) return loadVerse(surah, verse + 1);
+    if (settings.repeat === "surah") return enter(surah);
+    if (settings.autoNext !== false && surah < LAST_SURAH) return enter(surah + 1);
     stop();
-  }, [load, loadVerse, stop]);
+  }, [load, loadVerse, enter, stop]);
 
   const fail = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
+    // A translation that will not play is left out; the recitation goes on.
+    if (track.pieces.length) {
+      trackRef.current = { ...track, piece: track.pieces.length - 1 };
+      return void advance();
+    }
     failures.current++;
-    const { totalVerses } = latest.current;
-    if (failures.current < MAX_FAILURES && track.verse < totalVerses) return void loadVerse(track.verse + 1);
+    if (failures.current < MAX_FAILURES) {
+      // A Bismillah that will not load must not hold up the surah.
+      if (track.opening) return void load({ ...track, opening: false });
+      if (track.verse < versesIn(track.surah)) return void loadVerse(track.surah, track.verse + 1);
+    }
     wantPlay.current = false;
     setFailed(true);
     setStatus("paused");
-  }, [loadVerse, setStatus]);
+  }, [load, loadVerse, setStatus, advance]);
 
   // One audio element for both recitation and translation: they can never overlap, and a phone
   // that allowed it to start once lets it go on to the next track.
@@ -247,17 +274,17 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
 
   /** Starts at a verse and goes on from there. */
   const playFrom = useCallback(
-    (n: number) => {
+    (surah: number, n: number) => {
       wantPlay.current = true;
       failures.current = 0;
-      void loadVerse(Math.min(Math.max(n, 1), latest.current.totalVerses || n));
+      void enter(surah, Math.min(Math.max(n, 1), versesIn(surah) || 1));
     },
-    [loadVerse]
+    [enter]
   );
 
   /** The verse's own button: pause or go on if it is the current one, else play from it. */
   const playVerse = useCallback(
-    (n: number) => (trackRef.current?.verse === n ? toggle() : playFrom(n)),
+    (surah: number, n: number) => (trackRef.current?.surah === surah && trackRef.current.verse === n ? toggle() : playFrom(surah, n)),
     [playFrom, toggle]
   );
 
@@ -265,14 +292,16 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
     (by: number) => {
       const track = trackRef.current;
       if (!track) return;
+      const { surah } = track;
       // Like a music player: "previous" well into a verse starts it again.
-      if (by < 0 && !track.pieces.length && (audioRef.current?.currentTime ?? 0) > 3) return playFrom(track.verse);
+      if (by < 0 && !track.pieces.length && !track.opening && (audioRef.current?.currentTime ?? 0) > 3) return void loadVerse(surah, track.verse);
       const next = track.verse + by;
-      if (next < 1 || next > latest.current.totalVerses) return;
       failures.current = 0;
-      void loadVerse(next);
+      if (next < 1) return;
+      if (next <= versesIn(surah)) return void loadVerse(surah, next);
+      if (surah < LAST_SURAH) void enter(surah + 1);
     },
-    [loadVerse, playFrom]
+    [loadVerse, enter]
   );
   const next = useCallback(() => step(1), [step]);
   const prev = useCallback(() => step(-1), [step]);
@@ -289,9 +318,9 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
       setSettings((s) => ({ ...s, reciterId }));
       latest.current.settings = { ...latest.current.settings, reciterId };
       const track = trackRef.current;
-      if (track && !track.pieces.length) void loadVerse(track.verse);
+      if (track && !track.pieces.length) void load(track);
     },
-    [loadVerse, setSettings]
+    [load, setSettings]
   );
 
   const setRate = useCallback(
@@ -308,6 +337,10 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
     setSettings((s) => ({ ...s, repeat: order[(order.indexOf(s.repeat) + 1) % order.length] }));
   }, [setSettings]);
 
+  const toggleAutoNext = useCallback(() => {
+    setSettings((s) => ({ ...s, autoNext: s.autoNext === false }));
+  }, [setSettings]);
+
   const toggleTranslation = useCallback(() => {
     setSettings((s) => ({ ...s, translation: !s.translation }));
   }, [setSettings]);
@@ -316,9 +349,9 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
 
   // Lock screen and headset controls.
   useEffect(() => {
-    if (!("mediaSession" in navigator) || verse === null) return;
+    if (!("mediaSession" in navigator) || surah === null || verse === null) return;
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: `${surahName} · ${verse}`,
+      title: `${SURAHS[surah - 1][0]} · ${verse}`,
       artist: reciter.name,
       album: "IhsanWealth",
       artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }],
@@ -336,7 +369,7 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
       for (const [action] of actions) navigator.mediaSession.setActionHandler(action, null);
       navigator.mediaSession.metadata = null;
     };
-  }, [verse, surahName, reciter, resume, pause, prev, next, stop, seek]);
+  }, [surah, verse, reciter, resume, pause, prev, next, stop, seek]);
 
   useEffect(() => {
     if ("mediaSession" in navigator) {
@@ -345,6 +378,12 @@ export function useQuranAudio({ surahId, totalVerses, verses, lang, surahName }:
   }, [status]);
 
   return {
+    surah,
+    surahName: surah === null ? "" : SURAHS[surah - 1][0],
+    totalVerses: surah === null ? 0 : versesIn(surah),
+    offerVerses,
+    autoNext: settings.autoNext !== false,
+    toggleAutoNext,
     verse,
     status,
     isPlaying: status === "playing" || status === "loading",

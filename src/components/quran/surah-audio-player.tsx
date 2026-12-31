@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Play, Pause, SkipBack, SkipForward, X, Loader2, Languages, Repeat, Repeat1 } from "lucide-react";
+import { Play, Pause, SkipBack, SkipForward, X, Loader2, Languages, Repeat, Repeat1, ListEnd } from "lucide-react";
 import { RECITERS, PLAYER_TEXTS } from "@/lib/quran-config";
 import { PLAYBACK_RATES, type QuranAudio } from "@/hooks/use-quran-audio";
 import type { TransLang } from "@/lib/islamic-content";
 import { cn } from "@/lib/utils";
 import { useFloatingOffset } from "@/hooks/use-floating-offset";
 
-const PLAYER_HEIGHT = "10.5rem";
+// The whole player on the surah's own page; one row of it everywhere else.
+const PLAYER_HEIGHT = "calc(11rem + env(safe-area-inset-bottom))";
+const SMALL_HEIGHT = "calc(4.5rem + env(safe-area-inset-bottom))";
 
 function formatTime(seconds: number): string {
   if (!seconds || !isFinite(seconds)) return "0:00";
@@ -25,21 +29,23 @@ const SELECT =
 
 interface SurahAudioPlayerProps {
   audio: QuranAudio;
-  surahName: string;
-  totalVerses: number;
   lang: TransLang;
 }
 
-export function SurahAudioPlayer({ audio, surahName, totalVerses, lang }: SurahAudioPlayerProps) {
+export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
   const t = PLAYER_TEXTS[lang] ?? PLAYER_TEXTS.en;
-  const { verse, status, isPlaying, time, duration, repeat, rate, toggle, next, prev, stop } = audio;
+  const { surah, surahName, totalVerses, verse, status, isPlaying, time, duration, repeat, rate, toggle, next, prev, stop } = audio;
+  const pathname = usePathname();
+  const small = pathname !== `/quran/${surah}`;
   const open = verse !== null;
 
-  useFloatingOffset(open, PLAYER_HEIGHT);
+  // The page keeps room under its last line, and other floating things move up.
+  useFloatingOffset(open, small ? SMALL_HEIGHT : PLAYER_HEIGHT, "--quran-bar");
 
   // Keyboard: space plays or pauses, the arrows move by a verse.
   useEffect(() => {
-    if (!open) return;
+    // On other pages the space bar and the arrows belong to the page.
+    if (!open || small) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
       if (e.ctrlKey || e.metaKey || e.altKey || target.closest("input, textarea, select, button, a, summary")) return;
@@ -51,9 +57,44 @@ export function SurahAudioPlayer({ audio, surahName, totalVerses, lang }: SurahA
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, toggle, next, prev]);
+  }, [open, small, toggle, next, prev]);
 
   if (verse === null) return null;
+
+  const playButton = (size: string, icon: string) => (
+    <button
+      type="button"
+      onClick={toggle}
+      className={cn("flex shrink-0 items-center justify-center rounded-full bg-white text-emerald-800 shadow-lg hover:scale-105 active:scale-95 transition-transform focus-visible:outline-2 focus-visible:outline-amber-300", size)}
+      aria-label={isPlaying ? t.pause : t.play}
+    >
+      {status === "loading" ? (
+        <Loader2 className={cn("animate-spin", icon)} aria-hidden />
+      ) : isPlaying ? (
+        <Pause className={cn("fill-current", icon)} aria-hidden />
+      ) : (
+        <Play className={cn("ml-0.5 fill-current", icon)} aria-hidden />
+      )}
+    </button>
+  );
+  const note = audio.failed ? t.failed : audio.translating ? t.translation : audio.reciter.name;
+
+  if (small) {
+    return (
+      <section aria-label={t.player} dir="ltr" className="fixed bottom-0 inset-x-0 z-50 border-t border-emerald-700 bg-emerald-950 shadow-2xl no-print">
+        <div className="mx-auto flex max-w-2xl items-center gap-2 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+          <Link href={`/quran/${surah}?v=${verse}`} className="min-w-0 flex-1 rounded focus-visible:outline-2 focus-visible:outline-amber-300">
+            <span className="block truncate text-sm font-semibold text-white">{surahName} · {t.verse} {verse}/{totalVerses}</span>
+            <span className="block truncate text-xs text-emerald-200" role="status">{note}</span>
+          </Link>
+          {playButton("h-11 w-11", "h-5 w-5")}
+          <button type="button" onClick={stop} className={ICON_BUTTON} aria-label={t.close}>
+            <X className="h-5 w-5" aria-hidden />
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   const repeatLabel = repeat === "verse" ? t.repeatVerse : repeat === "surah" ? t.repeatSurah : t.repeatOff;
 
@@ -77,7 +118,7 @@ export function SurahAudioPlayer({ audio, surahName, totalVerses, lang }: SurahA
               {surahName} · {t.verse} {verse}/{totalVerses}
             </p>
             <p className="truncate text-xs text-emerald-200" role="status">
-              {audio.failed ? t.failed : audio.translating ? t.translation : audio.reciter.name}
+              {note}
             </p>
           </div>
           <button type="button" onClick={stop} className={ICON_BUTTON} aria-label={t.close}>
@@ -115,21 +156,8 @@ export function SurahAudioPlayer({ audio, surahName, totalVerses, lang }: SurahA
           <button type="button" onClick={prev} className={ICON_BUTTON} aria-label={t.previous}>
             <SkipBack className="h-6 w-6 fill-current" aria-hidden />
           </button>
-          <button
-            type="button"
-            onClick={toggle}
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-emerald-800 shadow-lg hover:scale-105 active:scale-95 transition-transform focus-visible:outline-2 focus-visible:outline-amber-300"
-            aria-label={isPlaying ? t.pause : t.play}
-          >
-            {status === "loading" ? (
-              <Loader2 className="h-7 w-7 animate-spin" aria-hidden />
-            ) : isPlaying ? (
-              <Pause className="h-7 w-7 fill-current" aria-hidden />
-            ) : (
-              <Play className="ml-1 h-7 w-7 fill-current" aria-hidden />
-            )}
-          </button>
-          <button type="button" onClick={next} disabled={verse >= totalVerses} className={ICON_BUTTON} aria-label={t.next}>
+          {playButton("h-14 w-14", "h-7 w-7")}
+          <button type="button" onClick={next} disabled={verse >= totalVerses && surah === 114} className={ICON_BUTTON} aria-label={t.next}>
             <SkipForward className="h-6 w-6 fill-current" aria-hidden />
           </button>
           <button
@@ -145,11 +173,21 @@ export function SurahAudioPlayer({ audio, surahName, totalVerses, lang }: SurahA
         </div>
 
         <div className="mt-1 flex items-center justify-between gap-2">
-          <select className={cn(SELECT, "max-w-[65%]")} aria-label={t.reciter} value={audio.reciter.id} onChange={(e) => audio.setReciter(Number(e.target.value))}>
+          <select className={cn(SELECT, "flex-1")} aria-label={t.reciter} value={audio.reciter.id} onChange={(e) => audio.setReciter(Number(e.target.value))}>
             {RECITERS.map((r) => (
               <option key={r.id} value={r.id}>{r.name}</option>
             ))}
           </select>
+          <button
+            type="button"
+            onClick={audio.toggleAutoNext}
+            className={cn(SELECT, "inline-flex shrink-0 items-center gap-1", audio.autoNext && "border-amber-300 text-amber-300")}
+            aria-pressed={audio.autoNext}
+            title={t.autoNext}
+          >
+            <ListEnd className="h-4 w-4" aria-hidden />
+            <span className="sr-only sm:not-sr-only">{t.autoNext}</span>
+          </button>
           <select className={SELECT} aria-label={t.speed} value={rate} onChange={(e) => audio.setRate(Number(e.target.value))}>
             {PLAYBACK_RATES.map((r) => (
               <option key={r} value={r}>{r}×</option>

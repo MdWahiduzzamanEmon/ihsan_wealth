@@ -16,7 +16,8 @@ self.addEventListener("activate", (event) => {
   // Delete all old caches
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      // The saved recitations are kept in a cache of their own, which outlives releases
+      Promise.all(keys.filter((k) => k !== CACHE_NAME && k.startsWith("ihsanwealth-")).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -30,8 +31,14 @@ self.addEventListener("fetch", (event) => {
   // Only handle http/https requests - ignore chrome-extension://, etc.
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
+  // The app is fetching a copy to save for offline, and keeps it itself
+  if (event.request.cache === "no-store") return;
+
   // Sound is left to the browser: a partial answer served from here breaks playing and seeking
   if (event.request.destination === "audio" || event.request.headers.has("range")) return;
+
+  // Recitation files are saved by the app when asked; a copy taken here would double them
+  if (url.hostname === "verses.quran.com") return;
 
   // Never cache Supabase API requests (auth, DB queries, etc.)
   if (url.hostname.includes("supabase")) return;
@@ -50,7 +57,11 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(event.request).then((r) => r || (event.request.mode === "navigate" ? caches.match("/") : undefined) || Response.error())
+          // A saved page answers for any ?query on it
+          caches
+            .match(event.request, event.request.mode === "navigate" ? { ignoreSearch: true, ignoreVary: true } : undefined)
+            .then((r) => r || (event.request.mode === "navigate" ? caches.match("/") : undefined))
+            .then((r) => r || Response.error())
         )
     );
     return;

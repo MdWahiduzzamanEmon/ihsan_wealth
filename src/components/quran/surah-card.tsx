@@ -2,6 +2,8 @@
 
 import { useCallback, useRef } from "react";
 import Link from "next/link";
+import { CircleCheck } from "lucide-react";
+import { OFFLINE_TEXTS } from "@/lib/quran-offline-texts";
 import type { Chapter, QURAN_TEXTS } from "@/lib/quran-config";
 import { prefetchVerses } from "@/hooks/use-quran";
 import type { TransLang } from "@/lib/islamic-content";
@@ -10,9 +12,11 @@ interface SurahCardProps {
   chapter: Chapter;
   t: (typeof QURAN_TEXTS)[keyof typeof QURAN_TEXTS];
   lang: TransLang;
+  /** Its recitation is on the device. */
+  saved?: boolean;
 }
 
-export function SurahCard({ chapter, t, lang }: SurahCardProps) {
+export function SurahCard({ chapter, t, lang, saved }: SurahCardProps) {
   const prefetched = useRef(false);
 
   const handleHover = useCallback(() => {
@@ -53,6 +57,12 @@ export function SurahCard({ chapter, t, lang }: SurahCardProps) {
                 <span className="text-[11px] text-gray-500">
                   {chapter.verses_count} {t.verses}
                 </span>
+                {saved && (
+                  <span className="shrink-0 text-emerald-700" title={OFFLINE_TEXTS[lang].kept}>
+                    <CircleCheck className="h-3.5 w-3.5" aria-hidden />
+                    <span className="sr-only">{OFFLINE_TEXTS[lang].kept}</span>
+                  </span>
+                )}
                 {chapter.translated_name?.name && (
                   <span className="text-[11px] text-gray-500 truncate">
                     · {chapter.translated_name.name}

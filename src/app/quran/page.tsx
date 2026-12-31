@@ -2,12 +2,16 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Bookmark, BookOpenText, Search } from "lucide-react";
+import { Bookmark, BookOpenText, Headphones, Search } from "lucide-react";
 import { useChapters } from "@/hooks/use-quran";
-import { useQuranBookmark } from "@/hooks/use-quran-bookmark";
+import { useQuranBookmark, useQuranListening } from "@/hooks/use-quran-bookmark";
+import { useQuranPlayer } from "@/components/quran/quran-player-provider";
+import { SURAHS } from "@/lib/surah-names";
 import { dailyNumber } from "@/lib/daily-report-texts";
 import { TOOL_TEXTS } from "@/lib/tool-texts";
 import { SurahCard } from "@/components/quran/surah-card";
+import { OfflineLibrary } from "@/components/quran/offline-library";
+import { useQuranOffline } from "@/hooks/use-quran-offline";
 import { QURAN_TEXTS } from "@/lib/quran-config";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { useLocalStorage } from "@/hooks/use-local-storage";
@@ -24,6 +28,9 @@ export default function QuranPage() {
   const t = QURAN_TEXTS[lang];
   const isRtl = lang === "ar" || lang === "ur";
   const [bookmark] = useQuranBookmark();
+  const [listened] = useQuranListening();
+  const player = useQuranPlayer();
+  const { kept } = useQuranOffline(player.reciter.id);
   const tools = TOOL_TEXTS[lang];
 
   const filteredChapters = useMemo(() => {
@@ -69,6 +76,18 @@ export default function QuranPage() {
             </Link>
           )}
 
+          {listened && SURAHS[listened.surah - 1] && player.surah === null && (
+            <button type="button" onClick={() => player.playFrom(listened.surah, listened.verse)} className="mx-auto mb-4 flex w-full max-w-md items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-start hover:border-emerald-400">
+              <Headphones className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden />
+              <span className="min-w-0">
+                <span className="block text-xs font-medium text-emerald-800">{tools.continueListening}</span>
+                <span className="block truncate text-sm font-semibold text-emerald-900">{SURAHS[listened.surah - 1][0]} · {tools.verse} {dailyNumber(lang)(listened.verse)}</span>
+              </span>
+            </button>
+          )}
+
+          <OfflineLibrary lang={lang} />
+
           {/* Search */}
           <div className="relative max-w-md mx-auto mb-6">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
@@ -88,7 +107,7 @@ export default function QuranPage() {
           {!loading && filteredChapters.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {filteredChapters.map((chapter) => (
-                <SurahCard key={chapter.id} chapter={chapter} t={t} lang={lang} />
+                <SurahCard key={chapter.id} chapter={chapter} t={t} lang={lang} saved={kept?.has(chapter.id)} />
               ))}
             </div>
           )}

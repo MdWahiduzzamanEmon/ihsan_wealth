@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import type { Chapter, Verse, VersesResponse } from "@/lib/quran-config";
-import { TRANSLATION_IDS } from "@/lib/quran-config";
+import { versesUrl } from "@/lib/quran-offline";
 import type { TransLang } from "@/lib/islamic-content";
 
 const CHAPTERS_CACHE_KEY = "quran-chapters-v1";
@@ -18,16 +18,8 @@ function getCachedChapters(): Chapter[] {
 
 /** Prefetch verses for a surah (call on hover for instant navigation) */
 export function prefetchVerses(surahId: number, lang: TransLang) {
-  const translationId = TRANSLATION_IDS[lang] || TRANSLATION_IDS.en;
-  const params = new URLSearchParams({
-    path: `verses/by_chapter/${surahId}`,
-    translations: String(translationId),
-    fields: "text_uthmani",
-    per_page: "20",
-    page: "1",
-  });
   // Use the browser cache — just warm it up
-  fetch(`/api/quran?${params}`).catch(() => {});
+  fetch(versesUrl(surahId, lang, 1)).catch(() => {});
 }
 
 export function useChapters() {
@@ -68,8 +60,6 @@ export function useVerses(surahId: number, lang: TransLang, enabled: boolean = t
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  const translationId = TRANSLATION_IDS[lang] || TRANSLATION_IDS.en;
-
   const fetchPage = useCallback(
     async (page: number, append: boolean = false) => {
       if (append) setLoadingMore(true);
@@ -77,15 +67,7 @@ export function useVerses(surahId: number, lang: TransLang, enabled: boolean = t
       setError(null);
 
       try {
-        const params = new URLSearchParams({
-          path: `verses/by_chapter/${surahId}`,
-          translations: String(translationId),
-          fields: "text_uthmani",
-          per_page: "20",
-          page: String(page),
-        });
-
-        const res = await fetch(`/api/quran?${params}`);
+        const res = await fetch(versesUrl(surahId, lang, page));
         if (!res.ok) throw new Error("Failed to load verses");
         const data: VersesResponse = await res.json();
 
@@ -104,7 +86,7 @@ export function useVerses(surahId: number, lang: TransLang, enabled: boolean = t
         setLoadingMore(false);
       }
     },
-    [surahId, translationId]
+    [surahId, lang]
   );
 
   useEffect(() => {

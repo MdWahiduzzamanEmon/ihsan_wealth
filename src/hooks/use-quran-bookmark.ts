@@ -12,3 +12,10 @@ export interface QuranBookmark {
 export function useQuranBookmark() {
   return useLocalStorage<QuranBookmark | null>("quran-bookmark", null);
 }
+
+export const LISTENING_KEY = "quran-listening";
+
+/** The verse the recitation was last at. Kept on this device only. */
+export function useQuranListening() {
+  return useLocalStorage<{ surah: number; verse: number } | null>(LISTENING_KEY, null);
+}

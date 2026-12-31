@@ -5,10 +5,11 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, BookOpenText, Loader2, Play, Mic2 } from "lucide-react";
 import { useChapters, useVerses } from "@/hooks/use-quran";
-import { useQuranAudio } from "@/hooks/use-quran-audio";
+import { useRouter } from "next/navigation";
+import { useQuranPlayer } from "@/components/quran/quran-player-provider";
+import { SurahDownload } from "@/components/quran/surah-download";
 import { useQuranBookmark } from "@/hooks/use-quran-bookmark";
 import { VerseDisplay } from "@/components/quran/verse-display";
-import { SurahAudioPlayer } from "@/components/quran/surah-audio-player";
 import { QURAN_TEXTS, RECITERS } from "@/lib/quran-config";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { useLocalStorage } from "@/hooks/use-local-storage";
@@ -35,14 +36,22 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
 
   const showBismillah = surahNum !== 9 && chapter?.bismillah_pre !== false;
 
-  // Audio hook
-  const audio = useQuranAudio({
-    surahId: surahNum,
-    totalVerses: chapter?.verses_count || 0,
-    verses,
-    lang,
-    surahName: chapter?.name_simple ?? "",
-  });
+  // The recitation belongs to the whole site; this page follows it while it is on this surah.
+  const audio = useQuranPlayer();
+  const playingVerse = audio.surah === surahNum ? audio.verse : null;
+  const { offerVerses, playVerse } = audio;
+  useEffect(() => offerVerses(surahNum, verses), [offerVerses, surahNum, verses]);
+  const playHere = useCallback((n: number) => playVerse(surahNum, n), [playVerse, surahNum]);
+
+  // When the recitation goes on into the next surah, so does the page that was following it.
+  const router = useRouter();
+  const following = useRef(false);
+  useEffect(() => {
+    if (audio.surah === surahNum) following.current = true;
+    // Without internet, moving the page would reload it and stop the sound.
+    else if (following.current && audio.surah === surahNum + 1 && navigator.onLine) router.replace(`/quran/${audio.surah}`);
+    else following.current = false;
+  }, [audio.surah, surahNum, router]);
 
   // Auto-scroll to currently playing verse
   const verseRefs = useRef<Map<number, HTMLDivElement>>(new Map());
@@ -67,9 +76,9 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   const lastLoadedVerse = verses.length > 0 ? verses[verses.length - 1].verse_number : 0;
   useEffect(() => {
     // After a failure only the reader's own "load more" tries again.
-    const needed = (audio.verse !== null && audio.verse >= lastLoadedVerse) || wanted.current > lastLoadedVerse;
+    const needed = (playingVerse !== null && playingVerse >= lastLoadedVerse) || wanted.current > lastLoadedVerse;
     if (needed && hasMore && !loadingMore && !error) loadMore();
-  }, [audio.verse, lastLoadedVerse, hasMore, loadingMore, error, loadMore]);
+  }, [playingVerse, lastLoadedVerse, hasMore, loadingMore, error, loadMore]);
 
   useEffect(() => {
     if (!wanted.current || wanted.current > lastLoadedVerse) return;
@@ -82,15 +91,15 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   // Where the user was in this surah, so "Play Surah" goes on from there.
   const [lastVerse, setLastVerse] = useLocalStorage(`quran-last-verse-${surahNum}`, 1);
   useEffect(() => {
-    if (audio.verse) setLastVerse(audio.verse);
-  }, [audio.verse, setLastVerse]);
+    if (playingVerse) setLastVerse(playingVerse);
+  }, [playingVerse, setLastVerse]);
 
-  const onScreen = audio.verse !== null && audio.verse <= lastLoadedVerse;
+  const onScreen = playingVerse !== null && playingVerse <= lastLoadedVerse;
   useEffect(() => {
-    if (!onScreen || audio.verse === null) return;
+    if (!onScreen || playingVerse === null) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    verseRefs.current.get(audio.verse)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
-  }, [audio.verse, onScreen]);
+    verseRefs.current.get(playingVerse)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  }, [playingVerse, onScreen]);
 
   return (
     <div
@@ -100,7 +109,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
       <Header countryCode={formData.country} />
 
       <main className="flex-1">
-        <div className="mx-auto max-w-3xl px-4 py-6 pb-52">
+        <div className="mx-auto max-w-3xl px-4 py-6">
           {/* Back link */}
           <Link
             href="/quran"
@@ -133,7 +142,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
               {/* Play Surah + Reciter */}
               <div className="flex items-center justify-center gap-2 mt-4">
                 <button
-                  onClick={() => audio.playFrom(audio.verse ?? (lastVerse < chapter.verses_count ? lastVerse : 1))}
+                  onClick={() => audio.playFrom(surahNum, playingVerse ?? (lastVerse < chapter.verses_count ? lastVerse : 1))}
                   className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-700 px-4 py-2 text-white text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-emerald-800 transition-all active:scale-95"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
@@ -153,6 +162,7 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
                   </select>
                 </label>
               </div>
+              <SurahDownload reciterId={audio.reciter.id} surah={surahNum} lang={lang} />
             </div>
           ) : (
             <h1 className="text-xl font-bold text-emerald-900 text-center mb-6">
@@ -189,8 +199,8 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
                     verse={verse}
                     lang={lang}
                     t={t}
-                    isCurrentlyPlaying={audio.verse === verse.verse_number && audio.isPlaying}
-                    onPlayVerse={audio.playVerse}
+                    isCurrentlyPlaying={playingVerse === verse.verse_number && audio.isPlaying}
+                    onPlayVerse={playHere}
                     bookmarked={marked === verse.verse_number}
                     onBookmark={mark}
                   />
@@ -228,10 +238,6 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
 
       <Footer countryCode={formData.country} />
 
-      {/* Audio Player */}
-      {chapter && (
-        <SurahAudioPlayer audio={audio} surahName={chapter.name_simple} totalVerses={chapter.verses_count} lang={lang} />
-      )}
     </div>
   );
 }

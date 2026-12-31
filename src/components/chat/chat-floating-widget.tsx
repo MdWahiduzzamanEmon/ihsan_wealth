@@ -95,7 +95,7 @@ export function ChatFloatingWidget() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-[calc(11rem+var(--player-offset,0px))] right-6 z-[99] no-print flex h-10 w-10 items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:shadow-lg hover:border-emerald-300 transition-all"
+            className="fixed bottom-[calc(11rem+var(--player-offset,0px)+var(--quran-bar,0px))] right-6 z-[99] no-print flex h-10 w-10 items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:shadow-lg hover:border-emerald-300 transition-all"
             aria-label="Scroll to top"
           >
             <ArrowUp className="h-4 w-4 text-gray-600" />
@@ -111,7 +111,7 @@ export function ChatFloatingWidget() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             onClick={() => setOpen(true)}
-            className="fixed bottom-[calc(6rem+var(--player-offset,0px))] right-6 z-[100] group no-print"
+            className="fixed bottom-[calc(6rem+var(--player-offset,0px)+var(--quran-bar,0px))] right-6 z-[100] group no-print"
             aria-label="Open IhsanAI Chat"
           >
             {/* Pulse ring */}

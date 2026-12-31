@@ -4,6 +4,7 @@ import { HtmlLang } from "@/components/layout/html-lang";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { ServiceWorkerRegister } from "@/components/providers/sw-register";
 import { ChatFloatingWidget } from "@/components/chat/chat-floating-widget";
+import { QuranPlayerProvider } from "@/components/quran/quran-player-provider";
 import { FloatingIslamicDecor } from "@/components/ui/floating-islamic-decor";
 import "./globals.css";
 import { SITE_URL } from "@/lib/constants";
@@ -149,8 +150,10 @@ export default function RootLayout({
         <AuthProvider>
           <HtmlLang />
           <FloatingIslamicDecor />
-          {children}
-          <ChatFloatingWidget />
+          <QuranPlayerProvider>
+            {children}
+            <ChatFloatingWidget />
+          </QuranPlayerProvider>
         </AuthProvider>
         <ServiceWorkerRegister />
       </body>

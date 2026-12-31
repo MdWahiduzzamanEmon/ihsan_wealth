@@ -35,7 +35,7 @@ export function RecitalBar({ recital, total, name, listening, lang, voice, onVoi
   const t = TEXTS[lang];
   const { playing, index, times } = recital;
   return (
-    <div role="group" aria-label={t.playAll} className="sticky bottom-3 z-30 mx-auto mt-4 max-w-md rounded-2xl border border-emerald-200 bg-white/95 p-3 shadow-lg backdrop-blur">
+    <div role="group" aria-label={t.playAll} className="sticky bottom-[calc(0.75rem+var(--quran-bar,0px))] z-30 mx-auto mt-4 max-w-md rounded-2xl border border-emerald-200 bg-white/95 p-3 shadow-lg backdrop-blur">
       <div className="flex items-baseline justify-between gap-2 px-1">
         <span className="text-xs font-semibold text-emerald-800 tabular-nums">{index + 1} / {total}</span>
         <span className="font-arabic text-lg text-gray-900" dir="rtl" lang="ar">{name}</span>
