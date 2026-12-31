@@ -4,7 +4,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
   welcomeBack: string;
   signInSubtitle: string;
   signIn: string;
-  enterCredentials: string;
   email: string;
   password: string;
   signingIn: string;
@@ -18,7 +17,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
     welcomeBack: "Welcome Back",
     signInSubtitle: "Sign in to access your Zakat history",
     signIn: "Sign In",
-    enterCredentials: "Enter your email and password",
     email: "Email",
     password: "Password",
     signingIn: "Signing in...",
@@ -32,7 +30,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
     welcomeBack: "স্বাগতম",
     signInSubtitle: "আপনার যাকাত ইতিহাস দেখতে সাইন ইন করুন",
     signIn: "সাইন ইন",
-    enterCredentials: "আপনার ইমেইল এবং পাসওয়ার্ড দিন",
     email: "ইমেইল",
     password: "পাসওয়ার্ড",
     signingIn: "সাইন ইন হচ্ছে...",
@@ -46,7 +43,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
     welcomeBack: "خوش آمدید",
     signInSubtitle: "اپنی زکاۃ کی تاریخ دیکھنے کے لیے سائن ان کریں",
     signIn: "سائن ان",
-    enterCredentials: "اپنا ای میل اور پاسورڈ درج کریں",
     email: "ای میل",
     password: "پاسورڈ",
     signingIn: "سائن ان ہو رہا ہے...",
@@ -60,7 +56,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
     welcomeBack: "مرحباً بعودتك",
     signInSubtitle: "سجّل الدخول للوصول إلى سجل زكاتك",
     signIn: "تسجيل الدخول",
-    enterCredentials: "أدخل بريدك الإلكتروني وكلمة المرور",
     email: "البريد الإلكتروني",
     password: "كلمة المرور",
     signingIn: "جارٍ تسجيل الدخول...",
@@ -74,7 +69,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
     welcomeBack: "Tekrar Hoş Geldiniz",
     signInSubtitle: "Zekât geçmişinize erişmek için giriş yapın",
     signIn: "Giriş Yap",
-    enterCredentials: "E-posta ve şifrenizi girin",
     email: "E-posta",
     password: "Şifre",
     signingIn: "Giriş yapılıyor...",
@@ -88,7 +82,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
     welcomeBack: "Selamat Kembali",
     signInSubtitle: "Log masuk untuk mengakses sejarah zakat anda",
     signIn: "Log Masuk",
-    enterCredentials: "Masukkan e-mel dan kata laluan anda",
     email: "E-mel",
     password: "Kata Laluan",
     signingIn: "Sedang log masuk...",
@@ -102,7 +95,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
     welcomeBack: "Selamat Datang Kembali",
     signInSubtitle: "Masuk untuk mengakses riwayat zakat Anda",
     signIn: "Masuk",
-    enterCredentials: "Masukkan email dan kata sandi Anda",
     email: "Email",
     password: "Kata Sandi",
     signingIn: "Sedang masuk...",
@@ -117,8 +109,6 @@ export const LOGIN_PAGE_TEXTS: Record<TransLang, {
 export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   createAccount: string;
   saveCalculations: string;
-  register: string;
-  registerDescription: string;
   creatingAccount: string;
   name: string;
   email: string;
@@ -136,8 +126,6 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   en: {
     createAccount: "Create Account",
     saveCalculations: "Save your Zakat calculations across years",
-    register: "Register",
-    registerDescription: "Create a free account to track your Zakat history",
     creatingAccount: "Creating account...",
     name: "Name",
     email: "Email",
@@ -155,8 +143,6 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   bn: {
     createAccount: "অ্যাকাউন্ট তৈরি করুন",
     saveCalculations: "বছরের পর বছর আপনার যাকাত হিসাব সংরক্ষণ করুন",
-    register: "নিবন্ধন",
-    registerDescription: "আপনার যাকাত ইতিহাস ট্র্যাক করতে বিনামূল্যে অ্যাকাউন্ট তৈরি করুন",
     creatingAccount: "অ্যাকাউন্ট তৈরি হচ্ছে...",
     name: "নাম",
     email: "ইমেইল",
@@ -174,8 +160,6 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   ur: {
     createAccount: "اکاؤنٹ بنائیں",
     saveCalculations: "سالوں میں اپنی زکاۃ کی حساب کتاب محفوظ کریں",
-    register: "رجسٹر",
-    registerDescription: "اپنی زکاۃ کی تاریخ ٹریک کرنے کے لیے مفت اکاؤنٹ بنائیں",
     creatingAccount: "اکاؤنٹ بنایا جا رہا ہے...",
     name: "نام",
     email: "ای میل",
@@ -193,8 +177,6 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   ar: {
     createAccount: "إنشاء حساب",
     saveCalculations: "احفظ حسابات زكاتك عبر السنوات",
-    register: "التسجيل",
-    registerDescription: "أنشئ حساباً مجانياً لتتبع سجل زكاتك",
     creatingAccount: "جارٍ إنشاء الحساب...",
     name: "الاسم",
     email: "البريد الإلكتروني",
@@ -212,8 +194,6 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   tr: {
     createAccount: "Hesap Oluştur",
     saveCalculations: "Zekât hesaplamalarınızı yıllar boyunca kaydedin",
-    register: "Kayıt Ol",
-    registerDescription: "Zekât geçmişinizi takip etmek için ücretsiz hesap oluşturun",
     creatingAccount: "Hesap oluşturuluyor...",
     name: "Ad",
     email: "E-posta",
@@ -231,8 +211,6 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   ms: {
     createAccount: "Buat Akaun",
     saveCalculations: "Simpan pengiraan zakat anda merentasi tahun",
-    register: "Daftar",
-    registerDescription: "Buat akaun percuma untuk menjejaki sejarah zakat anda",
     creatingAccount: "Membuat akaun...",
     name: "Nama",
     email: "E-mel",
@@ -250,8 +228,6 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   id: {
     createAccount: "Buat Akun",
     saveCalculations: "Simpan perhitungan zakat Anda selama bertahun-tahun",
-    register: "Daftar",
-    registerDescription: "Buat akun gratis untuk melacak riwayat zakat Anda",
     creatingAccount: "Membuat akun...",
     name: "Nama",
     email: "Email",
@@ -268,12 +244,50 @@ export const REGISTER_PAGE_TEXTS: Record<TransLang, {
   },
 };
 
-export const GOOGLE_TEXTS: Record<TransLang, { button: string; or: string }> = {
-  en: { button: "Continue with Google", or: "or" },
-  bn: { button: "Google দিয়ে চালিয়ে যান", or: "অথবা" },
-  ur: { button: "Google کے ساتھ جاری رکھیں", or: "یا" },
-  ar: { button: "المتابعة باستخدام Google", or: "أو" },
-  tr: { button: "Google ile devam et", or: "veya" },
-  ms: { button: "Teruskan dengan Google", or: "atau" },
-  id: { button: "Lanjutkan dengan Google", or: "atau" },
+export const GOOGLE_TEXTS: Record<TransLang, { button: string; or: string; signedIn: string }> = {
+  en: { button: "Continue with Google", or: "or", signedIn: "Signed in with Google" },
+  bn: { button: "Google দিয়ে চালিয়ে যান", or: "অথবা", signedIn: "Google দিয়ে সাইন ইন করা" },
+  ur: { button: "Google کے ساتھ جاری رکھیں", or: "یا", signedIn: "Google سے سائن ان" },
+  ar: { button: "المتابعة باستخدام Google", or: "أو", signedIn: "تم الدخول عبر Google" },
+  tr: { button: "Google ile devam et", or: "veya", signedIn: "Google ile giriş yapıldı" },
+  ms: { button: "Teruskan dengan Google", or: "atau", signedIn: "Log masuk dengan Google" },
+  id: { button: "Lanjutkan dengan Google", or: "atau", signedIn: "Masuk dengan Google" },
 };
+
+export const AUTH_UI_TEXTS: Record<TransLang, {
+  headline: string;
+  features: [string, string, string, string];
+  backHome: string;
+  privacy: string;
+  terms: string;
+  showPassword: string;
+  hidePassword: string;
+}> = {
+  en: { headline: "Your zakat and worship, kept in one place.", features: ["Zakat history, year after year", "Daily salat tracker", "A record of your sadaqah", "Tasbih and favourites on every device"], backHome: "Back to home", privacy: "Privacy policy", terms: "Usage rights", showPassword: "Show password", hidePassword: "Hide password" },
+  bn: { headline: "আপনার যাকাত আর ইবাদতের হিসাব, এক জায়গায়।", features: ["বছরের পর বছর যাকাতের ইতিহাস", "প্রতিদিনের সালাত ট্র্যাকার", "আপনার সদকার হিসাব", "তাসবিহ আর পছন্দের দু'আ সব ডিভাইসে"], backHome: "হোমে ফিরুন", privacy: "প্রাইভেসি নীতি", terms: "ব্যবহারের শর্ত", showPassword: "পাসওয়ার্ড দেখুন", hidePassword: "পাসওয়ার্ড লুকান" },
+  ur: { headline: "آپ کی زکاۃ اور عبادت کا حساب، ایک ہی جگہ۔", features: ["سال بہ سال زکاۃ کی تاریخ", "روزانہ نماز ٹریکر", "آپ کے صدقے کا ریکارڈ", "تسبیح اور پسندیدہ دعائیں ہر ڈیوائس پر"], backHome: "ہوم پر واپس", privacy: "رازداری کی پالیسی", terms: "استعمال کے حقوق", showPassword: "پاسورڈ دکھائیں", hidePassword: "پاسورڈ چھپائیں" },
+  ar: { headline: "زكاتك وعبادتك محفوظة في مكان واحد.", features: ["سجل الزكاة عامًا بعد عام", "متابعة الصلوات اليومية", "سجل صدقاتك", "التسبيح والمفضلة على كل أجهزتك"], backHome: "العودة للرئيسية", privacy: "سياسة الخصوصية", terms: "حقوق الاستخدام", showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور" },
+  tr: { headline: "Zekâtınız ve ibadetleriniz tek bir yerde.", features: ["Yıllar boyunca zekât geçmişi", "Günlük namaz takibi", "Sadaka kaydınız", "Tesbih ve favoriler tüm cihazlarınızda"], backHome: "Ana sayfaya dön", privacy: "Gizlilik politikası", terms: "Kullanım hakları", showPassword: "Şifreyi göster", hidePassword: "Şifreyi gizle" },
+  ms: { headline: "Zakat dan ibadah anda, disimpan di satu tempat.", features: ["Sejarah zakat dari tahun ke tahun", "Penjejak solat harian", "Rekod sedekah anda", "Tasbih dan kegemaran pada setiap peranti"], backHome: "Kembali ke laman utama", privacy: "Dasar privasi", terms: "Hak penggunaan", showPassword: "Tunjukkan kata laluan", hidePassword: "Sembunyikan kata laluan" },
+  id: { headline: "Zakat dan ibadah Anda, tersimpan di satu tempat.", features: ["Riwayat zakat dari tahun ke tahun", "Pelacak salat harian", "Catatan sedekah Anda", "Tasbih dan favorit di semua perangkat"], backHome: "Kembali ke beranda", privacy: "Kebijakan privasi", terms: "Hak penggunaan", showPassword: "Tampilkan kata sandi", hidePassword: "Sembunyikan kata sandi" },
+};
+
+/** What the sign-in service can answer, in the reader's language. */
+const AUTH_ERRORS: Record<TransLang, { credentials: string; exists: string; unconfirmed: string; tooMany: string; failed: string }> = {
+  en: { credentials: "The email or password is not right.", exists: "There is already an account with this email. Sign in instead.", unconfirmed: "Confirm your email first, then sign in.", tooMany: "Too many tries. Wait a minute and try again.", failed: "Sign-in did not work. Please try again." },
+  bn: { credentials: "ইমেইল বা পাসওয়ার্ড ঠিক নেই।", exists: "এই ইমেইলে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।", unconfirmed: "আগে ইমেইল যাচাই করুন, তারপর সাইন ইন করুন।", tooMany: "অনেকবার চেষ্টা হয়েছে। এক মিনিট পরে আবার করুন।", failed: "সাইন ইন হলো না। আবার চেষ্টা করুন।" },
+  ur: { credentials: "ای میل یا پاسورڈ درست نہیں۔", exists: "اس ای میل پر اکاؤنٹ پہلے سے ہے۔ سائن ان کریں۔", unconfirmed: "پہلے اپنا ای میل تصدیق کریں، پھر سائن ان کریں۔", tooMany: "بہت زیادہ کوششیں۔ ایک منٹ بعد دوبارہ کریں۔", failed: "سائن ان نہیں ہوا۔ دوبارہ کوشش کریں۔" },
+  ar: { credentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة.", exists: "يوجد حساب بهذا البريد. سجّل الدخول.", unconfirmed: "أكّد بريدك الإلكتروني أولًا ثم سجّل الدخول.", tooMany: "محاولات كثيرة. انتظر دقيقة ثم حاول مجددًا.", failed: "تعذّر تسجيل الدخول. حاول مرة أخرى." },
+  tr: { credentials: "E-posta veya şifre hatalı.", exists: "Bu e-postayla zaten bir hesap var. Giriş yapın.", unconfirmed: "Önce e-postanızı doğrulayın, sonra giriş yapın.", tooMany: "Çok fazla deneme. Bir dakika sonra tekrar deneyin.", failed: "Giriş yapılamadı. Lütfen tekrar deneyin." },
+  ms: { credentials: "E-mel atau kata laluan tidak betul.", exists: "Akaun dengan e-mel ini sudah ada. Sila log masuk.", unconfirmed: "Sahkan e-mel anda dahulu, kemudian log masuk.", tooMany: "Terlalu banyak percubaan. Tunggu seminit dan cuba lagi.", failed: "Log masuk tidak berjaya. Sila cuba lagi." },
+  id: { credentials: "Email atau kata sandi salah.", exists: "Akun dengan email ini sudah ada. Silakan masuk.", unconfirmed: "Konfirmasi email Anda dulu, lalu masuk.", tooMany: "Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi.", failed: "Gagal masuk. Silakan coba lagi." },
+};
+
+export function authErrorText(message: string, lang: TransLang) {
+  const t = AUTH_ERRORS[lang];
+  if (/invalid login credentials/i.test(message)) return t.credentials;
+  if (/already registered/i.test(message)) return t.exists;
+  if (/not confirmed/i.test(message)) return t.unconfirmed;
+  if (/rate limit|security purposes|too many/i.test(message)) return t.tooMany;
+  return t.failed;
+}

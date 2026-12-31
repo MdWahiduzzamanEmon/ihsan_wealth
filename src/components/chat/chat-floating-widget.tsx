@@ -74,7 +74,8 @@ export function ChatFloatingWidget() {
   const { prices: metalPrices } = useMetalPrices(currency);
 
   // Hide floating widget on the dedicated assistant page
-  if (pathname === "/assistant") return null;
+  // Not on the assistant's own page, and not over the sign-in forms.
+  if (pathname === "/assistant" || pathname.startsWith("/auth/")) return null;
 
   return (
     <>

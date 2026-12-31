@@ -1,134 +1,83 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { LogIn, Loader2, Mail } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { fadeIn } from "@/lib/animations";
-import { LogIn, Loader2, Mail, Lock } from "lucide-react";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, ZakatFormData } from "@/types/zakat";
 import { getLangFromCountry } from "@/lib/islamic-content";
-import { LOGIN_PAGE_TEXTS } from "@/lib/auth-texts";
+import { AUTH_UI_TEXTS, authErrorText, LOGIN_PAGE_TEXTS } from "@/lib/auth-texts";
+import { AuthShell } from "@/components/auth/auth-shell";
+import { AuthError, AuthField, PasswordField } from "@/components/auth/auth-fields";
 import { GoogleSignIn } from "@/components/auth/google-sign-in";
+
+const noChanges = () => () => {};
+const readAddress = () => window.location.search + window.location.hash;
+const serverAddress = () => "";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const { signIn } = useAuth();
+  /** Once the form has been used, what Google sent the visitor back with is old news. */
+  const [tried, setTried] = useState(false);
+  const address = useSyncExternalStore(noChanges, readAddress, serverAddress);
+  const { signIn, user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const lang = getLangFromCountry(formData.country);
   const t = LOGIN_PAGE_TEXTS[lang];
 
+  // Anyone signed in, just now or already, has nothing to do here.
+  useEffect(() => {
+    if (user) router.replace("/");
+  }, [user, router]);
+
+  const answer = new URLSearchParams(tried ? "" : address.replace("#", "&"));
+  // An error from Google, or a code that left nobody signed in once the session settled.
+  const refused = answer.has("error_description") || (answer.has("code") && !authLoading && !user);
+  const returning = answer.has("code") && !refused;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setTried(true);
     setLoading(true);
 
     const { error } = await signIn(email, password);
     if (error) {
-      setError(error);
+      setError(authErrorText(error, lang));
       setLoading(false);
-    } else {
-      router.push("/");
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20 px-4">
-      <motion.div
-        className="w-full max-w-md"
-        variants={fadeIn}
-        initial="initial"
-        animate="animate"
-      >
-        <div className="text-center mb-8">
-          <p className="font-arabic text-2xl text-emerald-600/60 mb-2">بِسْمِ اللَّهِ</p>
-          <h1 className="text-3xl font-bold text-emerald-800">{t.welcomeBack}</h1>
-          <p className="text-muted-foreground mt-1">{t.signInSubtitle}</p>
-        </div>
+    <AuthShell lang={lang} title={t.welcomeBack} subtitle={t.signInSubtitle}>
+      <GoogleSignIn lang={lang} busy={returning} />
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <LogIn className="h-5 w-5 text-emerald-600" />
-              {t.signIn}
-            </CardTitle>
-            <CardDescription>{t.enterCredentials}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="email">{t.email}</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder={t.emailPlaceholder}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="pl-10"
-                    required
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">{t.password}</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="password"
-                    type="password"
-                    placeholder={t.passwordPlaceholder}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="pl-10"
-                    required
-                    minLength={6}
-                  />
-                </div>
-              </div>
+      <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+        <AuthField id="email" label={t.email} icon={Mail} type="email" autoComplete="email" placeholder={t.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <PasswordField id="password" label={t.password} showLabel={AUTH_UI_TEXTS[lang].showPassword} hideLabel={AUTH_UI_TEXTS[lang].hidePassword} autoComplete="current-password" placeholder={t.passwordPlaceholder} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
 
-              {error && (
-                <p className="text-sm text-red-600 bg-red-50 p-2 rounded">{error}</p>
-              )}
+        <AuthError>{error || (refused ? authErrorText("", lang) : "")}</AuthError>
 
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-emerald-600 hover:bg-emerald-700 gap-2"
-              >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />}
-                {loading ? t.signingIn : t.signIn}
-              </Button>
-            </form>
+        <Button type="submit" disabled={loading} className="h-11 w-full gap-2 bg-emerald-700 text-sm font-semibold hover:bg-emerald-800">
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <LogIn className="h-4 w-4 rtl:rotate-180" aria-hidden />}
+          {loading ? t.signingIn : t.signIn}
+        </Button>
+      </form>
 
-            <GoogleSignIn lang={lang} />
-
-            <div className="mt-4 text-center text-sm text-muted-foreground">
-              {t.noAccount}{" "}
-              <Link href="/auth/register" className="text-emerald-600 hover:underline font-medium">
-                {t.createOne}
-              </Link>
-            </div>
-
-            <div className="mt-3 text-center">
-              <Link href="/" className="text-xs text-muted-foreground hover:text-emerald-600">
-                {t.continueWithout}
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    </div>
+      <p className="mt-6 text-center text-sm text-gray-600">
+        {t.noAccount}{" "}
+        <Link href="/auth/register" className="font-semibold text-emerald-700 underline-offset-4 hover:underline">{t.createOne}</Link>
+      </p>
+      <p className="mt-2 text-center">
+        <Link href="/" className="inline-flex min-h-8 items-center text-xs text-gray-600 hover:text-emerald-800 hover:underline">{t.continueWithout}</Link>
+      </p>
+    </AuthShell>
   );
 }

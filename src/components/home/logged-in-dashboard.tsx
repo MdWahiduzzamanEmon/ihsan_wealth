@@ -10,6 +10,7 @@ import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { gregorianToHijri, getHijriMonthName, getHijriAdjustment } from "@/lib/hijri-utils";
 import { fadeIn, staggerContainer, staggerItem } from "@/lib/animations";
 import type { TransLang } from "@/lib/islamic-content";
+import { userProfile } from "@/lib/user-profile";
 
 const DASH_TEXTS: Record<TransLang, {
   greeting: string;
@@ -109,7 +110,7 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
   const t = DASH_TEXTS[lang];
   const hijri = gregorianToHijri(new Date(), getHijriAdjustment(countryCode));
   const hijriMonth = getHijriMonthName(hijri.month);
-  const displayName = user?.user_metadata?.name || user?.email?.split("@")[0] || "";
+  const displayName = userProfile(user).name;
   const hasFormData = formData.country !== DEFAULT_FORM_DATA.country || formData.cashOnHand > 0;
 
   const { stats } = tracker;

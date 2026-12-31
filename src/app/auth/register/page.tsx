@@ -3,18 +3,15 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { UserPlus, Loader2, Mail, User } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { fadeIn } from "@/lib/animations";
-import { UserPlus, Loader2, Mail, Lock, User } from "lucide-react";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, ZakatFormData } from "@/types/zakat";
 import { getLangFromCountry } from "@/lib/islamic-content";
-import { REGISTER_PAGE_TEXTS } from "@/lib/auth-texts";
+import { AUTH_UI_TEXTS, authErrorText, REGISTER_PAGE_TEXTS } from "@/lib/auth-texts";
+import { AuthShell } from "@/components/auth/auth-shell";
+import { AuthError, AuthField, PasswordField } from "@/components/auth/auth-fields";
 import { GoogleSignIn } from "@/components/auth/google-sign-in";
 
 export default function RegisterPage() {
@@ -37,7 +34,7 @@ export default function RegisterPage() {
 
     const { error, confirmed } = await signUp(email, password, name);
     if (error) {
-      setError(error);
+      setError(authErrorText(error, lang));
       setLoading(false);
     } else if (confirmed) {
       // Email confirmation disabled — user is auto-logged in
@@ -51,123 +48,39 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20 px-4">
-        <motion.div className="w-full max-w-md text-center" variants={fadeIn} initial="initial" animate="animate">
-          <Card>
-            <CardContent className="pt-8 pb-8 space-y-4">
-              <div className="h-16 w-16 mx-auto rounded-full bg-emerald-100 flex items-center justify-center">
-                <Mail className="h-8 w-8 text-emerald-600" />
-              </div>
-              <h2 className="text-xl font-bold text-emerald-800">{t.checkEmail}</h2>
-              <p className="text-sm text-muted-foreground">
-                {t.confirmationSent} <strong>{email}</strong>.
-                {" "}{t.verifyEmail}
-              </p>
-              <Link href="/auth/login">
-                <Button className="bg-emerald-600 hover:bg-emerald-700">{t.goToLogin}</Button>
-              </Link>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
+      <AuthShell lang={lang} title={t.checkEmail} subtitle={t.verifyEmail}>
+        <div role="status" className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-6 text-center">
+          <Mail className="mx-auto h-10 w-10 text-emerald-700" aria-hidden />
+          <p className="mt-3 text-sm text-gray-700">
+            {t.confirmationSent} <strong className="break-all">{email}</strong>
+          </p>
+          <Button nativeButton={false} render={<Link href="/auth/login" />} className="mt-5 h-11 w-full bg-emerald-700 hover:bg-emerald-800">{t.goToLogin}</Button>
+        </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20 px-4">
-      <motion.div
-        className="w-full max-w-md"
-        variants={fadeIn}
-        initial="initial"
-        animate="animate"
-      >
-        <div className="text-center mb-8">
-          <p className="font-arabic text-2xl text-emerald-600/60 mb-2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
-          <h1 className="text-3xl font-bold text-emerald-800">{t.createAccount}</h1>
-          <p className="text-muted-foreground mt-1">{t.saveCalculations}</p>
-        </div>
+    <AuthShell lang={lang} title={t.createAccount} subtitle={t.saveCalculations}>
+      <GoogleSignIn lang={lang} />
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <UserPlus className="h-5 w-5 text-emerald-600" />
-              {t.register}
-            </CardTitle>
-            <CardDescription>{t.registerDescription}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="name">{t.name}</Label>
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="name"
-                    type="text"
-                    placeholder={t.namePlaceholder}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="pl-10"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">{t.email}</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder={t.emailPlaceholder}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="pl-10"
-                    required
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">{t.password}</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="password"
-                    type="password"
-                    placeholder={t.passwordPlaceholder}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="pl-10"
-                    required
-                    minLength={6}
-                  />
-                </div>
-              </div>
+      <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+        <AuthField id="name" label={t.name} icon={User} type="text" autoComplete="name" placeholder={t.namePlaceholder} value={name} onChange={(e) => setName(e.target.value)} />
+        <AuthField id="email" label={t.email} icon={Mail} type="email" autoComplete="email" placeholder={t.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <PasswordField id="password" label={t.password} showLabel={AUTH_UI_TEXTS[lang].showPassword} hideLabel={AUTH_UI_TEXTS[lang].hidePassword} autoComplete="new-password" placeholder={t.passwordPlaceholder} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
 
-              {error && (
-                <p className="text-sm text-red-600 bg-red-50 p-2 rounded">{error}</p>
-              )}
+        <AuthError>{error}</AuthError>
 
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-emerald-600 hover:bg-emerald-700 gap-2"
-              >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
-                {loading ? t.creatingAccount : t.createAccount}
-              </Button>
-            </form>
+        <Button type="submit" disabled={loading} className="h-11 w-full gap-2 bg-emerald-700 text-sm font-semibold hover:bg-emerald-800">
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <UserPlus className="h-4 w-4" aria-hidden />}
+          {loading ? t.creatingAccount : t.createAccount}
+        </Button>
+      </form>
 
-            <GoogleSignIn lang={lang} />
-
-            <div className="mt-4 text-center text-sm text-muted-foreground">
-              {t.alreadyHaveAccount}{" "}
-              <Link href="/auth/login" className="text-emerald-600 hover:underline font-medium">
-                {t.signIn}
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    </div>
+      <p className="mt-6 text-center text-sm text-gray-600">
+        {t.alreadyHaveAccount}{" "}
+        <Link href="/auth/login" className="font-semibold text-emerald-700 underline-offset-4 hover:underline">{t.signIn}</Link>
+      </p>
+    </AuthShell>
   );
 }

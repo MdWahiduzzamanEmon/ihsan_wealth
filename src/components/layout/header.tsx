@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/providers/auth-provider";
+import { UserAvatar } from "@/components/auth/user-avatar";
+import { userProfile } from "@/lib/user-profile";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,14 +24,14 @@ import { getLangFromCountry, getLangLabel, type TransLang } from "@/lib/islamic-
 import { COUNTRIES } from "@/lib/constants";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 
-const HEADER_TEXTS: Record<TransLang, { more: string; signIn: string }> = {
-  en: { more: "More", signIn: "Sign In" },
-  bn: { more: "আরও", signIn: "সাইন ইন" },
-  ur: { more: "مزید", signIn: "سائن ان" },
-  ar: { more: "المزيد", signIn: "تسجيل الدخول" },
-  tr: { more: "Daha Fazla", signIn: "Giris Yap" },
-  ms: { more: "Lagi", signIn: "Log Masuk" },
-  id: { more: "Lainnya", signIn: "Masuk" },
+const HEADER_TEXTS: Record<TransLang, { more: string; signIn: string; signOut: string }> = {
+  en: { more: "More", signIn: "Sign In", signOut: "Sign out" },
+  bn: { more: "আরও", signIn: "সাইন ইন", signOut: "সাইন আউট" },
+  ur: { more: "مزید", signIn: "سائن ان", signOut: "سائن آؤٹ" },
+  ar: { more: "المزيد", signIn: "تسجيل الدخول", signOut: "تسجيل الخروج" },
+  tr: { more: "Daha Fazla", signIn: "Giris Yap", signOut: "Çıkış yap" },
+  ms: { more: "Lagi", signIn: "Log Masuk", signOut: "Log keluar" },
+  id: { more: "Lainnya", signIn: "Masuk", signOut: "Keluar" },
 };
 
 interface HeaderProps {
@@ -42,6 +44,7 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
   const lang = getLangFromCountry(countryCode) as TransLang;
   const ht = HEADER_TEXTS[lang];
   const { user, signOut, isAuthenticated } = useAuth();
+  const account = userProfile(user);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -238,18 +241,17 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
 
             {isAuthenticated ? (
               <div className="flex items-center gap-1">
-                <Link href="/profile" onClick={closeMenus}>
+                <Link href="/profile" onClick={closeMenus} aria-label={account.name}>
                   <div className="flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-white/14 px-2 py-1 transition-colors cursor-pointer">
-                    <div className="h-4 w-4 rounded-full bg-emerald-500/60 flex items-center justify-center">
-                      <User className="h-2.5 w-2.5 text-white" />
-                    </div>
+                    <UserAvatar photo={account.photo} size={20} className="h-5 w-5 bg-emerald-500/60" fallback={<User className="h-3 w-3 text-white" aria-hidden />} />
                     <span className="hidden sm:inline text-[11px] text-emerald-200/70 max-w-[70px] truncate">
-                      {user?.user_metadata?.name || user?.email?.split("@")[0]}
+                      {account.name}
                     </span>
                   </div>
                 </Link>
                 <button
                   onClick={signOut}
+                  aria-label={ht.signOut}
                   className="flex items-center justify-center h-7 w-7 rounded-full text-emerald-300/40 hover:text-red-300 hover:bg-red-500/10 transition-colors"
                 >
                   <LogOut className="h-3.5 w-3.5" />

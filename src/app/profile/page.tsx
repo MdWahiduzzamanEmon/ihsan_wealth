@@ -21,6 +21,10 @@ import { formatCurrency } from "@/lib/format";
 import { COUNTRIES } from "@/lib/constants";
 import { getLangFromCountry } from "@/lib/islamic-content";
 import { PROFILE_PAGE_TEXTS } from "@/lib/profile-texts";
+import { GOOGLE_TEXTS } from "@/lib/auth-texts";
+import { userProfile } from "@/lib/user-profile";
+import { UserAvatar } from "@/components/auth/user-avatar";
+import { GoogleMark } from "@/components/auth/google-mark";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import {
   ArrowLeft, LogIn, UserCircle, Calculator,
@@ -142,7 +146,7 @@ export default function ProfilePage() {
     ? new Date(user.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })
     : "";
 
-  const displayName = user?.user_metadata?.name || user?.email?.split("@")[0] || "";
+  const account = userProfile(user);
 
   if (authLoading) {
     return (
@@ -208,9 +212,12 @@ export default function ProfilePage() {
             >
               {/* Avatar */}
               <div className="relative">
-                <div className="h-20 w-20 md:h-24 md:w-24 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-900/30">
-                  <UserCircle className="h-12 w-12 md:h-14 md:w-14 text-white" />
-                </div>
+                <UserAvatar
+                  photo={account.photo}
+                  size={96}
+                  className="h-20 w-20 md:h-24 md:w-24 bg-gradient-to-br from-amber-400 to-amber-600 shadow-lg shadow-amber-900/30"
+                  fallback={<UserCircle className="h-12 w-12 md:h-14 md:w-14 text-white" aria-hidden />}
+                />
                 <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-full bg-emerald-500 border-2 border-emerald-900 flex items-center justify-center">
                   <CheckCircle className="h-3.5 w-3.5 text-white" />
                 </div>
@@ -218,8 +225,14 @@ export default function ProfilePage() {
 
               {/* User Info */}
               <div className="text-center sm:text-left">
-                <h1 className="text-2xl md:text-3xl font-bold text-white">{displayName}</h1>
+                <h1 className="text-2xl md:text-3xl font-bold text-white">{account.name}</h1>
                 <p className="text-emerald-200/80 text-sm mt-1">{user?.email}</p>
+                {account.google && (
+                  <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-gray-700">
+                    <GoogleMark className="h-3.5 w-3.5" />
+                    {GOOGLE_TEXTS[lang].signedIn}
+                  </p>
+                )}
                 {memberSince && (
                   <p className="text-emerald-300/70 text-xs mt-1.5 flex items-center gap-1.5 justify-center sm:justify-start">
                     <Clock className="h-3 w-3" /> {t.memberSince} {memberSince}

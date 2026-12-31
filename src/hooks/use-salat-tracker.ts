@@ -5,6 +5,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { getSalatDateContext } from "@/lib/hijri-utils";
 import { getLocalDateStr } from "@/lib/date-utils";
+import { userProfile } from "@/lib/user-profile";
 
 // ─── Types ───
 
@@ -275,7 +276,7 @@ export function useSalatTracker(countryCode?: string) {
       const jamaahRecords = fardRecords.filter((r) => r.in_jamaah);
       const sunnahRecords = recs.filter((r) => r.prayer_type === "sunnah");
 
-      const displayName = user.user_metadata?.name || user.email?.split("@")[0] || "";
+      const displayName = userProfile(user).name;
 
       await supabase.auth.getSession();
       await supabase.from("salat_streaks").upsert(
