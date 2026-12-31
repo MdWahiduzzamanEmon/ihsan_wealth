@@ -31,6 +31,17 @@ export interface DayEntry {
   updatedAt: string;
 }
 
+/** The longest note a day holds. */
+export const NOTE_MAX = 2000;
+
+/** One day out of two writings of it: the first one's figures stand, the second fills what it lacks, and
+ *  both notes are kept. Null when the notes together are longer than a day can hold. */
+export function combineDays(kept: DayEntry, extra: DayEntry): DayEntry | null {
+  const note = kept.note.includes(extra.note) ? kept.note : [kept.note, extra.note].filter(Boolean).join("\n");
+  if (note.length > NOTE_MAX) return null;
+  return { values: { ...extra.values, ...kept.values }, note, updatedAt: new Date().toISOString() };
+}
+
 export const EMPTY_DAY: DayEntry = { values: {}, note: "", updatedAt: "" };
 
 export type Entries = Record<string, DayEntry>;

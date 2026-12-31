@@ -2,10 +2,10 @@
 
 import { createContext, useContext, useEffect, useState, useCallback, useMemo } from "react";
 import { createClient } from "@/lib/supabase/client";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { isAuthRetryableFetchError, type SupabaseClient } from "@supabase/supabase-js";
 import type { User, Session } from "@supabase/supabase-js";
 import { clearPrivateData } from "@/lib/private-data";
-import { syncDays } from "@/lib/daily-report-sync";
+import { hasGuestData, syncDays } from "@/lib/daily-report-sync";
 import { SignOutFailed } from "@/components/auth/sign-out-failed";
 
 interface AuthContextType {
@@ -21,6 +21,22 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
+/** Who was last signed in here, for when there is no internet to renew the sign-in with. */
+const LAST_USER = "auth-last-user";
+const lastUser = (): User | null => {
+  try {
+    return JSON.parse(localStorage.getItem(LAST_USER) ?? "null");
+  } catch {
+    return null;
+  }
+};
+const rememberUser = (user: User | null) => {
+  try {
+    if (user) localStorage.setItem(LAST_USER, JSON.stringify(user));
+    else localStorage.removeItem(LAST_USER);
+  } catch {}
+};
+
 const samePerson = (a: User | null, b: User | null) => a?.id === b?.id && a?.updated_at === b?.updated_at;
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -31,22 +47,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [signOutFailed, setSignOutFailed] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(({ data: { session }, error }) => {
       setSession(session);
-      setUser(session?.user ?? null);
+      // An expired sign-in cannot be renewed offline; the person is still who they were.
+      setUser(session?.user ?? (error && isAuthRetryableFetchError(error) ? lastUser() : null));
       setLoading(false);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      // The first answer, and whether a missing one is only for lack of internet, is read above.
+      if (event === "INITIAL_SESSION" && !session) return;
       setSession(session);
       // Supabase repeats SIGNED_IN on every return to the tab; a new object would reload every list.
       const next = session?.user ?? null;
+      if (next || event === "SIGNED_OUT") rememberUser(next);
       setUser((previous) => (samePerson(previous, next) ? previous : next));
       setLoading(false);
     });
 
     return () => subscription.unsubscribe();
   }, [supabase]);
+
+  // What was written before signing in moves over at once, not only when its page is next opened.
+  const userId = user?.id;
+  useEffect(() => {
+    if (userId && hasGuestData()) void syncDays(supabase, userId).catch(() => {});
+  }, [userId, supabase]);
 
   const signUp = useCallback(async (email: string, password: string, name?: string) => {
     const { data, error } = await supabase.auth.signUp({

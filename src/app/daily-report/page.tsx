@@ -18,7 +18,8 @@ import { useSalatTracker } from "@/hooks/use-salat-tracker";
 import { useTasbihHistory } from "@/hooks/use-tasbih-history";
 import { useToday } from "@/hooks/use-today";
 import { ACTION_TEXTS } from "@/lib/action-texts";
-import { DAILY_FIELDS, EMPTY_DAY, fromTrackers, type DailyKey, type DayValues } from "@/lib/daily-report";
+import { DAILY_FIELDS, EMPTY_DAY, fromTrackers, NOTE_MAX, type DailyKey, type DayValues } from "@/lib/daily-report";
+import { NAMES_KEY } from "@/lib/daily-report-sync";
 import { DAILY_LOCALES, dailyNumber, DAILY_TEXTS } from "@/lib/daily-report-texts";
 import { getLocalDateStr } from "@/lib/date-utils";
 import { gregorianToHijri, getHijriAdjustment, getHijriMonthName } from "@/lib/hijri-utils";
@@ -46,7 +47,7 @@ export default function DailyReportPage() {
   const tasbih = useTasbihHistory();
   const sadaqah = useSadaqahRecords();
   // One name for each person who uses this device, so that it never prints on another's report.
-  const [names, setNames] = useLocalStorage<Record<string, string>>("daily-report-names", {});
+  const [names, setNames] = useLocalStorage<Record<string, string>>(NAMES_KEY, {});
   const [tab, setTab] = useState<"day" | "month">("day");
   const [date, setDate] = useState(() => getLocalDateStr());
   const [printing, setPrinting] = useState(false);
@@ -190,7 +191,7 @@ export default function DailyReportPage() {
                 </div>
                 <label className="block text-sm font-medium text-gray-800">
                   {t.note}
-                  <textarea value={entry.note} maxLength={2000} rows={4} placeholder={t.notePlaceholder} onChange={(e) => save(date, () => ({ note: e.target.value }))} className="mt-2 w-full rounded-xl border border-gray-300 bg-white p-3 text-sm font-normal" />
+                  <textarea value={entry.note} maxLength={NOTE_MAX} rows={4} placeholder={t.notePlaceholder} onChange={(e) => save(date, () => ({ note: e.target.value }))} className="mt-2 w-full rounded-xl border border-gray-300 bg-white p-3 text-sm font-normal" />
                 </label>
               </section>
             ) : (

@@ -1,9 +1,8 @@
 import { writeStored } from "@/hooks/use-local-storage";
-import { storageKey } from "@/lib/daily-report-sync";
+import { NAMES_KEY, storageKey } from "@/lib/daily-report-sync";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 
 const FORM_KEY = "zakat-calculator-data";
-const NAMES_KEY = "daily-report-names";
 const read = <T>(key: string, fallback: T): T => {
   try {
     return JSON.parse(localStorage.getItem(key) ?? "null") ?? fallback;
