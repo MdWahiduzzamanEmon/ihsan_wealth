@@ -33,7 +33,9 @@ export default function SurahPage({ params }: { params: Promise<{ surahId: strin
   useEffect(() => {
     if (playing === surahNum) following.current = true;
     else if (following.current && playing === surahNum + 1) {
-      document.title = document.title.replace(SURAHS[surahNum - 1][0], SURAHS[playing - 1][0]);
+      // The tab's name carries the surah's name, number and meaning.
+      const named = (n: number) => `${SURAHS[n - 1][0]} (${n}) — ${SURAHS[n - 1][1]}`;
+      document.title = document.title.replace(named(surahNum), named(playing));
       window.history.replaceState(null, "", `/quran/${playing}`);
     } else following.current = false;
   }, [playing, surahNum]);
