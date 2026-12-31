@@ -17,8 +17,9 @@ export const numberText = (value: number | undefined) => (value === undefined ? 
 export function NumberField({ value, max = Infinity, onChange, onBlur, ...props }: NumberFieldProps) {
   const [draft, setDraft] = useState<string | null>(null);
   const number = value === undefined || value === "" ? undefined : Number(value);
-  // What is being typed stays on screen for as long as it still means the current value.
-  const typed = draft !== null && (parseNumber(draft) || 0) === (number || 0);
+  // What is being typed stays on screen for as long as it still means the current value. An emptied
+  // box stays empty until it is left, even where the value then falls back to a figure of its own.
+  const typed = draft !== null && (draft.trim() === "" || (parseNumber(draft) || 0) === (number || 0));
   return (
     <Input
       {...props}

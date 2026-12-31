@@ -19,6 +19,7 @@ import { useToday } from "@/hooks/use-today";
 import { ACTION_TEXTS } from "@/lib/action-texts";
 import { DAILY_FIELDS, EMPTY_DAY, fromTrackers, type DailyKey, type DayValues } from "@/lib/daily-report";
 import { DAILY_LOCALES, dailyNumber, DAILY_TEXTS } from "@/lib/daily-report-texts";
+import { COUNTRIES } from "@/lib/constants";
 import { getLocalDateStr } from "@/lib/date-utils";
 import { gregorianToHijri, getHijriAdjustment, getHijriMonthName } from "@/lib/hijri-utils";
 import { downloadElementPdf } from "@/lib/image-pdf";
@@ -57,6 +58,8 @@ export default function DailyReportPage() {
   const today = clientToday || getLocalDateStr();
   const who = user?.id ?? "guest";
   const name = names[who] ?? userProfile(user).name;
+  // As the sadaqah page does it: gifts are saved in the chosen country's currency.
+  const currency = COUNTRIES.find((c) => c.code === formData.country)?.currency ?? formData.currency;
   const reading = salat.isLoading || tasbih.isLoading || sadaqah.isLoading;
   const unread = salat.loadFailed || tasbih.failed || sadaqah.failed;
   const entry = entries?.[date] ?? EMPTY_DAY;
@@ -64,7 +67,7 @@ export default function DailyReportPage() {
   const year = Number(month.slice(0, 4));
   const monthIndex = Number(month.slice(5));
 
-  const auto = (day: string) => fromTrackers(day, salat.records, tasbih.sessions, sadaqah.records, formData.currency);
+  const auto = (day: string) => fromTrackers(day, salat.records, tasbih.sessions, sadaqah.records, currency);
   const valuesOf = (day: string): DayValues => ({ ...auto(day), ...entries?.[day]?.values });
   const fromApp = auto(date);
   const values = valuesOf(date);

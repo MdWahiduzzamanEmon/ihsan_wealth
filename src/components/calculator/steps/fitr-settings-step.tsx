@@ -92,6 +92,8 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
                     {t(lang, "fitrAmount")} ({currencySymbol})
                   </Label>
                   <NumberField
+                    id="fitrPerPerson"
+                    placeholder={String(defaultFitr(formData.currency, usdRate))}
                     value={formData.fitrPerPerson || undefined}
                     onChange={(n) => onChange({ fitrPerPerson: n ?? 0 })}
                     className="max-w-[200px]"
