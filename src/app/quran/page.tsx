@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Bookmark, BookOpenText, Search } from "lucide-react";
 import { useChapters } from "@/hooks/use-quran";
 import { useQuranBookmark } from "@/hooks/use-quran-bookmark";
@@ -13,7 +12,6 @@ import { QURAN_TEXTS } from "@/lib/quran-config";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
-import { staggerContainer } from "@/lib/animations";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CardGridSkeleton } from "@/components/ui/custom/loading-skeleton";
@@ -88,17 +86,11 @@ export default function QuranPage() {
 
           {/* Surah grid — 3 columns on desktop for density */}
           {!loading && filteredChapters.length > 0 && (
-            <motion.div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
-              variants={staggerContainer}
-              initial="initial"
-              animate="animate"
-              key={searchQuery}
-            >
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {filteredChapters.map((chapter) => (
                 <SurahCard key={chapter.id} chapter={chapter} t={t} lang={lang} />
               ))}
-            </motion.div>
+            </div>
           )}
 
           {/* No results */}

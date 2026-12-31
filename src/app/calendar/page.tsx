@@ -69,7 +69,7 @@ export default function CalendarPage() {
 
           <div className="relative mx-auto max-w-5xl px-4 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
@@ -129,7 +129,7 @@ export default function CalendarPage() {
             {/* Calendar grid - takes 2 columns on large screens */}
             <motion.div
               className="lg:col-span-2"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
@@ -141,7 +141,7 @@ export default function CalendarPage() {
             {/* Sidebar: Converter + Events */}
             <motion.div
               className="space-y-6"
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >

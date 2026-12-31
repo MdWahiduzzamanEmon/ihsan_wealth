@@ -5,20 +5,9 @@ import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { GRID_FEATURES, FEATURES_GRID_TEXTS } from "@/lib/app-features";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
+import { staggerContainer, staggerItem } from "@/lib/animations";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.06 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 16, scale: 0.97 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.35, ease: "easeOut" as const } },
-};
 
 export function FeaturesGrid() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
@@ -53,13 +42,13 @@ export function FeaturesGrid() {
       {/* Features Grid */}
       <motion.div
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
+        variants={staggerContainer}
+        initial="initial"
+        whileInView="animate"
         viewport={{ once: true, margin: "-50px" }}
       >
         {GRID_FEATURES.map(({ href, icon: Icon, label, arabic, description, color, iconBg }) => (
-          <motion.div key={href} variants={itemVariants}>
+          <motion.div key={href} variants={staggerItem}>
             <Link href={href} className="group block h-full">
               <div className="relative overflow-hidden rounded-xl border border-gray-100 bg-white p-3.5 sm:p-4 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
                 {/* Gradient accent */}

@@ -146,7 +146,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
             {(result.agriculturalZakat > 0 || result.zakatAlFitr > 0) && (
               <motion.div
                 className="mt-4 flex flex-wrap gap-3 justify-center"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
@@ -168,7 +168,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
             {result.totalZakatDue !== result.zakatAmount && (
               <motion.div
                 className="mt-3 text-lg font-bold text-emerald-800 bg-emerald-100 inline-block px-4 py-1.5 rounded-full"
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
               >
@@ -280,7 +280,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                 <motion.div
                   key={item.category}
                   className="flex items-center justify-between"
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
@@ -315,7 +315,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
               {result.isAboveNisab && (
                 <motion.div
                   className="flex justify-between font-bold text-lg text-emerald-700 bg-emerald-50 rounded-lg p-3 -mx-1"
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.6 }}
                 >
@@ -368,7 +368,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                   <motion.div
                     key={r.name}
                     className="rounded-lg border p-2.5 text-center"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 * i }}
                   >

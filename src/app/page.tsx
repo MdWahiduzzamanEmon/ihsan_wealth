@@ -13,6 +13,11 @@ import { SalatHomeWidget } from "@/components/salat-tracker/salat-home-widget";
 import { DonationAppeal } from "@/components/home/donation-appeal";
 import { OccasionBanner } from "@/components/home/occasion-banner";
 import { EidPromoBanner } from "@/components/home/eid-promo-banner";
+import { ZakatPromo } from "@/components/home/zakat-promo";
+import { IhsanAIPromo } from "@/components/home/ihsan-ai-promo";
+import { AsmaUlHusnaSection } from "@/components/home/asma-ul-husna-section";
+import { HadithDuasSection } from "@/components/islamic/hadith-duas-section";
+import { PWAInstallGuide } from "@/components/home/pwa-install-guide";
 
 export default function Home() {
   const [formData] = useLocalStorage<ZakatFormData>(
@@ -31,13 +36,17 @@ export default function Home() {
         <HeroSection lang={lang} />
         <EidPromoBanner lang={lang} countryCode={countryCode} />
         <OccasionBanner lang={lang} countryCode={countryCode} />
+        <ZakatPromo lang={lang} />
+        <IhsanAIPromo lang={lang} />
         {/* Today, for whoever is signed in. */}
         <SalatHomeWidget />
         <LoggedInDashboard lang={lang} countryCode={countryCode} />
 
-        {/* Each feature has its own page; the home page only leads to them. */}
         <FeaturesGrid />
+        <AsmaUlHusnaSection lang={lang} />
         <DonationAppeal lang={lang} />
+        <HadithDuasSection countryCode={countryCode} />
+        <PWAInstallGuide lang={lang} />
       </main>
       <Footer countryCode={countryCode} />
     </div>

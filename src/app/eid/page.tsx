@@ -130,18 +130,18 @@ export default function EidPage() {
               اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَٰهَ إِلَّا اللَّهُ
             </motion.p>
 
-            <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.2, type: "spring", stiffness: 200 }} className="inline-flex items-center gap-3 mb-4">
+            <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.2, type: "spring", stiffness: 200 }} className="inline-flex items-center gap-3 mb-4">
               <PartyPopper className="h-8 w-8 text-amber-400" />
               <h1 className="text-4xl md:text-5xl font-bold text-white">{t.pageTitle}</h1>
               <PartyPopper className="h-8 w-8 text-amber-400 scale-x-[-1]" />
             </motion.div>
 
-            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="text-emerald-200/80 text-sm md:text-base max-w-lg mx-auto">
+            <motion.p initial={{ y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="text-emerald-200/80 text-sm md:text-base max-w-lg mx-auto">
               {t.pageSubtitle}
             </motion.p>
 
             {/* Takbeer + Background Music */}
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="flex flex-col items-center gap-3 mt-4">
+            <motion.div initial={false} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="flex flex-col items-center gap-3 mt-4">
               <p className="font-arabic text-sm text-amber-200/40" dir="rtl">وَاللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ</p>
               <EidTakbeerPlayer lang={lang} />
             </motion.div>

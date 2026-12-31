@@ -152,7 +152,7 @@ export default function ProfilePage() {
           <div className="relative mx-auto max-w-5xl px-4">
             <motion.div
               className="flex flex-col sm:flex-row items-center gap-5"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >

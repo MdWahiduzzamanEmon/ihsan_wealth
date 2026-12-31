@@ -98,7 +98,7 @@ export default function SalatTrackerPage() {
           {!isAuthenticated ? (
             <motion.div
               className="rounded-xl border border-emerald-200 bg-white p-8 text-center"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 20 }}
               animate={{ opacity: 1, y: 0 }}
             >
               <ClipboardCheck className="h-12 w-12 text-emerald-300 mx-auto mb-4" />

@@ -93,7 +93,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
 
       <motion.div
         key={activeDirection}
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
       >

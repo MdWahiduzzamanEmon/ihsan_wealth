@@ -2,8 +2,6 @@
 
 import { useCallback, useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { staggerItem } from "@/lib/animations";
 import type { Chapter, QURAN_TEXTS } from "@/lib/quran-config";
 import { prefetchVerses } from "@/hooks/use-quran";
 import type { TransLang } from "@/lib/islamic-content";
@@ -25,7 +23,7 @@ export function SurahCard({ chapter, t, lang }: SurahCardProps) {
   }, [chapter.id, lang]);
 
   return (
-    <motion.div variants={staggerItem}>
+    <div>
       <Link href={`/quran/${chapter.id}`} onMouseEnter={handleHover} onTouchStart={handleHover}>
         <div className="group relative overflow-hidden rounded-xl border border-emerald-100 bg-white px-4 py-3.5 transition-all hover:shadow-md hover:border-emerald-300">
           <div className="flex items-center gap-3.5">
@@ -65,6 +63,6 @@ export function SurahCard({ chapter, t, lang }: SurahCardProps) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }

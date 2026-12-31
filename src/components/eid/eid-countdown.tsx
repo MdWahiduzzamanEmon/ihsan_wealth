@@ -96,7 +96,7 @@ export function EidCountdown({ lang, countryCode, variant = "full" }: EidCountdo
   if (isEidToday) {
     return (
       <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
+        initial={{ scale: 0.9 }}
         animate={{ scale: 1, opacity: 1 }}
         className="mx-auto max-w-5xl px-4 mt-4"
         dir={isRTL ? "rtl" : undefined}
@@ -115,7 +115,7 @@ export function EidCountdown({ lang, countryCode, variant = "full" }: EidCountdo
 
   return (
     <motion.div
-      initial={{ y: 20, opacity: 0 }}
+      initial={{ y: 20 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.3 }}
       className="mx-auto max-w-5xl px-4 mt-4"
