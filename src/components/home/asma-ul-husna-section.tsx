@@ -46,6 +46,13 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
   const currentIndex = chosen ?? dayIndex;
   const currentName = ASMA_UL_HUSNA[currentIndex];
 
+  // The card stops turning while it is pointed at, has focus, or was stopped by its button.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const paused = hovered || focused || stopped;
+  const actions = ACTION_TEXTS[lang];
+
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
