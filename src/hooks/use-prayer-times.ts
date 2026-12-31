@@ -6,6 +6,7 @@ import {
   parseTimeToMinutes,
   type PrayerTimes,
 } from "@/lib/prayer-times-calc";
+import { fallbackCity } from "@/lib/timezone-cities";
 
 export type PrayerName = "fajr" | "sunrise" | "dhuhr" | "asr" | "maghrib" | "isha" | "tahajjud";
 
@@ -45,23 +46,22 @@ export function usePrayerTimes(): PrayerTimesState {
 
   // Get browser geolocation
   useEffect(() => {
-    if (!navigator.geolocation) {
-      setError("Geolocation is not supported by your browser.");
-      setIsLoading(false);
-      return;
-    }
+    // No location: reckon for the city of the visitor's own clock, and say so.
+    const useCityOfTimezone = () => {
+      const city = fallbackCity();
+      setLatitude(city.lat);
+      setLongitude(city.lon);
+      setError(`Location not shared. Showing times for ${city.name}.`);
+    };
+    if (!navigator.geolocation) return useCityOfTimezone();
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setLatitude(pos.coords.latitude);
         setLongitude(pos.coords.longitude);
+        setError(null);
       },
-      () => {
-        // Default to Makkah if denied
-        setLatitude(21.4225);
-        setLongitude(39.8262);
-        setError("Location access denied. Showing times for Makkah.");
-      },
+      useCityOfTimezone,
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
     );
   }, []);
