@@ -28,6 +28,7 @@ import { QIBLA_TEXTS } from "@/lib/qibla-texts";
 import { getLangFromCountry } from "@/lib/islamic-content";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
+import { PAGES } from "@/lib/seo";
 
 interface LocationState {
   lat: number;
@@ -186,6 +187,7 @@ export default function QiblaPage() {
       </div>
 
       <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-8">
+        <h1 className="sr-only">{PAGES["/qibla"].title}</h1>
         <motion.div
           variants={staggerContainer}
           initial="initial"

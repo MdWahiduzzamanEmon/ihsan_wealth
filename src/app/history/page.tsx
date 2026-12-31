@@ -190,7 +190,7 @@ export default function HistoryPage() {
             <div className="h-20 w-20 mx-auto rounded-full bg-emerald-100 flex items-center justify-center">
               <LogIn className="h-10 w-10 text-emerald-600" />
             </div>
-            <h2 className="text-2xl font-bold text-emerald-800">{t.signInRequired}</h2>
+            <h1 className="text-2xl font-bold text-emerald-800">{t.signInRequired}</h1>
             <p className="text-gray-500 leading-relaxed">
               {t.signInDesc}
             </p>

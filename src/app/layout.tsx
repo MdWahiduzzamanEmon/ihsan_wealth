@@ -6,6 +6,7 @@ import { ChatFloatingWidget } from "@/components/chat/chat-floating-widget";
 import { FloatingIslamicDecor } from "@/components/ui/floating-islamic-decor";
 import "./globals.css";
 import { SITE_URL } from "@/lib/constants";
+import { PAGES } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,14 +41,25 @@ export const viewport: Viewport = {
 
 const BASE_URL = SITE_URL;
 
+const STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "IhsanWealth",
+  url: SITE_URL,
+  description: PAGES["/"].description,
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: 0, priceCurrency: "BDT" },
+  inLanguage: ["bn", "en", "ar", "ur", "tr", "ms", "id"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "IhsanWealth — Zakat Calculator, Quran, Prayer Times & Islamic Tools",
+    default: PAGES["/"].title,
     template: "%s | IhsanWealth",
   },
-  description:
-    "Your complete Islamic companion — Zakat calculator with live gold & silver prices, Holy Quran with Tafhimul Quran tafsir, accurate prayer times, Qibla finder, 30+ duas, Hijri calendar, Sadaqah tracker and more. Completely free.",
+  description: PAGES["/"].description,
   keywords: [
     "Zakat calculator",
     "Islamic finance",
@@ -114,7 +126,8 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: BASE_URL,
+    // "./" is each page's own address, not the home page's.
+    canonical: "./",
   },
   category: "Islamic Finance & Worship",
 };
@@ -131,6 +144,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://api.quran.com" />
       </head>
       <body className="antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }} />
         <AuthProvider>
           <FloatingIslamicDecor />
           {children}
