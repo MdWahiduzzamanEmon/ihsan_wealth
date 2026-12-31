@@ -8,7 +8,6 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { UserAvatar } from "@/components/auth/user-avatar";
 import { userProfile } from "@/lib/user-profile";
 import { useLocalStorage } from "@/hooks/use-local-storage";
-import { Button } from "@/components/ui/button";
 import {
   LogIn,
   LogOut,
