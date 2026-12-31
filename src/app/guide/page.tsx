@@ -106,7 +106,7 @@ function GuideSectionCard({
                 </span>
               )}
             </div>
-            <p className="mt-1 text-sm text-emerald-700/70">
+            <p className="mt-1 text-sm text-emerald-700">
               {section.subtitle[lang]}
             </p>
           </div>
@@ -488,7 +488,7 @@ export default function GuidePage() {
             <div className="mt-5">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-800"
               >
                 <Calculator className="h-4 w-4" />
                 {lang === "ar" ? "ابدأ حساب الزكاة" : lang === "bn" ? "যাকাত হিসাব শুরু করুন" : lang === "ur" ? "زکوٰۃ حساب شروع کریں" : lang === "tr" ? "Zekat Hesaplamaya Basla" : lang === "ms" ? "Mula Kira Zakat" : lang === "id" ? "Mulai Hitung Zakat" : "Start Calculating Zakat"}

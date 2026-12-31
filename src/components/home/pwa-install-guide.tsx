@@ -243,11 +243,11 @@ export function PWAInstallGuide({ lang }: PWAInstallGuideProps) {
                 <p className="text-[11px] text-gray-500 uppercase tracking-wider mb-2 font-medium">{t.followSteps}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div className="flex items-start gap-2 rounded-lg bg-emerald-50/60 border border-emerald-100/80 p-2.5">
-                    <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">1</span>
+                    <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[10px] font-bold text-white">1</span>
                     <p className="text-[11px] text-gray-600 leading-relaxed">{t.step1}</p>
                   </div>
                   <div className="flex items-start gap-2 rounded-lg bg-emerald-50/60 border border-emerald-100/80 p-2.5">
-                    <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">2</span>
+                    <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[10px] font-bold text-white">2</span>
                     <div className="flex items-start gap-1.5">
                       {isIOS ? (
                         <Share className="h-3 w-3 text-emerald-500 shrink-0 mt-0.5" />
@@ -264,7 +264,7 @@ export function PWAInstallGuide({ lang }: PWAInstallGuideProps) {
                     </div>
                   </div>
                   <div className="flex items-start gap-2 rounded-lg bg-emerald-50/60 border border-emerald-100/80 p-2.5">
-                    <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">
+                    <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[10px] font-bold text-white">
                       <Check className="h-3 w-3" />
                     </span>
                     <p className="text-[11px] text-gray-600 leading-relaxed">{t.step3}</p>
