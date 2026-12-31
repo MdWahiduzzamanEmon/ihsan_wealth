@@ -11,19 +11,19 @@ export interface HijriDate {
 
 // ─── Month & Day Names ───
 
-const HIJRI_MONTHS: { arabic: string; english: string }[] = [
-  { arabic: "مُحَرَّم", english: "Muharram" },
-  { arabic: "صَفَر", english: "Safar" },
-  { arabic: "رَبِيع الأَوَّل", english: "Rabi al-Awwal" },
-  { arabic: "رَبِيع الثَّانِي", english: "Rabi al-Thani" },
-  { arabic: "جُمَادَى الأُولَى", english: "Jumada al-Ula" },
-  { arabic: "جُمَادَى الثَّانِيَة", english: "Jumada al-Thani" },
-  { arabic: "رَجَب", english: "Rajab" },
-  { arabic: "شَعْبَان", english: "Sha'ban" },
-  { arabic: "رَمَضَان", english: "Ramadan" },
-  { arabic: "شَوَّال", english: "Shawwal" },
-  { arabic: "ذُو القَعْدَة", english: "Dhul Qa'dah" },
-  { arabic: "ذُو الحِجَّة", english: "Dhul Hijjah" },
+const HIJRI_MONTHS: { arabic: string; english: string; bangla: string }[] = [
+  { arabic: "مُحَرَّم", english: "Muharram", bangla: "মুহাররম" },
+  { arabic: "صَفَر", english: "Safar", bangla: "সফর" },
+  { arabic: "رَبِيع الأَوَّل", english: "Rabi al-Awwal", bangla: "রবিউল আউয়াল" },
+  { arabic: "رَبِيع الثَّانِي", english: "Rabi al-Thani", bangla: "রবিউস সানি" },
+  { arabic: "جُمَادَى الأُولَى", english: "Jumada al-Ula", bangla: "জমাদিউল আউয়াল" },
+  { arabic: "جُمَادَى الثَّانِيَة", english: "Jumada al-Thani", bangla: "জমাদিউস সানি" },
+  { arabic: "رَجَب", english: "Rajab", bangla: "রজব" },
+  { arabic: "شَعْبَان", english: "Sha'ban", bangla: "শাবান" },
+  { arabic: "رَمَضَان", english: "Ramadan", bangla: "রমজান" },
+  { arabic: "شَوَّال", english: "Shawwal", bangla: "শাওয়াল" },
+  { arabic: "ذُو القَعْدَة", english: "Dhul Qa'dah", bangla: "জিলকদ" },
+  { arabic: "ذُو الحِجَّة", english: "Dhul Hijjah", bangla: "জিলহজ" },
 ];
 
 const HIJRI_DAYS: { arabic: string; english: string }[] = [
@@ -36,8 +36,8 @@ const HIJRI_DAYS: { arabic: string; english: string }[] = [
   { arabic: "السبت", english: "Saturday" },
 ];
 
-export function getHijriMonthName(month: number): { arabic: string; english: string } {
-  if (month < 1 || month > 12) return { arabic: "", english: "" };
+export function getHijriMonthName(month: number): { arabic: string; english: string; bangla: string } {
+  if (month < 1 || month > 12) return { arabic: "", english: "", bangla: "" };
   return HIJRI_MONTHS[month - 1];
 }
 

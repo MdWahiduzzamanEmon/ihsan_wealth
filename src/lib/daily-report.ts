@@ -33,8 +33,20 @@ export interface DayEntry {
 
 export const EMPTY_DAY: DayEntry = { values: {}, note: "", updatedAt: "" };
 
-/** What the trackers already know about a day; a figure they have nothing on is left out. */
-export function fromTrackers(date: string, salat: SalatRecord[], tasbih: TasbihSession[], sadaqah: SadaqahRecord[]): DayValues {
+export type Entries = Record<string, DayEntry>;
+
+/** Both copies together; for a day that is in both, the newer one. */
+export function mergeDays(a: Entries, b: Entries): Entries {
+  const merged = { ...a };
+  for (const [date, entry] of Object.entries(b)) {
+    if (!merged[date] || merged[date].updatedAt < entry.updatedAt) merged[date] = entry;
+  }
+  return merged;
+}
+
+/** What the trackers already know about a day; a figure they have nothing on is left out. Only gifts in
+ *  `currency` are counted: sums of different currencies mean nothing. */
+export function fromTrackers(date: string, salat: SalatRecord[], tasbih: TasbihSession[], sadaqah: SadaqahRecord[], currency: string): DayValues {
   const prayed = new Map<string, boolean>();
   let nafl = false;
   for (const r of salat) {
@@ -44,7 +56,7 @@ export function fromTrackers(date: string, salat: SalatRecord[], tasbih: TasbihS
     if (slot) prayed.set(slot, r.in_jamaah);
   }
   const dhikr = tasbih.reduce((sum, s) => (s.date === date ? sum + s.completed_count : sum), 0);
-  const given = sadaqah.reduce((sum, r) => (r.date === date ? sum + r.amount : sum), 0);
+  const given = sadaqah.reduce((sum, r) => (r.date === date && r.currency === currency ? sum + r.amount : sum), 0);
   return {
     ...(prayed.size > 0 && { fard: prayed.size, jamaah: [...prayed.values()].filter(Boolean).length }),
     ...(nafl && { nafl: 1 }),

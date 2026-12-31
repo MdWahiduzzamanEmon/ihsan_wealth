@@ -1,8 +1,9 @@
 import { DAILY_FIELDS, monthSummary, type DayValues } from "@/lib/daily-report";
-import { DAILY_TEXTS } from "@/lib/daily-report-texts";
+import { DAILY_TEXTS, dailyNumber } from "@/lib/daily-report-texts";
 import type { TransLang } from "@/lib/islamic-content";
 
-const show = (value: number | undefined, check: boolean) => (value === undefined ? "" : check ? (value ? "✓" : "") : value);
+const show = (number: (value: number) => string, value: number | undefined, check = false) =>
+  value === undefined ? "" : check ? (value ? "✓" : "") : number(value);
 
 interface MonthSheetProps {
   lang: TransLang;
@@ -17,6 +18,7 @@ interface MonthSheetProps {
 /** The month as a paper report sheet: a row for each day, totals at the foot. */
 export function MonthSheet({ lang, name, heading, days, onPick }: MonthSheetProps) {
   const t = DAILY_TEXTS[lang];
+  const number = dailyNumber(lang);
   const { filled, totals, averages } = monthSummary(days.map((d) => d.values));
   const cell = "border border-gray-300 px-1 py-0.5 text-center";
   return (
@@ -40,14 +42,14 @@ export function MonthSheet({ lang, name, heading, days, onPick }: MonthSheetProp
               <th scope="row" className={`${cell} font-medium`}>
                 {onPick ? (
                   <button type="button" onClick={() => onPick(day.date)} aria-label={day.date} className="min-h-6 min-w-6 font-medium text-emerald-800 underline">
-                    {Number(day.date.slice(8))}
+                    {number(Number(day.date.slice(8)))}
                   </button>
                 ) : (
-                  Number(day.date.slice(8))
+                  number(Number(day.date.slice(8)))
                 )}
               </th>
               {DAILY_FIELDS.map((f) => (
-                <td key={f.key} className={cell}>{show(day.values[f.key], f.kind === "check")}</td>
+                <td key={f.key} className={cell}>{show(number, day.values[f.key], f.kind === "check")}</td>
               ))}
             </tr>
           ))}
@@ -56,18 +58,18 @@ export function MonthSheet({ lang, name, heading, days, onPick }: MonthSheetProp
           <tr>
             <th scope="row" className={cell}>{t.total}</th>
             {DAILY_FIELDS.map((f) => (
-              <td key={f.key} className={cell}>{totals[f.key] ?? ""}</td>
+              <td key={f.key} className={cell}>{show(number, totals[f.key])}</td>
             ))}
           </tr>
           <tr>
             <th scope="row" className={cell}>{t.average}</th>
             {DAILY_FIELDS.map((f) => (
-              <td key={f.key} className={cell}>{averages[f.key] ?? ""}</td>
+              <td key={f.key} className={cell}>{show(number, averages[f.key])}</td>
             ))}
           </tr>
         </tfoot>
       </table>
-      <p className="mt-2 text-xs text-gray-700">{t.daysFilled.replace("{n}", String(filled))}</p>
+      <p className="mt-2 text-xs text-gray-700">{t.daysFilled.replace("{n}", number(filled))}</p>
     </div>
   );
 }
@@ -75,6 +77,7 @@ export function MonthSheet({ lang, name, heading, days, onPick }: MonthSheetProp
 /** One day on a page, for the PDF. */
 export function DaySheet({ lang, name, heading, values, note }: { lang: TransLang; name: string; heading: string; values: DayValues; note: string }) {
   const t = DAILY_TEXTS[lang];
+  const number = dailyNumber(lang);
   return (
     <div className="bg-white p-10 text-gray-900" dir={lang === "ar" || lang === "ur" ? "rtl" : "ltr"}>
       <h2 className="text-2xl font-bold text-emerald-900">{t.title}</h2>
@@ -85,7 +88,7 @@ export function DaySheet({ lang, name, heading, values, note }: { lang: TransLan
           {DAILY_FIELDS.map((f) => (
             <tr key={f.key}>
               <th scope="row" className="border border-gray-300 px-3 py-2 text-start font-normal">{t.fields[f.key][0]}</th>
-              <td className="w-32 border border-gray-300 px-3 py-2 text-center font-semibold">{show(values[f.key], f.kind === "check")}</td>
+              <td className="w-32 border border-gray-300 px-3 py-2 text-center font-semibold">{show(number, values[f.key], f.kind === "check")}</td>
             </tr>
           ))}
         </tbody>

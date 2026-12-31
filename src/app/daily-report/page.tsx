@@ -8,15 +8,17 @@ import { Footer } from "@/components/layout/footer";
 import { useAuth } from "@/components/providers/auth-provider";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/custom/loading-skeleton";
-import { NumberField } from "@/components/daily-report/number-field";
+import { NumberField } from "@/components/ui/custom/number-field";
 import { DaySheet, MonthSheet } from "@/components/daily-report/sheets";
 import { useDailyReport } from "@/hooks/use-daily-report";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useSadaqahRecords } from "@/hooks/use-sadaqah-records";
 import { useSalatTracker } from "@/hooks/use-salat-tracker";
 import { useTasbihHistory } from "@/hooks/use-tasbih-history";
+import { useToday } from "@/hooks/use-today";
+import { ACTION_TEXTS } from "@/lib/action-texts";
 import { DAILY_FIELDS, EMPTY_DAY, fromTrackers, type DailyKey, type DayValues } from "@/lib/daily-report";
-import { DAILY_TEXTS } from "@/lib/daily-report-texts";
+import { DAILY_LOCALES, dailyNumber, DAILY_TEXTS } from "@/lib/daily-report-texts";
 import { getLocalDateStr } from "@/lib/date-utils";
 import { gregorianToHijri, getHijriAdjustment, getHijriMonthName } from "@/lib/hijri-utils";
 import { downloadElementPdf } from "@/lib/image-pdf";
@@ -24,8 +26,6 @@ import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { userProfile } from "@/lib/user-profile";
 import { cn } from "@/lib/utils";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
-
-const LOCALES: Record<TransLang, string> = { en: "en-GB", bn: "bn-BD", ur: "ur-PK", ar: "ar-SA-u-ca-gregory", tr: "tr-TR", ms: "ms-MY", id: "id-ID" };
 
 const atNoon = (date: string) => new Date(`${date}T12:00:00`);
 const shift = (date: string, days: number, months = 0) => {
@@ -41,23 +41,30 @@ export default function DailyReportPage() {
   const t = DAILY_TEXTS[lang];
   const { user } = useAuth();
   const { entries, save, state } = useDailyReport();
-  const salat = useSalatTracker(formData.country).records;
-  const { sessions } = useTasbihHistory();
-  const { records: sadaqah } = useSadaqahRecords();
-  const [savedName, setName] = useLocalStorage("daily-report-name", "");
+  const salat = useSalatTracker(formData.country);
+  const tasbih = useTasbihHistory();
+  const sadaqah = useSadaqahRecords();
+  // One name for each person who uses this device, so that it never prints on another's report.
+  const [names, setNames] = useLocalStorage<Record<string, string>>("daily-report-names", {});
   const [tab, setTab] = useState<"day" | "month">("day");
   const [date, setDate] = useState(() => getLocalDateStr());
   const [printing, setPrinting] = useState(false);
+  const [pdfFailed, setPdfFailed] = useState(false);
   const sheet = useRef<HTMLDivElement>(null);
 
-  const today = getLocalDateStr();
-  const name = savedName || userProfile(user).name;
+  // Empty until the page is in the browser: the day it was built on must not become the date box's limit.
+  const clientToday = useToday();
+  const today = clientToday || getLocalDateStr();
+  const who = user?.id ?? "guest";
+  const name = names[who] ?? userProfile(user).name;
+  const reading = salat.isLoading || tasbih.isLoading || sadaqah.isLoading;
+  const unread = salat.loadFailed || tasbih.failed || sadaqah.failed;
   const entry = entries?.[date] ?? EMPTY_DAY;
   const month = date.slice(0, 7);
   const year = Number(month.slice(0, 4));
   const monthIndex = Number(month.slice(5));
 
-  const auto = (day: string) => fromTrackers(day, salat, sessions, sadaqah);
+  const auto = (day: string) => fromTrackers(day, salat.records, tasbih.sessions, sadaqah.records, formData.currency);
   const valuesOf = (day: string): DayValues => ({ ...auto(day), ...entries?.[day]?.values });
   const fromApp = auto(date);
   const values = valuesOf(date);
@@ -67,22 +74,31 @@ export default function DailyReportPage() {
     return { date: day, values: day > today ? {} : valuesOf(day) };
   });
 
+  const number = dailyNumber(lang);
   const hijri = gregorianToHijri(atNoon(date), getHijriAdjustment(formData.country));
-  const dayHeading = `${atNoon(date).toLocaleDateString(LOCALES[lang], { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${hijri.day} ${getHijriMonthName(hijri.month)[lang === "ar" ? "arabic" : "english"]} ${hijri.year}`;
-  const monthHeading = atNoon(`${month}-01`).toLocaleDateString(LOCALES[lang], { month: "long", year: "numeric" });
+  const dayHeading = `${atNoon(date).toLocaleDateString(DAILY_LOCALES[lang], { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${number(hijri.day)} ${getHijriMonthName(hijri.month)[lang === "ar" ? "arabic" : lang === "bn" ? "bangla" : "english"]} ${number(hijri.year)}`;
+  const monthHeading = atNoon(`${month}-01`).toLocaleDateString(DAILY_LOCALES[lang], { month: "long", year: "numeric" });
 
   /** A typed figure replaces the tracker's; an emptied box goes back to it. */
   const setValue = (key: DailyKey, value: number | undefined) => {
-    const next: DayValues = { ...entry.values, [key]: value };
-    if (value === undefined) delete next[key];
-    save(date, { values: next });
+    save(date, (current) => {
+      const next: DayValues = { ...current.values, [key]: value };
+      if (value === undefined) delete next[key];
+      return { values: next };
+    });
   };
 
   const download = async () => {
     // The page to be drawn is mounted only for the time it takes.
-    flushSync(() => setPrinting(true));
+    flushSync(() => {
+      setPrinting(true);
+      setPdfFailed(false);
+    });
     try {
       if (sheet.current) await downloadElementPdf(sheet.current, `daily-report-${tab === "day" ? date : month}.pdf`);
+    } catch (error) {
+      console.error("Could not make the PDF:", error);
+      setPdfFailed(true);
     } finally {
       setPrinting(false);
     }
@@ -105,7 +121,7 @@ export default function DailyReportPage() {
           </div>
           <label className="text-sm text-gray-700">
             {t.name}
-            <input type="text" value={name} maxLength={60} autoComplete="name" onChange={(e) => setName(e.target.value)} className="ms-2 h-11 w-48 rounded-lg border border-gray-300 bg-white px-3" />
+            <input type="text" value={name} maxLength={60} autoComplete="name" onChange={(e) => setNames((all) => ({ ...all, [who]: e.target.value }))} className="ms-2 h-11 w-48 rounded-lg border border-gray-300 bg-white px-3" />
           </label>
         </div>
 
@@ -114,18 +130,24 @@ export default function DailyReportPage() {
             <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden />
           </Button>
           {tab === "day" ? (
-            <input type="date" aria-label={t.date} value={date} max={today} onChange={(e) => e.target.value && setDate(e.target.value > today ? today : e.target.value)} className="h-11 rounded-lg border border-gray-300 bg-white px-3" />
+            <input type="date" aria-label={t.date} value={date} max={clientToday || undefined} onChange={(e) => e.target.value && setDate(e.target.value > today ? today : e.target.value)} className="h-11 rounded-lg border border-gray-300 bg-white px-3" />
           ) : (
             <span className="min-w-40 text-center font-semibold">{monthHeading}</span>
           )}
           <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label={t.next} disabled={tab === "day" ? date >= today : month >= today.slice(0, 7)} onClick={() => setDate(tab === "day" ? shift(date, 1) : [shift(date, 0, 1), today].sort()[0])}>
             <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden />
           </Button>
-          <Button type="button" className="ms-auto h-11 gap-2 bg-emerald-700 hover:bg-emerald-800" disabled={!entries || printing} aria-busy={printing} onClick={download}>
+          <Button type="button" className="ms-auto h-11 gap-2 bg-emerald-700 hover:bg-emerald-800" disabled={!entries || reading || printing} aria-busy={printing} onClick={download}>
             {printing ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />}
             {printing ? t.preparing : t.download}
           </Button>
         </div>
+
+        {(unread || pdfFailed) && (
+          <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            {unread ? ACTION_TEXTS[lang].loadFailed : t.pdfFailed}
+          </p>
+        )}
 
         {!entries ? (
           <Skeleton className="mt-5 h-96 w-full rounded-xl" />
@@ -150,7 +172,7 @@ export default function DailyReportPage() {
                       </button>
                     ) : (
                       // A new box for each day, so that nothing half typed follows to the next.
-                      <NumberField key={`${date}-${f.key}`} id={id} value={values[f.key]} max={f.max} onChange={(value) => setValue(f.key, value)} />
+                      <NumberField key={`${date}-${f.key}`} id={id} value={values[f.key]} max={f.max} onChange={(value) => setValue(f.key, value)} placeholder="—" className="h-11 border-gray-300 bg-white text-lg font-semibold text-gray-900 md:text-lg" />
                     )}
                     <span className="min-h-4 text-[11px] text-emerald-800">{tracked ? t.fromApp : ""}</span>
                   </div>
@@ -159,7 +181,7 @@ export default function DailyReportPage() {
             </div>
             <label className="block text-sm font-medium text-gray-800">
               {t.note}
-              <textarea value={entry.note} maxLength={2000} rows={4} placeholder={t.notePlaceholder} onChange={(e) => save(date, { note: e.target.value })} className="mt-2 w-full rounded-xl border border-gray-300 bg-white p-3 text-sm font-normal" />
+              <textarea value={entry.note} maxLength={2000} rows={4} placeholder={t.notePlaceholder} onChange={(e) => save(date, () => ({ note: e.target.value }))} className="mt-2 w-full rounded-xl border border-gray-300 bg-white p-3 text-sm font-normal" />
             </label>
           </section>
         ) : (
