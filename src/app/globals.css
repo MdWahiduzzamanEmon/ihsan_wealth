@@ -145,7 +145,7 @@
 /* Print styles — certificate modal print support */
 @media print {
   /* Hide everything except the certificate */
-  body > * {
+  body:has(.print-certificate-wrapper) > * {
     visibility: hidden !important;
   }
   .print-certificate-wrapper,
@@ -175,6 +175,11 @@
   @page {
     size: A4;
     margin: 0;
+  }
+
+  /* The page margin is nil, so other printed pages are padded here. */
+  body:not(:has(.print-certificate-wrapper)) main {
+    padding: 12mm !important;
   }
 }
 /* Loading placeholders: a light passes over a still block. */

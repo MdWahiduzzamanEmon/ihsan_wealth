@@ -12,7 +12,9 @@ import type { ZakatPayment, ZakatRecord } from "@/hooks/use-zakat-records";
 import type { SadaqahRecord } from "@/components/sadaqah/sadaqah-form";
 import { formatCurrency } from "@/lib/format";
 import type { TransLang } from "@/lib/islamic-content";
-import { PERIODS, periodRanges, sadaqahReport, salatReport, tasbihReport, type Period, type SalatReport } from "@/lib/report";
+import { countOf, PERIODS, periodRanges, sadaqahReport, salatReport, tasbihReport, type Period, type SalatReport } from "@/lib/report";
+import { ACTION_TEXTS } from "@/lib/action-texts";
+import { DHIKR_PRESETS } from "@/lib/tasbih-data";
 import { fill, REPORT_TEXTS } from "@/lib/report-texts";
 import { SADAQAH_CATEGORY_LABELS } from "@/lib/sadaqah-texts";
 import { SALAT_TRACKER_TEXTS } from "@/lib/salat-tracker-texts";
@@ -51,6 +53,10 @@ function Empty({ text, href, action }: { text: string; href: string; action: str
   );
 }
 
+function Failed({ lang }: { lang: TransLang }) {
+  return <p role="alert" className="py-4 text-center text-sm text-red-700">{ACTION_TEXTS[lang].loadFailed}</p>;
+}
+
 function Prayers({ report, lang }: { report: SalatReport; lang: TransLang }) {
   const t = REPORT_TEXTS[lang];
   const names = SALAT_TRACKER_TEXTS[lang];
@@ -81,7 +87,7 @@ function Prayers({ report, lang }: { report: SalatReport; lang: TransLang }) {
             </div>
             <div className="flex h-2.5 overflow-hidden rounded-full bg-gray-100 print:[print-color-adjust:exact]" aria-hidden>
               {PARTS.map((p) => (
-                <span key={p.key} className={p.color} style={{ width: `${(count[p.key] / report.days.length) * 100}%` }} />
+                <span key={p.key} className={p.color} style={{ width: `${(count[p.key] / (countOf(count) || 1)) * 100}%` }} />
               ))}
             </div>
           </li>
@@ -116,9 +122,11 @@ interface MyReportProps {
   tasbih: TasbihSession[];
   zakat: ZakatRecord[];
   fetchPayments: (recordId: string) => Promise<ZakatPayment[]>;
+  /** Which of the above could not be read: said so, and not shown as nothing. */
+  failed: { salat: boolean; sadaqah: boolean; tasbih: boolean; zakat: boolean };
 }
 
-export function MyReport({ lang, currency, salat, sadaqah, tasbih, zakat, fetchPayments }: MyReportProps) {
+export function MyReport({ lang, currency, salat, sadaqah, tasbih, zakat, fetchPayments, failed }: MyReportProps) {
   const t = REPORT_TEXTS[lang];
   const [period, setPeriod] = useState<Period>("month");
   const { current, previous } = periodRanges(period);
@@ -168,11 +176,13 @@ export function MyReport({ lang, currency, salat, sadaqah, tasbih, zakat, fetchP
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Panel title={t.salat} icon={ClipboardCheck} className="lg:col-span-3">
-          {prayers ? <Prayers report={prayers} lang={lang} /> : <Empty text={t.noSalat} href="/salat-tracker" action={SALAT_TRACKER_TEXTS[lang].pageTitle} />}
+          {failed.salat ? <Failed lang={lang} /> : prayers ? <Prayers report={prayers} lang={lang} /> : <Empty text={t.noSalat} href="/salat-tracker" action={SALAT_TRACKER_TEXTS[lang].pageTitle} />}
         </Panel>
 
         <Panel title={fill(t.zakat, { year })} icon={Calculator}>
-          {!record ? (
+          {failed.zakat ? (
+            <Failed lang={lang} />
+          ) : !record ? (
             <Empty text={t.noZakat} href="/calculator" action={t.calculate} />
           ) : paid === null ? (
             <Skeleton className="h-24 w-full" />
@@ -189,13 +199,15 @@ export function MyReport({ lang, currency, salat, sadaqah, tasbih, zakat, fetchP
               <div className="h-2.5 overflow-hidden rounded-full bg-gray-100" aria-hidden>
                 <div className="h-full bg-emerald-600" style={{ width: `${due > 0 ? (paid / due) * 100 : 100}%` }} />
               </div>
-              {paid >= due && <p className="text-sm text-emerald-800">{t.allPaid}</p>}
+              {due > 0 && paid >= due && <p className="text-sm text-emerald-800">{t.allPaid}</p>}
             </>
           )}
         </Panel>
 
         <Panel title={t.sadaqah} icon={Heart}>
-          {giving.count === 0 ? (
+          {failed.sadaqah ? (
+            <Failed lang={lang} />
+          ) : giving.count === 0 ? (
             <Empty text={t.noSadaqah} href="/sadaqah" action={t.sadaqah} />
           ) : (
             <>
@@ -225,7 +237,9 @@ export function MyReport({ lang, currency, salat, sadaqah, tasbih, zakat, fetchP
         </Panel>
 
         <Panel title={t.dhikr} icon={Hash}>
-          {dhikr.total === 0 ? (
+          {failed.tasbih ? (
+            <Failed lang={lang} />
+          ) : dhikr.total === 0 ? (
             <Empty text={t.noDhikr} href="/tasbih" action={t.dhikr} />
           ) : (
             <>
@@ -236,7 +250,7 @@ export function MyReport({ lang, currency, salat, sadaqah, tasbih, zakat, fetchP
               <ul className="space-y-1 text-sm">
                 {dhikr.top.map(([name, count]) => (
                   <li key={name} className="flex justify-between gap-3">
-                    <span className="truncate text-gray-700">{name}</span>
+                    <span className="truncate text-gray-700">{DHIKR_PRESETS.find((d) => d.id === name)?.transliteration ?? name}</span>
                     <span className="font-medium text-gray-900">{count.toLocaleString()}</span>
                   </li>
                 ))}

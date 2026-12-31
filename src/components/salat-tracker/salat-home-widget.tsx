@@ -13,6 +13,10 @@ import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { PrayerCheckCard } from "./prayer-check-card";
 import { JummahCard } from "./jummah-card";
+import { useToday } from "@/hooks/use-today";
+import { fardSlot } from "@/hooks/use-salat-tracker";
+import { getLocalDateStr } from "@/lib/date-utils";
+import { SaveFailed } from "@/components/ui/custom/save-failed";
 
 export function SalatHomeWidget() {
   const { isAuthenticated } = useAuth();
@@ -22,27 +26,31 @@ export function SalatHomeWidget() {
   const isRtl = lang === "ar" || lang === "ur";
 
   const tracker = useSalatTracker(formData.country);
+  const today = useToday();
 
   if (!isAuthenticated) return null;
 
-  const { stats, selectedDateRecords } = tracker;
+  const { stats } = tracker;
+  const todayRecords = tracker.records.filter((r) => r.date === today);
+  const done = new Set(todayRecords.filter((r) => r.prayer_type === "fard" && (r.status === "prayed" || r.status === "late")).map((r) => fardSlot(r.prayer_name))).size;
 
   const handleToggleStatus = (prayerName: PrayerName, status: PrayerStatus) => {
-    tracker.togglePrayer(prayerName, status);
+    tracker.togglePrayer(prayerName, status, { date: getLocalDateStr() });
   };
 
   const handleToggleJamaah = (prayerName: PrayerName, inJamaah: boolean) => {
-    const record = selectedDateRecords.find((r) => r.prayer_name === prayerName);
+    const record = todayRecords.find((r) => r.prayer_name === prayerName);
     if (record) {
       tracker.togglePrayer(prayerName, record.status, {
         in_jamaah: inJamaah,
         on_time: record.on_time,
+        date: record.date,
       });
     }
   };
 
   const handleRemove = (prayerName: PrayerName) => {
-    tracker.removePrayer(prayerName);
+    tracker.removePrayer(prayerName, getLocalDateStr());
   };
 
   const friday = isFriday();
@@ -50,7 +58,7 @@ export function SalatHomeWidget() {
     ? FARD_PRAYERS.filter((p) => p !== "dhuhr")
     : FARD_PRAYERS;
 
-  const completionPercent = Math.round((stats.todayFardCompleted / 5) * 100);
+  const completionPercent = Math.round((done / 5) * 100);
 
   return (
     <motion.section
@@ -83,7 +91,7 @@ export function SalatHomeWidget() {
                   style={{ width: `${completionPercent}%` }}
                 />
               </div>
-              <span className="text-[10px] font-semibold text-emerald-300">{stats.todayFardCompleted}/5</span>
+              <span className="text-[10px] font-semibold text-emerald-300">{done}/5</span>
             </div>
 
             {stats.currentStreak > 0 && (
@@ -97,11 +105,13 @@ export function SalatHomeWidget() {
           </div>
         </Link>
 
+        {tracker.saveFailed && <SaveFailed lang={lang} />}
+
         {/* Prayer cards */}
         <div className="p-3 space-y-1.5">
           {friday && (
             <JummahCard
-              record={selectedDateRecords.find((r) => r.prayer_name === "jummah") ?? selectedDateRecords.find((r) => r.prayer_name === "dhuhr")}
+              record={todayRecords.find((r) => r.prayer_name === "jummah") ?? todayRecords.find((r) => r.prayer_name === "dhuhr")}
               t={t}
               lang={lang}
               onToggleStatus={handleToggleStatus}
@@ -113,7 +123,7 @@ export function SalatHomeWidget() {
             <PrayerCheckCard
               key={prayer}
               prayerName={prayer}
-              record={selectedDateRecords.find((r) => r.prayer_name === prayer)}
+              record={todayRecords.find((r) => r.prayer_name === prayer)}
               t={t}
               onToggleStatus={handleToggleStatus}
               onToggleJamaah={handleToggleJamaah}

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useAuth } from "@/components/providers/auth-provider";
 import { getLocalDateStr } from "@/lib/date-utils";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 export interface TasbihSession {
   id: string;
@@ -19,6 +20,7 @@ export function useTasbihHistory() {
   const [sessions, setSessions] = useState<TasbihSession[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
+  const [failed, setFailed] = useState(false);
 
   const userId = user?.id;
   /** Whose sessions are on screen: a reload for the same person shows no placeholder. */
@@ -32,33 +34,27 @@ export function useTasbihHistory() {
     if (loadedFor.current !== userId) setIsLoading(true);
     try {
       await supabase.auth.getSession();
-      const { data, error } = await supabase
-        .from("tasbih_sessions")
-        .select("*")
-        .eq("user_id", userId)
-        .order("completed_at", { ascending: false })
-        // Enough for a year's report.
-        .limit(1000);
+      const data = await fetchAll<TasbihSession>((from, to) =>
+        supabase.from("tasbih_sessions").select("*").eq("user_id", userId).order("completed_at", { ascending: false }).order("id").range(from, to)
+      );
 
       if (id !== fetchId.current) return;
-      if (error) {
-        console.error("Failed to fetch tasbih sessions:", error.message);
-      } else {
-        loadedFor.current = userId;
-        setSessions(
-          (data || []).map((row) => ({
-            id: row.id,
-            dhikr_type: row.dhikr_type,
-            custom_text: row.custom_text || undefined,
-            target_count: row.target_count,
-            completed_count: row.completed_count,
-            completed_at: row.completed_at,
-            date: row.date,
-          }))
-        );
-      }
+      loadedFor.current = userId;
+      setFailed(false);
+      setSessions(
+        data.map((row) => ({
+          id: row.id,
+          dhikr_type: row.dhikr_type,
+          custom_text: row.custom_text || undefined,
+          target_count: row.target_count,
+          completed_count: row.completed_count,
+          completed_at: row.completed_at,
+          date: row.date,
+        }))
+      );
     } catch (err) {
       console.error("Failed to fetch tasbih sessions:", err);
+      if (id === fetchId.current) setFailed(true);
     } finally {
       if (id === fetchId.current) setIsLoading(false);
     }
@@ -148,5 +144,5 @@ export function useTasbihHistory() {
   const todaySessions = sessions.filter((s) => s.date === today);
   const todayTotal = todaySessions.reduce((sum, s) => sum + s.completed_count, 0);
 
-  return { sessions, todaySessions, todayTotal, addSession, deleteSession, isLoading, unsaved: unsaved.length, retryUnsaved };
+  return { sessions, todaySessions, todayTotal, addSession, deleteSession, isLoading, failed, unsaved: unsaved.length, retryUnsaved };
 }

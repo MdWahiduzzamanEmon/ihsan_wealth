@@ -9,6 +9,7 @@ export function useSadaqahRecords() {
   const [records, setRecords] = useState<SadaqahRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const fetchId = useRef(0);
+  const [failed, setFailed] = useState(false);
   /** Whose records are on screen: a reload for the same person shows no placeholder. */
   const loadedFor = useRef<string | null>(null);
 
@@ -31,8 +32,10 @@ export function useSadaqahRecords() {
       if (id !== fetchId.current) return;
       if (error) {
         console.error("Failed to fetch sadaqah records:", error.message);
+        setFailed(true);
       } else {
         loadedFor.current = userId;
+        setFailed(false);
         setRecords(
           (data || []).map((row) => ({
             id: row.id,
@@ -46,6 +49,7 @@ export function useSadaqahRecords() {
       }
     } catch (err) {
       console.error("Failed to fetch sadaqah records:", err);
+      setFailed(true);
     } finally {
       if (id === fetchId.current) setIsLoading(false);
     }
@@ -65,7 +69,7 @@ export function useSadaqahRecords() {
     async (record: SadaqahRecord): Promise<boolean> => {
       try {
         await supabase.auth.getSession();
-        const { error } = await supabase.from("sadaqah_records").insert({
+        const insert = () => supabase.from("sadaqah_records").insert({
           id: record.id,
           user_id: user!.id,
           amount: record.amount,
@@ -74,8 +78,13 @@ export function useSadaqahRecords() {
           date: record.date,
           notes: record.notes || null,
         });
-        // The same row sent twice is already saved.
-        if (error && error.code !== "23505") throw error;
+        let { error } = await insert();
+        // Sent before and the answer lost: store what is on the form now, which may have changed.
+        if (error?.code === "23505") {
+          await supabase.from("sadaqah_records").delete().eq("id", record.id);
+          ({ error } = await insert());
+        }
+        if (error) throw error;
         await fetchRecords();
         return true;
       } catch (err) {
@@ -108,5 +117,5 @@ export function useSadaqahRecords() {
     [supabase, fetchRecords]
   );
 
-  return { records, addRecord, deleteRecord, isLoading };
+  return { records, addRecord, deleteRecord, isLoading, failed };
 }

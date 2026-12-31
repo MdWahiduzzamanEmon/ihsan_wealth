@@ -13,17 +13,19 @@ export interface Range {
 }
 
 const day = (y: number, m: number, d: number) => getLocalDateStr(new Date(y, m, d, 12));
+/** That day of the month, or the month's last where it is shorter. */
+const sameDay = (y: number, m: number, d: number) => day(y, m, Math.min(d, new Date(y, m + 1, 0).getDate()));
 
 /** The days a period covers, and the same stretch before it to compare with. */
 export function periodRanges(period: Period, today = new Date()): { current: Range; previous: Range } {
   const y = today.getFullYear();
   const m = today.getMonth();
   if (period === "year") {
-    return { current: { from: day(y, 0, 1), to: getLocalDateStr(today) }, previous: { from: day(y - 1, 0, 1), to: day(y - 1, 11, 31) } };
+    return { current: { from: day(y, 0, 1), to: getLocalDateStr(today) }, previous: { from: day(y - 1, 0, 1), to: sameDay(y - 1, m, today.getDate()) } };
   }
   const month = (offset: number): Range => ({ from: day(y, m + offset, 1), to: day(y, m + offset + 1, 0) });
   if (period === "lastMonth") return { current: month(-1), previous: month(-2) };
-  return { current: { ...month(0), to: getLocalDateStr(today) }, previous: month(-1) };
+  return { current: { ...month(0), to: getLocalDateStr(today) }, previous: { from: month(-1).from, to: sameDay(y, m - 1, today.getDate()) } };
 }
 
 const inRange = (date: string, r: Range) => date >= r.from && date <= r.to;
@@ -54,7 +56,7 @@ export interface SalatReport {
 }
 
 /** Null when nothing was tracked in the range. Days before the first record are not held against anyone. */
-export function salatReport(records: SalatRecord[], range: Range): SalatReport | null {
+export function salatReport(records: SalatRecord[], range: Range, today = getLocalDateStr()): SalatReport | null {
   let first = "";
   const marks = new Map<string, SalatRecord>();
   for (const r of records) {
@@ -72,7 +74,8 @@ export function salatReport(records: SalatRecord[], range: Range): SalatReport |
     let prayed = 0;
     for (const count of prayers) {
       const r = marks.get(`${date}|${count.prayer}`);
-      if (!r) count.unmarked++;
+      // Today's later prayers may not have come yet.
+      if (!r) count.unmarked += date === today ? 0 : 1;
       else if (r.status === "missed") count.missed++;
       else {
         prayed++;
@@ -84,19 +87,22 @@ export function salatReport(records: SalatRecord[], range: Range): SalatReport |
     return { date, prayed };
   });
 
-  const done = (c: PrayerCount) => c.onTime + c.late;
-  const ranked = [...prayers].sort((a, b) => done(b) - done(a));
-  const differs = done(ranked[0]) !== done(ranked[ranked.length - 1]);
+  const rate = (c: PrayerCount) => (c.onTime + c.late) / (countOf(c) || 1);
+  const ranked = prayers.filter((c) => countOf(c) > 0).sort((a, b) => rate(b) - rate(a));
+  const differs = ranked.length > 1 && rate(ranked[0]) !== rate(ranked[ranked.length - 1]);
   return {
     prayers,
     days,
-    prayed: prayers.reduce((sum, c) => sum + done(c), 0),
-    expected: dates.length * FARD_PRAYERS.length,
+    prayed: prayers.reduce((sum, c) => sum + c.onTime + c.late, 0),
+    expected: prayers.reduce((sum, c) => sum + countOf(c), 0),
     jamaah,
     strongest: differs ? ranked[0].prayer : null,
     weakest: differs ? ranked[ranked.length - 1].prayer : null,
   };
 }
+
+/** How many days count for a prayer in the report. */
+export const countOf = (c: PrayerCount) => c.onTime + c.late + c.missed + c.unmarked;
 
 /** Sums by name, largest first. */
 function totals<T>(rows: T[], key: (row: T) => string, amount: (row: T) => number): [string, number][] {

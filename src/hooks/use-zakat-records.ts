@@ -105,13 +105,14 @@ export function useZakatRecords() {
     async (year: number) => {
       if (!user) return false;
       await supabase.auth.getSession();
-      const { count } = await supabase
+      const { count, error: dbError } = await supabase
         .from("zakat_records")
         .select("id", { count: "exact", head: true })
         .eq("user_id", user.id)
         .eq("year", year)
         .eq("year_type", "gregorian");
-      return Boolean(count);
+      // Unknown counts as "there may be one": asking is better than overwriting.
+      return Boolean(dbError) || Boolean(count);
     },
     [supabase, user]
   );

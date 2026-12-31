@@ -38,9 +38,9 @@ export default function ProfilePage() {
   const t = PROFILE_PAGE_TEXTS[lang];
 
   // Data hooks
-  const { fetchRecords, fetchPayments } = useZakatRecords();
-  const { records: sadaqahRecords, isLoading: sadaqahLoading } = useSadaqahRecords();
-  const { sessions: tasbihSessions, isLoading: tasbihLoading } = useTasbihHistory();
+  const { fetchRecords, fetchPayments, error: zakatError } = useZakatRecords();
+  const { records: sadaqahRecords, isLoading: sadaqahLoading, failed: sadaqahFailed } = useSadaqahRecords();
+  const { sessions: tasbihSessions, isLoading: tasbihLoading, failed: tasbihFailed } = useTasbihHistory();
   const { favorites: hadithFavorites } = useFavoriteHadiths();
   const { favorites: duaFavorites } = useFavoriteDuas();
   const salatTracker = useSalatTracker(formData.country);
@@ -216,6 +216,7 @@ export default function ProfilePage() {
                 tasbih={tasbihSessions}
                 zakat={zakatRecords}
                 fetchPayments={fetchPayments}
+                failed={{ salat: salatTracker.loadFailed, sadaqah: sadaqahFailed, tasbih: tasbihFailed, zakat: Boolean(zakatError) }}
               />
 
               {/* Zakat Overview */}

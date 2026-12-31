@@ -6,6 +6,7 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { getSalatDateContext } from "@/lib/hijri-utils";
 import { getLocalDateStr } from "@/lib/date-utils";
 import { userProfile } from "@/lib/user-profile";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 // ─── Types ───
 
@@ -96,9 +97,6 @@ export interface QazaEntry {
 
 // ─── Hook ───
 
-/** Rows asked for at a time: Supabase's own limit per request. */
-const FETCH_SIZE = 1000;
-
 export function useSalatTracker(countryCode?: string) {
   const { user, isAuthenticated, supabase } = useAuth();
   const [records, setRecords] = useState<SalatRecord[]>([]);
@@ -122,6 +120,8 @@ export function useSalatTracker(countryCode?: string) {
   /** Whose records are on screen: a reload for the same person shows no placeholder. */
   const loadedFor = useRef<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  /** The last tick, removal or qaza could not be stored. */
+  const [saveFailed, setSaveFailed] = useState(false);
 
   /** All of the signed-in person's records, or null when they could not be read. */
   const fetchRecords = useCallback(async (): Promise<SalatRecord[] | null> => {
@@ -130,19 +130,9 @@ export function useSalatTracker(countryCode?: string) {
     if (loadedFor.current !== userId) setIsLoading(true);
     try {
       await supabase.auth.getSession();
-      const rows: SalatRecord[] = [];
-      for (let from = 0; ; from += FETCH_SIZE) {
-        const { data, error } = await supabase
-          .from("salat_records")
-          .select("*")
-          .eq("user_id", userId)
-          .order("date", { ascending: false })
-          .order("id")
-          .range(from, from + FETCH_SIZE - 1);
-        if (error) throw error;
-        rows.push(...((data || []) as SalatRecord[]));
-        if (!data || data.length < FETCH_SIZE) break;
-      }
+      const rows = await fetchAll<SalatRecord>((from, to) =>
+        supabase.from("salat_records").select("*").eq("user_id", userId).order("date", { ascending: false }).order("id").range(from, to)
+      );
       if (id !== fetchId.current) return null;
       loadedFor.current = userId;
       setRecords(rows);
@@ -183,6 +173,7 @@ export function useSalatTracker(countryCode?: string) {
       const in_jamaah = options?.in_jamaah ?? false;
       const on_time = options?.on_time ?? (status === "prayed");
 
+      setSaveFailed(false);
       try {
         await supabase.auth.getSession();
         const { error } = await supabase.from("salat_records").upsert(
@@ -199,6 +190,7 @@ export function useSalatTracker(countryCode?: string) {
         );
         if (error) {
           console.error("Failed to toggle prayer:", error.message);
+          setSaveFailed(true);
         } else {
           const freshRecords = await fetchRecords();
           // Update streak cache with fresh records
@@ -206,6 +198,7 @@ export function useSalatTracker(countryCode?: string) {
         }
       } catch (err) {
         console.error("Failed to toggle prayer:", err);
+        setSaveFailed(true);
       }
     },
     [supabase, user, selectedDate, fetchRecords]
@@ -216,6 +209,7 @@ export function useSalatTracker(countryCode?: string) {
     async (prayerName: PrayerName, date?: string) => {
       if (!user) return;
       const targetDate = date || selectedDate;
+      setSaveFailed(false);
       try {
         await supabase.auth.getSession();
         const { error } = await supabase
@@ -226,12 +220,14 @@ export function useSalatTracker(countryCode?: string) {
           .eq("prayer_name", prayerName);
         if (error) {
           console.error("Failed to remove prayer:", error.message);
+          setSaveFailed(true);
         } else {
           const freshRecords = await fetchRecords();
           updateStreakCache(freshRecords);
         }
       } catch (err) {
         console.error("Failed to remove prayer:", err);
+        setSaveFailed(true);
       }
     },
     [supabase, user, selectedDate, fetchRecords]
@@ -259,9 +255,11 @@ export function useSalatTracker(countryCode?: string) {
           });
           if (error) {
             console.error("Failed to log qaza:", error.message);
+            setSaveFailed(true);
           }
         } catch (err) {
           console.error("Failed to log qaza:", err);
+          setSaveFailed(true);
         }
       }
       const freshRecords = await fetchRecords();
@@ -516,6 +514,7 @@ export function useSalatTracker(countryCode?: string) {
     // Loading
     isLoading,
     loadFailed,
+    saveFailed,
   };
 }
 

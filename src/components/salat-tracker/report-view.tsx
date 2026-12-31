@@ -153,10 +153,8 @@ export function ReportView({ records, stats, t, getRecordsForRange }: ReportView
       const isFriday = d.getDay() === 5;
       for (const prayer of FARD_PRAYERS) {
         // On Fridays, look for jummah record instead of dhuhr
-        const lookupName = (prayer === "dhuhr" && isFriday) ? "jummah" : prayer;
-        const record = periodRecords.find(
-          (r) => r.date === dateStr && r.prayer_name === lookupName
-        );
+        const onDay = (name: string) => periodRecords.find((r) => r.date === dateStr && r.prayer_name === name);
+        const record = (prayer === "dhuhr" && isFriday ? onDay("jummah") : undefined) ?? onDay(prayer);
         result.push({
           day: dayName,
           prayer,

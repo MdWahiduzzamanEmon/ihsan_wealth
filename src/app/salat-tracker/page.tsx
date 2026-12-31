@@ -22,6 +22,7 @@ import { SalatReportExport } from "@/components/salat-tracker/salat-report-expor
 import { Button } from "@/components/ui/button";
 import type { PrayerName, PrayerStatus } from "@/hooks/use-salat-tracker";
 import { ACTION_TEXTS } from "@/lib/action-texts";
+import { SaveFailed } from "@/components/ui/custom/save-failed";
 
 type Tab = "today" | "reports" | "leaderboard" | "qaza";
 
@@ -129,6 +130,7 @@ export default function SalatTrackerPage() {
               </div>
 
               {/* Tab content */}
+              {tracker.saveFailed && <SaveFailed lang={lang} />}
               {tracker.loadFailed && (
                 <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm text-red-700">{ACTION_TEXTS[lang].loadFailed}</p>
               )}
