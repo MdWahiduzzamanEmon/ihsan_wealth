@@ -54,12 +54,14 @@ export default function DuasPage() {
           d.arabic.includes(searchQuery) ||
           d.transliteration.toLowerCase().includes(q) ||
           d.translation.toLowerCase().includes(q) ||
+          d.translations?.[lang]?.toLowerCase().includes(q) ||
+          d.note?.[lang].toLowerCase().includes(q) ||
           d.source.toLowerCase().includes(q),
       );
     }
 
     return result;
-  }, [activeCategory, showFavorites, searchQuery, favoriteDuas]);
+  }, [activeCategory, showFavorites, searchQuery, favoriteDuas, lang]);
   const { page, pages, go, onPage } = usePaged(filteredDuas, 10, `${activeCategory}-${showFavorites}-${searchQuery}`);
 
   const isRtl = lang === "ar" || lang === "ur";

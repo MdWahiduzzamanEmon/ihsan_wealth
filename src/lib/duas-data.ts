@@ -1,4 +1,8 @@
+import { MORE_DUAS } from "@/lib/duas-more";
+import type { TransLang } from "@/lib/islamic-content";
+
 export type DuaCategory =
+  | "ramadan"
   | "durud"
   | "munajat"
   | "friday"
@@ -19,11 +23,14 @@ export interface Dua {
   transliteration: string;
   translation: string;
   translations?: Partial<Record<string, string>>;
+  /** When it is read, and how sound the narration is where that needs saying. */
+  note?: Record<TransLang, string>;
   source: string;
   category: DuaCategory;
 }
 
 export const DUA_CATEGORIES: { id: DuaCategory; label: string; labelAr: string; emoji: string }[] = [
+  { id: "ramadan", label: "Rajab & Ramadan", labelAr: "رجب ورمضان", emoji: "🌙" },
   { id: "durud", label: "Durud / Salawat", labelAr: "الصلاة على النبي ﷺ", emoji: "🌹" },
   { id: "munajat", label: "Munajat / Prayers", labelAr: "المناجاة", emoji: "🤲" },
   { id: "friday", label: "Friday / Jummah", labelAr: "الجمعة", emoji: "🕌" },
@@ -965,4 +972,6 @@ export const DUAS: Dua[] = [
     source: "Al-Bukhari 11:213, Muslim 4:2076",
     category: "general",
   },
+
+  ...MORE_DUAS,
 ];

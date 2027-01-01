@@ -1,5 +1,6 @@
 "use client";
 
+import type { TransLang } from "@/lib/islamic-content";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -65,6 +66,10 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
         <div className="h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-emerald-500" />
 
         <CardContent className="p-5 sm:p-6">
+          {dua.note && (
+            <p className="mb-2 text-center text-xs font-medium text-emerald-800">{dua.note[(lang || "en") as TransLang]}</p>
+          )}
+
           {/* Arabic text */}
           <div className="relative">
             <p

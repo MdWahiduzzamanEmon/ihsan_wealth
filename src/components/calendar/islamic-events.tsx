@@ -46,6 +46,7 @@ const UI_TEXTS: Record<
   {
     title: string;
     upcoming: string;
+    estimate: string;
     earlier: string;
     celebration: string;
     observance: string;
@@ -56,6 +57,7 @@ const UI_TEXTS: Record<
   en: {
     title: "Islamic Events",
     upcoming: "Upcoming Events",
+    estimate: "Dates are estimates; they depend on the sighting of the moon.",
     earlier: "Earlier This Year",
     celebration: "Celebration",
     observance: "Observance",
@@ -65,6 +67,7 @@ const UI_TEXTS: Record<
   bn: {
     title: "ইসলামী ঘটনাবলী",
     upcoming: "আসন্ন ঘটনাসমূহ",
+    estimate: "তারিখগুলো আনুমানিক; চাঁদ দেখার ওপর নির্ভর করে।",
     earlier: "এই বছরের আগের ঘটনা",
     celebration: "উৎসব",
     observance: "পালনীয়",
@@ -74,6 +77,7 @@ const UI_TEXTS: Record<
   ur: {
     title: "اسلامی واقعات",
     upcoming: "آنے والے واقعات",
+    estimate: "تاریخیں اندازاً ہیں؛ چاند دیکھنے پر منحصر ہیں۔",
     earlier: "اس سال پہلے",
     celebration: "جشن",
     observance: "تعظیم",
@@ -83,6 +87,7 @@ const UI_TEXTS: Record<
   ar: {
     title: "المناسبات الإسلامية",
     upcoming: "المناسبات القادمة",
+    estimate: "التواريخ تقديرية وتتوقف على رؤية الهلال.",
     earlier: "في وقت سابق هذا العام",
     celebration: "احتفال",
     observance: "مناسبة",
@@ -92,6 +97,7 @@ const UI_TEXTS: Record<
   tr: {
     title: "İslami Etkinlikler",
     upcoming: "Yaklaşan Etkinlikler",
+    estimate: "Tarihler tahminidir; hilalin görülmesine bağlıdır.",
     earlier: "Bu Yıl Daha Önce",
     celebration: "Kutlama",
     observance: "Anma",
@@ -101,6 +107,7 @@ const UI_TEXTS: Record<
   ms: {
     title: "Peristiwa Islam",
     upcoming: "Peristiwa Akan Datang",
+    estimate: "Tarikh ini anggaran; bergantung pada rukyah anak bulan.",
     earlier: "Awal Tahun Ini",
     celebration: "Perayaan",
     observance: "Peringatan",
@@ -110,6 +117,7 @@ const UI_TEXTS: Record<
   id: {
     title: "Peristiwa Islam",
     upcoming: "Peristiwa Mendatang",
+    estimate: "Tanggal ini perkiraan; bergantung pada rukyat hilal.",
     earlier: "Awal Tahun Ini",
     celebration: "Perayaan",
     observance: "Peringatan",
@@ -193,6 +201,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
           <h3 className="text-sm font-medium text-emerald-700 mb-3 uppercase tracking-wider">
             {t.upcoming}
           </h3>
+          <p className="-mt-2 mb-3 text-xs text-gray-600">{t.estimate}</p>
           <motion.div
             variants={containerVariants}
             initial="hidden"

@@ -1,5 +1,6 @@
 import { gregorianToHijri, getHijriAdjustment } from "@/lib/hijri-utils";
 import type { TransLang } from "@/lib/islamic-content";
+import { RAJAB_DUA } from "@/lib/duas-more";
 
 // ─── Occasion definitions ───
 
@@ -514,6 +515,23 @@ export const MAWLID: Occasion = {
   ],
 };
 
+export const RAJAB_SHABAN: Occasion = {
+  id: "rajab-shaban",
+  arabic: RAJAB_DUA.arabic,
+  greeting: {
+    en: "Dua for Rajab and Sha'ban",
+    bn: "রজব ও শাবানের দু'আ",
+    ur: "رجب و شعبان کی دعا",
+    ar: "دعاء رجب وشعبان",
+    tr: "Recep ve Şaban duası",
+    ms: "Doa Rejab dan Syaaban",
+    id: "Doa Rajab dan Sya'ban",
+  },
+  reference: { en: RAJAB_DUA.translation, ...(RAJAB_DUA.translations as Omit<Record<TransLang, string>, "en">) },
+  source: RAJAB_DUA.source,
+  theme: "teal",
+};
+
 // ─── Detect active occasions ───
 
 export function getActiveOccasions(countryCode: string): Occasion[] {
@@ -537,6 +555,7 @@ export function getActiveOccasions(countryCode: string): Occasion[] {
 
   // Rajab
   if (month === 7 && day === 27) occasions.push(ISRA_MIRAJ);
+  if (month === 7 || month === 8) occasions.push(RAJAB_SHABAN);
 
   // Sha'ban
   if (month === 8 && (day === 14 || day === 15)) occasions.push(SHAB_E_BARAT);

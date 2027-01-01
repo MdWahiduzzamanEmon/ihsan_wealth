@@ -16,6 +16,7 @@ const FILTER_TEXTS: Record<TransLang, {
     all: "All",
     favorites: "Favorites",
     categories: {
+      ramadan: "Rajab & Ramadan",
       durud: "Durud / Salawat",
       munajat: "Munajat / Prayers",
       friday: "Friday / Jummah",
@@ -36,6 +37,7 @@ const FILTER_TEXTS: Record<TransLang, {
     all: "সব",
     favorites: "পছন্দের",
     categories: {
+      ramadan: "রজব ও রমজান",
       durud: "দুরূদ / সালাওয়াত",
       munajat: "মুনাজাত / প্রার্থনা",
       friday: "জুমআ",
@@ -56,6 +58,7 @@ const FILTER_TEXTS: Record<TransLang, {
     all: "سب",
     favorites: "پسندیدہ",
     categories: {
+      ramadan: "رجب و رمضان",
       durud: "درود / صلوات",
       munajat: "مناجات / دعائیں",
       friday: "جمعہ",
@@ -76,6 +79,7 @@ const FILTER_TEXTS: Record<TransLang, {
     all: "الكل",
     favorites: "المفضلة",
     categories: {
+      ramadan: "رجب ورمضان",
       durud: "الصلاة على النبي ﷺ",
       munajat: "المناجاة",
       friday: "الجمعة",
@@ -96,6 +100,7 @@ const FILTER_TEXTS: Record<TransLang, {
     all: "Tumü",
     favorites: "Favoriler",
     categories: {
+      ramadan: "Recep ve Ramazan",
       durud: "Salavat",
       munajat: "Münâcât / Dualar",
       friday: "Cuma",
@@ -116,6 +121,7 @@ const FILTER_TEXTS: Record<TransLang, {
     all: "Semua",
     favorites: "Kegemaran",
     categories: {
+      ramadan: "Rejab & Ramadan",
       durud: "Selawat",
       munajat: "Munajat / Doa",
       friday: "Jumaat",
@@ -136,6 +142,7 @@ const FILTER_TEXTS: Record<TransLang, {
     all: "Semua",
     favorites: "Favorit",
     categories: {
+      ramadan: "Rajab & Ramadan",
       durud: "Shalawat",
       munajat: "Munajat / Doa",
       friday: "Jumat",
