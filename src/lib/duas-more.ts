@@ -10,7 +10,7 @@ const note = (en: string, bn: string, ur: string, ar: string, tr: string, ms: st
 export const RAJAB_DUA: Dua = {
   id: "rajab-shaban",
   arabic: "اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ، وَبَلِّغْنَا رَمَضَانَ",
-  transliteration: "Allahumma barik lana fi Rajaba wa Sha'ban, wa ballighna Ramadan.",
+  transliteration: "Allahumma barik lana fi Rajabin wa Sha'bana, wa ballighna Ramadan.",
   translation: "O Allah, bless us in Rajab and Sha'ban, and let us reach Ramadan.",
   translations: {
     bn: "হে আল্লাহ, রজব ও শাবান মাসে আমাদের বরকত দিন এবং আমাদের রমজান পর্যন্ত পৌঁছে দিন।",
@@ -29,7 +29,7 @@ export const RAJAB_DUA: Dua = {
     "Pada bulan Rejab dan Syaaban. Sanad riwayat ini lemah; boleh dibaca sebagai doa umum.",
     "Pada bulan Rajab dan Sya'ban. Sanad riwayat ini lemah; boleh dibaca sebagai doa umum.",
   ),
-  source: "Musnad Ahmad 2346, Al-Bayhaqi (Shu'ab al-Iman) — weak chain",
+  source: "Al-Bayhaqi (Shu'ab al-Iman 3534), At-Tabarani (Al-Awsat 3939) — weak chain",
   category: "ramadan",
 };
 
@@ -47,7 +47,7 @@ export const MORE_DUAS: Dua[] = [
       ar: "اللهم أهلله علينا باليمن والإيمان والسلامة والإسلام ربي وربك الله.",
     },
     note: note("When you see the new moon", "নতুন চাঁদ দেখলে", "نیا چاند دیکھ کر", "عند رؤية الهلال", "Hilali görünce", "Apabila melihat anak bulan", "Saat melihat hilal"),
-    source: "At-Tirmidhi 3451",
+    source: "At-Tirmidhi 3451 — hasan gharib",
     category: "ramadan",
   },
   {
@@ -61,13 +61,13 @@ export const MORE_DUAS: Dua[] = [
       ar: "نويت أن أصوم غدا من شهر رمضان المبارك فرضا لك يا الله، فتقبل مني إنك أنت السميع العليم.",
     },
     note: note(
-      "Intention at suhoor. These words are not from a hadith; the intention in the heart is enough.",
-      "সাহরির সময় রোজার নিয়ত। এটি হাদিসের শব্দ নয়; মনে নিয়ত করাই যথেষ্ট।",
-      "سحری کے وقت روزے کی نیت۔ یہ الفاظ حدیث کے نہیں؛ دل کی نیت کافی ہے۔",
-      "نية الصوم وقت السحور. ليست هذه الألفاظ من الحديث، وتكفي نية القلب.",
-      "Sahurda oruç niyeti. Bu sözler hadisten değildir; kalben niyet yeterlidir.",
-      "Niat puasa ketika sahur. Lafaz ini bukan daripada hadis; niat di hati sudah memadai.",
-      "Niat puasa saat sahur. Lafal ini bukan dari hadis; niat dalam hati sudah cukup.",
+      "The intention for the coming day's fast, at night or at suhoor. These words are not from a hadith; the intention in the heart is enough.",
+      "রাতে বা সাহরির সময় আসন্ন দিনের রোজার নিয়ত। এটি হাদিসের শব্দ নয়; মনে নিয়ত করাই যথেষ্ট।",
+      "رات کو یا سحری کے وقت آنے والے دن کے روزے کی نیت۔ یہ الفاظ حدیث کے نہیں؛ دل کی نیت کافی ہے۔",
+      "نية صوم اليوم القادم، ليلًا أو وقت السحور. ليست هذه الألفاظ من الحديث، وتكفي نية القلب.",
+      "Gece ya da sahurda, gelen günün orucu için niyet. Bu sözler hadisten değildir; kalben niyet yeterlidir.",
+      "Niat puasa hari yang akan datang, pada malam atau ketika sahur. Lafaz ini bukan daripada hadis; niat di hati sudah memadai.",
+      "Niat puasa untuk hari yang akan datang, pada malam hari atau saat sahur. Lafal ini bukan dari hadis; niat dalam hati sudah cukup.",
     ),
     source: "Common wording — not from a hadith",
     category: "ramadan",

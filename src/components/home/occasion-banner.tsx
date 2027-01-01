@@ -220,6 +220,7 @@ export function OccasionBanner({ lang, countryCode }: OccasionBannerProps) {
                   <p className={`text-xs ${t.ref} leading-relaxed`}>
                     &ldquo;{occasion.reference[lang]}&rdquo;
                   </p>
+                  {occasion.note && <p className={`text-xs ${t.heading} mt-1.5 leading-relaxed`}>{occasion.note[lang]}</p>}
                   <p className={`text-[10px] ${t.source} mt-1 font-medium`}>
                     — {occasion.source}
                   </p>

@@ -19,6 +19,8 @@ export interface Occasion {
   greeting: Record<TransLang, string>;
   reference: Record<TransLang, string>;
   source: string;
+  /** Shown under the reference: when it is read, and how sound the narration is. */
+  note?: Record<TransLang, string>;
   theme: "emerald" | "amber" | "violet" | "rose" | "blue" | "teal";
   recommendedSurahs?: RecommendedSurah[];
 }
@@ -529,6 +531,7 @@ export const RAJAB_SHABAN: Occasion = {
   },
   reference: { en: RAJAB_DUA.translation, ...(RAJAB_DUA.translations as Omit<Record<TransLang, string>, "en">) },
   source: RAJAB_DUA.source,
+  note: RAJAB_DUA.note,
   theme: "teal",
 };
 
@@ -555,10 +558,12 @@ export function getActiveOccasions(countryCode: string): Occasion[] {
 
   // Rajab
   if (month === 7 && day === 27) occasions.push(ISRA_MIRAJ);
-  if (month === 7 || month === 8) occasions.push(RAJAB_SHABAN);
 
   // Sha'ban
   if (month === 8 && (day === 14 || day === 15)) occasions.push(SHAB_E_BARAT);
+
+  // The two months before Ramadan, after that day's own occasion.
+  if (month === 7 || month === 8) occasions.push(RAJAB_SHABAN);
 
   // Ramadan
   if (month === 9) {

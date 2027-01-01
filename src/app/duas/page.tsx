@@ -19,6 +19,9 @@ import { Footer } from "@/components/layout/footer";
 import { BookOpen } from "lucide-react";
 import { isFriday } from "@/lib/hijri-utils";
 
+/** One spelling for both sides of a search: য় typed as one letter or two, and the Turkish dotted İ. */
+const fold = (text: string) => text.normalize("NFC").toLowerCase().replace(/\u0307/g, "");
+
 export default function DuasPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<DuaCategory | "all">(
@@ -47,16 +50,12 @@ export default function DuasPage() {
     }
 
     // Search filter
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      result = result.filter(
-        (d) =>
-          d.arabic.includes(searchQuery) ||
-          d.transliteration.toLowerCase().includes(q) ||
-          d.translation.toLowerCase().includes(q) ||
-          d.translations?.[lang]?.toLowerCase().includes(q) ||
-          d.note?.[lang].toLowerCase().includes(q) ||
-          d.source.toLowerCase().includes(q),
+    const q = fold(searchQuery.trim());
+    if (q) {
+      result = result.filter((d) =>
+        [d.arabic, d.transliteration, d.translation, d.source, d.translations?.[lang], d.note?.[lang]].some(
+          (field) => field && fold(field).includes(q),
+        ),
       );
     }
 
