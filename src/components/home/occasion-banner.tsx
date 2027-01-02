@@ -1,5 +1,6 @@
 "use client";
 
+import { sourceText } from "@/lib/source-text";
 import { useMemo, useRef, useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -222,7 +223,7 @@ export function OccasionBanner({ lang, countryCode }: OccasionBannerProps) {
                   </p>
                   {occasion.note && <p className={`text-xs ${t.heading} mt-1.5 leading-relaxed`}>{occasion.note[lang]}</p>}
                   <p className={`text-[10px] ${t.source} mt-1 font-medium`}>
-                    — {occasion.source}
+                    — {sourceText(occasion.source, lang)}
                   </p>
                 </div>
               </div>

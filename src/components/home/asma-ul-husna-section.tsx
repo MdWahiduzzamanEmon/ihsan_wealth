@@ -1,5 +1,6 @@
 "use client";
 
+import { pronunciation } from "@/lib/bangla-pronunciation";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -141,7 +142,7 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
                       <Volume2 className={`h-3.5 w-3.5 transition-colors ${speaking && current === currentName.arabic ? "text-emerald-600" : "text-amber-600"}`} />
                     )}
                     <span className="text-lg sm:text-xl font-semibold text-amber-700">
-                      {currentName.transliteration}
+                      {pronunciation(currentName.arabic, currentName.transliteration, lang)}
                     </span>
                   </div>
                 </button>
@@ -224,7 +225,7 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
 
               {/* Transliteration */}
               <div className="text-[9px] sm:text-[10px] text-gray-500 mt-0.5 truncate">
-                {name.transliteration}
+                {pronunciation(name.arabic, name.transliteration, lang)}
               </div>
 
               {/* Meaning - hidden on mobile */}

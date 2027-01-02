@@ -1,5 +1,6 @@
 "use client";
 
+import { pronunciation } from "@/lib/bangla-pronunciation";
 import { Pager, usePaged } from "@/components/ui/custom/pager";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -81,6 +82,7 @@ export default function NinetyNineNamesPage() {
         const q = search.toLowerCase();
         return (
           n.transliteration.toLowerCase().includes(q) ||
+          pronunciation(n.arabic, "", lang).includes(q) ||
           n.meaning[lang].toLowerCase().includes(q) ||
           n.meaning.en.toLowerCase().includes(q) ||
           n.arabic.includes(search)
@@ -149,7 +151,7 @@ export default function NinetyNineNamesPage() {
             className="w-full rounded-2xl border border-amber-200 bg-amber-50/60 px-4 py-4 text-center transition-colors hover:border-amber-300 aria-pressed:ring-2 aria-pressed:ring-amber-300"
           >
             <span className="font-arabic block text-4xl text-emerald-900" dir="rtl" lang="ar">{ALLAH_NAME.arabic}</span>
-            <span className="mt-1 block text-sm font-semibold text-amber-800">{ALLAH_NAME.transliteration}</span>
+            <span className="mt-1 block text-sm font-semibold text-amber-800">{pronunciation(ALLAH_NAME.arabic, ALLAH_NAME.transliteration, lang)}</span>
             <span className="mt-1 block text-xs text-gray-600">{ALLAH_NAME.shortDescription[lang]}</span>
           </button>
         </div>
@@ -196,7 +198,7 @@ export default function NinetyNineNamesPage() {
                           {name.arabic}
                         </span>
                         {/* The card's click bubbles up from here, so the button needs none of its own; it makes the card usable by keyboard. */}
-                        <button type="button" className="shrink-0 rounded-full p-1.5" aria-label={name.transliteration} aria-pressed={isActive}>
+                        <button type="button" className="shrink-0 rounded-full p-1.5" aria-label={pronunciation(name.arabic, name.transliteration, lang)} aria-pressed={isActive}>
                           {isLoading ? (
                             <Loader2 className="h-3.5 w-3.5 text-emerald-500 animate-spin" />
                           ) : (
@@ -207,7 +209,7 @@ export default function NinetyNineNamesPage() {
 
                       {/* Transliteration */}
                       <div className="text-sm font-semibold text-amber-700 mt-0.5">
-                        {name.transliteration}
+                        {pronunciation(name.arabic, name.transliteration, lang)}
                       </div>
 
                       {/* Meaning */}

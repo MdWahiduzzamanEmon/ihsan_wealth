@@ -1,5 +1,6 @@
 "use client";
 
+import { pronunciation } from "@/lib/bangla-pronunciation";
 import type { TransLang } from "@/lib/islamic-content";
 import type { PrayerStep } from "@/lib/how-to-pray-data";
 
@@ -10,6 +11,7 @@ interface PrayerStepCardProps {
 }
 
 export function PrayerStepCard({ step, lang, isRtl }: PrayerStepCardProps) {
+  const say = pronunciation(step.arabic ?? "", step.transliteration ?? "", lang);
   return (
     <div className="flex gap-3 sm:gap-4" dir={isRtl ? "rtl" : "ltr"}>
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700">
@@ -32,9 +34,9 @@ export function PrayerStepCard({ step, lang, isRtl }: PrayerStepCardProps) {
             <p className="relative font-arabic text-lg sm:text-xl leading-relaxed text-amber-300/90 text-center" dir="rtl">
               {step.arabic}
             </p>
-            {step.transliteration && (
+            {say && (
               <p className="relative text-xs sm:text-sm text-emerald-200/70 text-center mt-2 italic">
-                {step.transliteration}
+                {say}
               </p>
             )}
             {step.meaning[lang] && (

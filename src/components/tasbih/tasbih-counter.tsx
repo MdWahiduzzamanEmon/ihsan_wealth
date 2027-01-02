@@ -1,5 +1,6 @@
 "use client";
 
+import { pronunciation } from "@/lib/bangla-pronunciation";
 import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { RotateCcw, Check, ChevronDown, ChevronUp } from "lucide-react";
@@ -99,7 +100,7 @@ export function TasbihCounter({ lang, onSessionComplete }: TasbihCounterProps) {
               ☽
             </span>
             <div className="text-left">
-              <p className="text-sm font-semibold text-gray-800">{selectedPreset.transliteration}</p>
+              <p className="text-sm font-semibold text-gray-800">{pronunciation(selectedPreset.arabic, selectedPreset.transliteration, lang)}</p>
               <p className="text-xs text-gray-500">{selectedPreset.translations[lang]}</p>
             </div>
           </div>
@@ -127,7 +128,7 @@ export function TasbihCounter({ lang, onSessionComplete }: TasbihCounterProps) {
                   >
                     <span className={`inline-flex h-7 w-7 items-center justify-center rounded-md ${preset.iconBg} text-xs`}>☽</span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">{preset.transliteration}</p>
+                      <p className="text-sm font-medium truncate">{pronunciation(preset.arabic, preset.transliteration, lang)}</p>
                       <p className="text-xs text-gray-500 truncate">
                         <span className="font-arabic">{preset.arabic}</span>
                         <span className="mx-1">·</span>

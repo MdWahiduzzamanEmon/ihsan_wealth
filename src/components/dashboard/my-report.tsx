@@ -14,7 +14,7 @@ import { formatCurrency } from "@/lib/format";
 import type { TransLang } from "@/lib/islamic-content";
 import { countOf, PERIODS, periodRanges, sadaqahReport, salatReport, tasbihReport, type Period, type SalatReport } from "@/lib/report";
 import { ACTION_TEXTS } from "@/lib/action-texts";
-import { DHIKR_PRESETS } from "@/lib/tasbih-data";
+import { presetLabel } from "@/lib/tasbih-data";
 import { fill, REPORT_TEXTS } from "@/lib/report-texts";
 import { SADAQAH_CATEGORY_LABELS } from "@/lib/sadaqah-texts";
 import { SALAT_TRACKER_TEXTS } from "@/lib/salat-tracker-texts";
@@ -250,7 +250,7 @@ export function MyReport({ lang, currency, salat, sadaqah, tasbih, zakat, fetchP
               <ul className="space-y-1 text-sm">
                 {dhikr.top.map(([name, count]) => (
                   <li key={name} className="flex justify-between gap-3">
-                    <span className="truncate text-gray-700">{DHIKR_PRESETS.find((d) => d.id === name)?.transliteration ?? name}</span>
+                    <span className="truncate text-gray-700">{presetLabel(name, lang)}</span>
                     <span className="font-medium text-gray-900">{count.toLocaleString()}</span>
                   </li>
                 ))}

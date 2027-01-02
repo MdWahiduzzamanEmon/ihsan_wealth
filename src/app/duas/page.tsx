@@ -1,5 +1,7 @@
 "use client";
 
+import { pronunciation } from "@/lib/bangla-pronunciation";
+import { sourceText } from "@/lib/source-text";
 import { useState, useMemo } from "react";
 import { useFavoriteDuas } from "@/hooks/use-favorite-duas";
 import { DUAS, type DuaCategory } from "@/lib/duas-data";
@@ -53,7 +55,7 @@ export default function DuasPage() {
     const q = fold(searchQuery.trim());
     if (q) {
       result = result.filter((d) =>
-        [d.arabic, d.transliteration, d.translation, d.source, d.translations?.[lang], d.note?.[lang]].some(
+        [d.arabic, d.transliteration, d.translation, d.source, d.translations?.[lang], d.note?.[lang], pronunciation(d.arabic, "", lang), sourceText(d.source, lang)].some(
           (field) => field && fold(field).includes(q),
         ),
       );

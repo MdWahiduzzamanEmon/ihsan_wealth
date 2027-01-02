@@ -1,5 +1,7 @@
 "use client";
 
+import { pronunciation } from "@/lib/bangla-pronunciation";
+import { sourceText } from "@/lib/source-text";
 import type { TransLang } from "@/lib/islamic-content";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,14 +14,14 @@ import { staggerItem } from "@/lib/animations";
 import { useDuaSpeech } from "@/hooks/use-dua-speech";
 import { DUA_RECITER, duaRecitationUrls } from "@/lib/dua-recitations";
 
-const DUA_CARD_TEXTS: Record<string, { loginRequired: string; signIn: string; removeFromFavorites: string; addToFavorites: string }> = {
-  en: { loginRequired: "Login required to save favorites", signIn: "Sign in", removeFromFavorites: "Remove from favorites", addToFavorites: "Add to favorites" },
-  bn: { loginRequired: "পছন্দ সংরক্ষণ করতে লগইন প্রয়োজন", signIn: "সাইন ইন", removeFromFavorites: "পছন্দ থেকে সরান", addToFavorites: "পছন্দে যোগ করুন" },
-  ur: { loginRequired: "پسندیدہ محفوظ کرنے کے لیے لاگ ان ضروری ہے", signIn: "سائن ان", removeFromFavorites: "پسندیدہ سے ہٹائیں", addToFavorites: "پسندیدہ میں شامل کریں" },
-  ar: { loginRequired: "يتطلب تسجيل الدخول لحفظ المفضلة", signIn: "تسجيل الدخول", removeFromFavorites: "إزالة من المفضلة", addToFavorites: "إضافة إلى المفضلة" },
-  tr: { loginRequired: "Favorilere kaydetmek icin giris gerekli", signIn: "Giris Yap", removeFromFavorites: "Favorilerden kaldir", addToFavorites: "Favorilere ekle" },
-  ms: { loginRequired: "Log masuk diperlukan untuk menyimpan kegemaran", signIn: "Log Masuk", removeFromFavorites: "Buang dari kegemaran", addToFavorites: "Tambah ke kegemaran" },
-  id: { loginRequired: "Login diperlukan untuk menyimpan favorit", signIn: "Masuk", removeFromFavorites: "Hapus dari favorit", addToFavorites: "Tambah ke favorit" },
+const DUA_CARD_TEXTS: Record<string, { loginRequired: string; signIn: string; removeFromFavorites: string; addToFavorites: string; showFull: string; showLess: string; listen: string; stop: string; copy: string }> = {
+  en: { loginRequired: "Login required to save favorites", signIn: "Sign in", removeFromFavorites: "Remove from favorites", addToFavorites: "Add to favorites", showFull: "Show full dua", showLess: "Show less", listen: "Listen to dua", stop: "Stop reading", copy: "Copy dua" },
+  bn: { loginRequired: "পছন্দ সংরক্ষণ করতে লগইন প্রয়োজন", signIn: "সাইন ইন", removeFromFavorites: "পছন্দ থেকে সরান", addToFavorites: "পছন্দে যোগ করুন", showFull: "পুরো দু'আ দেখুন", showLess: "ছোট করুন", listen: "দু'আ শুনুন", stop: "থামান", copy: "দু'আ কপি করুন" },
+  ur: { loginRequired: "پسندیدہ محفوظ کرنے کے لیے لاگ ان ضروری ہے", signIn: "سائن ان", removeFromFavorites: "پسندیدہ سے ہٹائیں", addToFavorites: "پسندیدہ میں شامل کریں", showFull: "پوری دعا دیکھیں", showLess: "کم دکھائیں", listen: "دعا سنیں", stop: "روکیں", copy: "دعا کاپی کریں" },
+  ar: { loginRequired: "يتطلب تسجيل الدخول لحفظ المفضلة", signIn: "تسجيل الدخول", removeFromFavorites: "إزالة من المفضلة", addToFavorites: "إضافة إلى المفضلة", showFull: "عرض الدعاء كاملًا", showLess: "عرض أقل", listen: "استمع إلى الدعاء", stop: "إيقاف", copy: "نسخ الدعاء" },
+  tr: { loginRequired: "Favorilere kaydetmek icin giris gerekli", signIn: "Giris Yap", removeFromFavorites: "Favorilerden kaldir", addToFavorites: "Favorilere ekle", showFull: "Duanın tamamını göster", showLess: "Daha az göster", listen: "Duayı dinle", stop: "Durdur", copy: "Duayı kopyala" },
+  ms: { loginRequired: "Log masuk diperlukan untuk menyimpan kegemaran", signIn: "Log Masuk", removeFromFavorites: "Buang dari kegemaran", addToFavorites: "Tambah ke kegemaran", showFull: "Lihat doa penuh", showLess: "Tunjuk kurang", listen: "Dengar doa", stop: "Berhenti", copy: "Salin doa" },
+  id: { loginRequired: "Login diperlukan untuk menyimpan favorit", signIn: "Masuk", removeFromFavorites: "Hapus dari favorit", addToFavorites: "Tambah ke favorit", showFull: "Lihat doa lengkap", showLess: "Tampilkan lebih sedikit", listen: "Dengarkan doa", stop: "Berhenti", copy: "Salin doa" },
 };
 
 interface DuaCardProps {
@@ -41,9 +43,11 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
   const translationText = (lang && dua.translations?.[lang]) || dua.translation;
   const isLong = dua.arabic.length > COLLAPSE_THRESHOLD;
   const showFull = !isLong || expanded;
+  const say = pronunciation(dua.arabic, dua.transliteration, lang ?? "en");
+  const source = sourceText(dua.source, lang ?? "en");
 
   const handleCopy = async () => {
-    const text = `${dua.arabic}\n\n${dua.transliteration}\n\n${translationText}\n\n— ${dua.source}`;
+    const text = `${dua.arabic}\n\n${say}\n\n${translationText}\n\n— ${source}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -96,11 +100,11 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
             >
               {expanded ? (
                 <>
-                  Show less <ChevronUp className="h-3 w-3" />
+                  {dt.showLess} <ChevronUp className="h-3 w-3" />
                 </>
               ) : (
                 <>
-                  Show full dua <ChevronDown className="h-3 w-3" />
+                  {dt.showFull} <ChevronDown className="h-3 w-3" />
                 </>
               )}
             </button>
@@ -115,7 +119,7 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
 
           {/* Transliteration */}
           <p className="text-sm italic text-gray-500 leading-relaxed text-center mb-3">
-            {dua.transliteration}
+            {say}
           </p>
 
           {/* Translation */}
@@ -127,7 +131,7 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
           <div className="mt-4 flex items-center justify-between">
             {/* Source badge */}
             <span className="inline-block rounded-full bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-              {dua.source}
+              {source}
             </span>
             {duaRecitationUrls(dua.id) && <span className="mx-2 text-[11px] text-gray-500">{DUA_RECITER}</span>}
 
@@ -141,8 +145,8 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
                     ? "text-emerald-700 bg-emerald-50"
                     : "text-gray-500 hover:text-emerald-700 hover:bg-emerald-50"
                 )}
-                aria-label={speaking ? "Stop reading" : "Listen to dua"}
-                title={speaking ? "Stop reading" : "Listen to dua"}
+                aria-label={speaking ? dt.stop : dt.listen}
+                title={speaking ? dt.stop : dt.listen}
               >
                 {loadingVoice ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -155,8 +159,8 @@ export function DuaCard({ dua, isFavorite, onToggleFavorite, lang }: DuaCardProp
               <button
                 onClick={handleCopy}
                 className="rounded-full p-2 text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
-                aria-label="Copy dua"
-                title="Copy to clipboard"
+                aria-label={dt.copy}
+                title={dt.copy}
               >
                 {copied ? (
                   <Check className="h-4 w-4 text-emerald-500" />

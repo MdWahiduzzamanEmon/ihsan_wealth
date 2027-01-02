@@ -12,7 +12,7 @@ import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { TasbihCounter } from "@/components/tasbih/tasbih-counter";
-import { DHIKR_PRESETS, TASBIH_TEXTS } from "@/lib/tasbih-data";
+import { presetLabel, TASBIH_TEXTS } from "@/lib/tasbih-data";
 import { fadeIn, staggerContainer, staggerItem } from "@/lib/animations";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
@@ -28,11 +28,6 @@ export default function TasbihPage() {
   const isRtl = lang === "ar" || lang === "ur";
   const [deleteTarget, setDeleteTarget] = useState<TasbihSession | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-
-  const getPresetLabel = (type: string) => {
-    const preset = DHIKR_PRESETS.find((p) => p.id === type);
-    return preset ? preset.transliteration : type;
-  };
 
   const handleConfirmDelete = useCallback(async () => {
     if (!deleteTarget) return;
@@ -156,7 +151,7 @@ export default function TasbihPage() {
                             {session.completed_count}
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-gray-800">{getPresetLabel(session.dhikr_type)}</p>
+                            <p className="text-sm font-medium text-gray-800">{presetLabel(session.dhikr_type, lang)}</p>
                             <p className="text-xs text-gray-500">
                               {new Date(session.completed_at).toLocaleDateString()} · {t.target}: {session.target_count}
                             </p>

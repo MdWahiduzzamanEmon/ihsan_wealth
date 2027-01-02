@@ -1,3 +1,5 @@
+import { pronunciation } from "@/lib/bangla-pronunciation";
+
 import type { TransLang } from "@/lib/islamic-content";
 
 export interface DhikrPreset {
@@ -340,3 +342,9 @@ export const TASBIH_TEXTS: Record<TransLang, {
     deleteCancel: "Batal",
   },
 };
+
+/** A saved session's dhikr by name, as the reader says it. */
+export function presetLabel(id: string, lang: string) {
+  const preset = DHIKR_PRESETS.find((p) => p.id === id);
+  return preset ? pronunciation(preset.arabic, preset.transliteration, lang) : id;
+}
