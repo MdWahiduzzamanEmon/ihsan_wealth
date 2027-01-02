@@ -276,7 +276,6 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
           <div className="space-y-1.5">
             {past.map((item, idx) => {
               const event = item.events[0];
-              const monthName = getHijriMonthName(item.month);
 
               return (
                 <div
