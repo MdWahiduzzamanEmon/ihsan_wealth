@@ -35,12 +35,12 @@ export default function TimetablePage() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const { method, asrJuristic, setMethod, setAsrJuristic, country, clockCountry } = usePrayerSettings();
   const { latitude, longitude, error } = useLocation(country);
-  const place = useReverseGeocode(latitude, longitude, lang);
   const today = useToday();
   const [ramadan, setRamadan] = useState(false);
   const [offset, setOffset] = useState(0);
 
   const lang = getLangFromCountry(formData.country) as TransLang;
+  const place = useReverseGeocode(latitude, longitude, lang);
   const t = TOOL_TEXTS[lang];
   const pageText = PRAYER_PAGE_TEXTS[lang];
   const locale = DAILY_LOCALES[lang];
