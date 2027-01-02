@@ -77,7 +77,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
 
   // Bar chart data for asset breakdown
   const barData = positiveBreakdown.map((b) => ({
-    name: b.category.length > 12 ? b.category.slice(0, 12) + "..." : b.category,
+    name: say(b.category).length > 12 ? say(b.category).slice(0, 12) + "..." : say(b.category),
     amount: b.amount,
     fill: b.color,
   }));
@@ -200,7 +200,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                   {nisabPercent.toFixed(0)}%
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  of {nisabBasis} nisab ({formatCurrency(result.activeNisab, currency)})
+                  {say(nisabBasis === "gold" ? "of gold nisab" : "of silver nisab")} ({formatCurrency(result.activeNisab, currency)})
                 </p>
               </div>
             </CardContent>
@@ -288,7 +288,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                 >
                   <div className="flex items-center gap-2">
                     <div className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
-                    <span className="text-sm">{item.category}</span>
+                    <span className="text-sm">{say(item.category)}</span>
                     {item.percentage > 0 && (
                       <span className="text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
                         {item.percentage.toFixed(1)}%
@@ -357,11 +357,11 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                8 Categories of Zakat Recipients
+                {say("8 Categories of Zakat Recipients")}
                 <span className="font-arabic text-sm text-emerald-700">مصارف الزكاة</span>
               </CardTitle>
               <p className="text-xs text-muted-foreground">
-                Surah At-Tawbah 9:60 &mdash; &quot;Zakah expenditures are only for the poor and for the needy and for those employed for it and for bringing hearts together and for freeing captives and for those in debt and for the cause of Allah and for the traveler...&quot;
+                {say("Surah At-Tawbah 9:60")} &mdash; &quot;{say("Zakah expenditures are only for the poor and for the needy and for those employed for it and for bringing hearts together and for freeing captives and for those in debt and for the cause of Allah and for the traveler...")}&quot;
               </p>
             </CardHeader>
             <CardContent>
@@ -376,7 +376,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                   >
                     <div className="h-2 rounded-full mb-2" style={{ backgroundColor: r.color, opacity: 0.6 }} />
                     <p className="font-arabic text-xs text-muted-foreground">{r.arabic}</p>
-                    <p className="text-xs font-medium mt-0.5 leading-tight">{r.name}</p>
+                    <p className="text-xs font-medium mt-0.5 leading-tight">{say(r.name)}</p>
                   </motion.div>
                 ))}
               </div>

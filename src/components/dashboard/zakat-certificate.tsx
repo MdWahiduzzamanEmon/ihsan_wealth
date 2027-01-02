@@ -1,6 +1,6 @@
 "use client";
 
-import { useSay } from "@/hooks/use-lang";
+import { useSay, useLang } from "@/hooks/use-lang";
 import type { ZakatResult } from "@/types/zakat";
 import { formatCurrency } from "@/lib/format";
 import { COUNTRIES, SITE_HOST } from "@/lib/constants";
@@ -48,15 +48,13 @@ const ZAKAT_RECIPIENTS = [
 
 export function ZakatCertificate({ result, currency, nisabBasis, countryCode, calculatedDate, year, elementId }: ZakatCertificateProps) {
   const say = useSay();
+  const lang = useLang();
   const country = COUNTRIES.find((c) => c.code === countryCode);
   const currencySymbol = country?.currencySymbol || "$";
   const dateObj = calculatedDate ? new Date(calculatedDate) : new Date();
-  const gregorianDate = dateObj.toLocaleDateString("en-US", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const hijriDate = formatHijriDate(dateObj, countryCode);
+  const gregorianDate = dateText(dateObj, lang, { day: "numeric", month: "long", year: "numeric" });
+  const hijri = gregorianToHijri(dateObj, getHijriAdjustment(countryCode));
+  const hijriDate = lang === "bn" ? `${localDigits(hijri.day, lang)} ${hijriMonthText(hijri.month, lang)} ${yearText(hijri.year, lang)}` : formatHijriDate(dateObj, countryCode);
 
   return (
     <div
@@ -180,7 +178,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               letterSpacing: "2px",
             }}
           >
-            Zakat Calculation Report{year ? ` — ${year}` : ""}
+            {say("Zakat Calculation Report")}{year ? ` — ${localDigits(year, lang)}` : ""}
           </h2>
           <p
             style={{
@@ -228,7 +226,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             {hijriDate && <span style={{ marginLeft: "8px", color: "#059669" }}>({hijriDate})</span>}
           </div>
           <div>
-            <strong>{say("Currency")}:</strong> {country?.flag} {currency} ({currencySymbol})
+            <strong>{say("Currency")}:</strong> {country?.flag} {currencyName(currency, lang)} ({currencySymbol})
           </div>
           <div>
             <strong>{say("Nisab Basis")}:</strong> {say(nisabBasis === "gold" ? "Gold (87.48g)" : "Silver (612.36g)")}
