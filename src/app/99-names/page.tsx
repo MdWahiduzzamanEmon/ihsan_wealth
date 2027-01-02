@@ -1,6 +1,7 @@
 "use client";
 
 import { pronunciation } from "@/lib/bangla-pronunciation";
+import { fold } from "@/lib/search-fold";
 import { Pager, usePaged } from "@/components/ui/custom/pager";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -79,13 +80,10 @@ export default function NinetyNineNamesPage() {
 
   const filtered = search.trim()
     ? ASMA_UL_HUSNA.filter((n) => {
-        const q = search.toLowerCase();
+        const q = fold(search.trim());
         return (
-          n.transliteration.toLowerCase().includes(q) ||
-          pronunciation(n.arabic, "", lang).includes(q) ||
-          n.meaning[lang].toLowerCase().includes(q) ||
-          n.meaning.en.toLowerCase().includes(q) ||
-          n.arabic.includes(search)
+          [n.transliteration, pronunciation(n.arabic, "", lang), n.meaning[lang], n.meaning.en].some((field) => fold(field).includes(q)) ||
+          n.arabic.includes(search.trim())
         );
       })
     : ASMA_UL_HUSNA;

@@ -2,6 +2,7 @@
 
 // Longer phrases first: a book's name may sit inside one of them.
 const BANGLA: [string, string][] = [
+  ["Recommended for Friday reflection", "জুমআর দিনে চিন্তা-ভাবনার জন্য"],
   ["Durud Nariya (Salat al-Tafrijiyya) — widely recited for relief from hardships", "দুরূদে নারিয়া (সালাতুত তাফরিজিয়া) — বিপদ থেকে মুক্তির জন্য বহুল পঠিত"],
   ["Durud Tunjina — recited for protection and fulfillment of needs", "দুরূদে তুনাজ্জীনা — হেফাজত ও প্রয়োজন পূরণের জন্য পড়া হয়"],
   ["Durud Taj — popular in South Asia, recited for blessings and protection", "দুরূদে তাজ — উপমহাদেশে প্রচলিত, বরকত ও হেফাজতের জন্য পড়া হয়"],
@@ -43,6 +44,12 @@ const BANGLA: [string, string][] = [
   ["Mu'jam al-Awsat", "মু'জামুল আওসাত"],
   ["Sunan al-Tirmidhi", "সুনানে তিরমিযী"],
   ["Al-Bayhaqi", "বাইহাকী"],
+  ["Al-Ahzab", "আহযাব"],
+  ["Al-Isra", "ইসরা"],
+  ["Al-Qadr", "কদর"],
+  ["At-Tawbah", "তাওবাহ"],
+  ["Ad-Darimi", "দারিমী"],
+  ["Al-Hakim", "হাকিম"],
   ["Shu'ab al-Iman", "শুআবুল ঈমান"],
   ["At-Tabarani", "তাবারানী"],
   ["At-Tabrani", "তাবারানী"],
@@ -55,6 +62,8 @@ const BANGLA: [string, string][] = [
   ["Ibn Majah", "ইবনে মাজাহ"],
   ["Ibn Hibban", "ইবনে হিব্বান"],
   ["Muslim", "মুসলিম"],
+  ["Sunan ", "সুনানে "],
+  ["Sahih ", "সহীহ "],
   ["Ahmad", "আহমাদ"],
   ["Quran", "কুরআন"],
   ["Surah", "সূরা"],

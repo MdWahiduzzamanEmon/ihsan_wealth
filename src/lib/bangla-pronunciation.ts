@@ -1,7 +1,7 @@
 /**
  * Vowelled Arabic as a Bangla reader says it, the way Bangla prayer books write it:
- * the heavy letters (خ ص ض ط ظ غ ق ر) take the inherent vowel for fatha ("রজাবা", "রমাদান"), the light ones
- * an আ-কার; a word stopped on loses its last short vowel; the article joins the word before it.
+ * a heavy letter (خ ص ض ط ظ غ ق ر) that opens a word takes the inherent vowel for fatha ("রজাবা", "রমাদান"),
+ * every other letter an আ-কার, so that a bare letter inside a word always means no vowel; a word stopped on loses its last short vowel; the article joins the word before it.
  * It reads the harakat, so a text is only as right as its marks.
  */
 
@@ -19,7 +19,7 @@ const HEAVY = new Set(["خ", "ص", "ض", "ط", "ظ", "غ", "ق", "ر"]);
 const HAMZAS = new Set(["ء", "أ", "إ", "ؤ", "ئ", "آ"]);
 const ALIFS = new Set(["ا", "ٱ"]);
 /** Aspirated letters do not double as they are: খ্খ is written ক্খ. */
-const DOUBLED: Record<string, string> = { "খ": "ক্খ", "ছ": "চ্ছ", "ঘ": "গ্ঘ" };
+const DOUBLED: Record<string, string> = { "র": "রর", "খ": "ক্খ", "ছ": "চ্ছ", "ঘ": "গ্ঘ" };
 const PROCLITICS = new Set(["و", "ف", "ب", "ك"]);
 
 type Vowel = "a" | "i" | "u" | "";
@@ -73,7 +73,10 @@ function stop(units: Unit[]) {
     last.tanween = false;
     return;
   }
+  // "anta", "aftartu": dropped, the t would be read with a vowel of its own.
+  if (last.ch === "ت" && before?.sukun && before.ch !== "ي" && before.ch !== "و") return;
   if (last.ch === "ة") last.ch = "ه";
+  if (!["ي", "ی", "و"].includes(last.ch)) last.shadda = false;
   last.vowel = "";
   last.tanween = false;
 }
@@ -107,12 +110,12 @@ function standing(vowel: Vowel, long: boolean, glide: string) {
 }
 
 /** The vowel sign after a consonant. */
-function sign(ch: string, vowel: Vowel, long: boolean, glide: string) {
+function sign(ch: string, vowel: Vowel, long: boolean, glide: string, opens = false) {
   if (vowel === "i") return long ? "ী" : "ি";
   if (vowel === "u") return long ? "ূ" : "ু";
   if (glide) return glide === "i" ? "াই" : "াও";
   if (long) return "া";
-  return vowel === "a" && !HEAVY.has(ch) ? "া" : "";
+  return vowel === "a" && !(opens && HEAVY.has(ch)) ? "া" : "";
 }
 
 /** Letters from units[from] on. `open` says whether a vowel was just sounded. */
@@ -120,6 +123,7 @@ function letters(units: Unit[], from: number): string {
   let out = "";
   let open = false;
   let afterI = false;
+  let afterU = false;
   for (let i = from; i < units.length; i++) {
     const u = units[i];
     const next = units[i + 1];
@@ -138,6 +142,10 @@ function letters(units: Unit[], from: number): string {
       piece = vowel ? `'${standing(vowel, long, glide)}` : "'";
       if (u.shadda) piece = `'${piece}`;
     } else if (u.ch === "و") {
+      if (!vowel && u.shadda && afterU) {
+        out = out.replace(/ু$/, "ূ");
+        continue;
+      }
       piece = vowel ? (u.shadda ? "ও" : "") + "ওয়" + sign("و", vowel, long, glide) : "ও";
     } else if (u.ch === "ي" || u.ch === "ی") {
       // Stopped on, the doubled ya of "al-'Ali" is just a long i.
@@ -155,12 +163,13 @@ function letters(units: Unit[], from: number): string {
         piece = u.ch;
       } else {
         const doubled = u.shadda ? DOUBLED[base] ?? `${base}্${base}` : base;
-        piece = doubled + sign(u.ch, vowel, long, glide);
+        piece = doubled + sign(u.ch, vowel, long, glide, out === "");
       }
     }
     out += piece + (u.tanween ? "ন" : "");
     open = !!vowel && !u.tanween;
     afterI = vowel === "i" && !u.tanween;
+    afterU = vowel === "u" && !u.tanween;
     i += used;
   }
   return out;
@@ -168,6 +177,7 @@ function letters(units: Unit[], from: number): string {
 
 /** One word. `joins` is what it hands back to the word before it (the article's sound), when that word runs on. */
 function word(units: Unit[], runsOn: boolean): { joins: string; glued: boolean; text: string } {
+  if (units[0]) units[0].shadda = false;
   const at = units.findIndex((u, i) =>
     ALIFS.has(u.ch) && !u.vowel && units[i + 1]?.ch === "ل" && !units[i + 1].vowel && !units[i + 1].shadda &&
     (i === 0 || (i === 1 && PROCLITICS.has(units[0].ch))));
@@ -183,6 +193,10 @@ function word(units: Unit[], runsOn: boolean): { joins: string; glued: boolean; 
     const al = sun ? CONSONANTS[next.ch] ?? "ল" : "ল";
     const rest = letters(sun ? [{ ...next, shadda: false }, ...units.slice(at + 3)] : units.slice(at + 2), 0);
     return at === 0 && runsOn ? { joins: al, glued: false, text: rest } : { joins: "", glued: false, text: `${before}${al}-${rest}` };
+  }
+
+  if (runsOn && units[0] && HAMZAS.has(units[0].ch) && units[0].sukun) {
+    return { joins: "", glued: true, text: letters(units, 0) };
   }
 
   // A joining alif that opens a word: silent when the word before runs on, else it takes a helping vowel.
@@ -204,10 +218,11 @@ function word(units: Unit[], runsOn: boolean): { joins: string; glued: boolean; 
 const PUNCTUATION: Record<string, string> = { "،": ",", "؛": ";", "؟": "?", "۔": "।", "﴿": "(", "﴾": ")" };
 const SPLIT = /(\s+|[،؛؟۔.,:;!?()\[\]﴿﴾…—\-/*"“”])/;
 /** Quranic reading marks are no words; the verse-end sign is a stop. */
+const QURAN_STOP = /[\u06D6\u06D7\u06D8\u06DA]/g;
 const READING_MARK = /[\u06D6-\u06DC\u06DE-\u06E0\u06E2-\u06E4\u06E7\u06E8\u06EA-\u06ED]/g;
 
 export function banglaPronunciation(arabic: string): string {
-  const tokens = arabic.replace(READING_MARK, "").replace(/\u06DD/g, "\u06D4").split(SPLIT).filter(Boolean);
+  const tokens = arabic.replace(QURAN_STOP, "\u060C").replace(READING_MARK, "").replace(/\u06DD/g, "\u06D4").split(SPLIT).filter(Boolean);
   const isArabic = (t: string) => /[\u0621-\u064A\u0671]/.test(t);
   let out = "";
   /** The last thing written is a word the reader has not stopped after. */
@@ -218,6 +233,10 @@ export function banglaPronunciation(arabic: string): string {
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i];
     if (/^\s+$/.test(token)) {
+      if (token.includes("\n") && runsOn) {
+        out += "।";
+        runsOn = false;
+      }
       out += " ";
       continue;
     }
@@ -229,7 +248,7 @@ export function banglaPronunciation(arabic: string): string {
     const units = parse(token);
     // Stopped on when nothing Arabic follows before a mark or the end.
     let j = i + 1;
-    while (j < tokens.length && /^\s+$/.test(tokens[j])) j++;
+    while (j < tokens.length && /^[^\S\n]+$/.test(tokens[j])) j++;
     if (j >= tokens.length || !isArabic(tokens[j])) stop(units);
 
     const { joins, glued, text } = word(units, runsOn);
@@ -239,9 +258,10 @@ export function banglaPronunciation(arabic: string): string {
     }
     nunation = !!units[units.length - 1]?.tanween || (!!units[units.length - 2]?.tanween && isSilentCarrier(units[units.length - 1]));
     out += text;
-    runsOn = true;
+    // "ya" is held before the name: "ইয়া আল্লাহ".
+    runsOn = token !== "يَا";
   }
-  return out.replace(/\s+/g, " ").replace(/ ।/g, "।").trim();
+  return out.replace(/\s+/g, " ").replace(/ ([,;?।])/g, "$1").trim();
 }
 
 /** What is shown under the Arabic: Bangla for a Bangla reader, else the Latin spelling. */

@@ -2,6 +2,7 @@
 
 import { pronunciation } from "@/lib/bangla-pronunciation";
 import { sourceText } from "@/lib/source-text";
+import { fold } from "@/lib/search-fold";
 import { useState, useMemo } from "react";
 import { useFavoriteDuas } from "@/hooks/use-favorite-duas";
 import { DUAS, type DuaCategory } from "@/lib/duas-data";
@@ -20,9 +21,6 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BookOpen } from "lucide-react";
 import { isFriday } from "@/lib/hijri-utils";
-
-/** One spelling for both sides of a search: য় typed as one letter or two, and the Turkish dotted İ. */
-const fold = (text: string) => text.normalize("NFC").toLowerCase().replace(/\u0307/g, "");
 
 export default function DuasPage() {
   const [searchQuery, setSearchQuery] = useState("");
