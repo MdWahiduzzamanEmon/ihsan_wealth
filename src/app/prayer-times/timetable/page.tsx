@@ -1,6 +1,6 @@
 "use client";
 
-import { methodLabel } from "@/lib/display-time";
+import { locationNote, methodLabel } from "@/lib/display-time";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Printer } from "lucide-react";
@@ -96,7 +96,7 @@ export default function TimetablePage() {
             <p className="text-sm text-gray-700">{[place, methodLabel(method, CALCULATION_METHODS[method]?.name ?? method, lang), `${pageText.asr.replace(":", "")}: ${pageText[asrJuristic]}`].filter(Boolean).join(" · ")}</p>
           </div>
 
-          {error && <p className="rounded-lg bg-amber-50 px-3 py-1.5 text-center text-xs text-amber-800">{error}</p>}
+          {error && <p className="rounded-lg bg-amber-50 px-3 py-1.5 text-center text-xs text-amber-800">{locationNote(error, place, lang)}</p>}
 
           <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
             <div className="flex rounded-lg bg-gray-100 p-1">

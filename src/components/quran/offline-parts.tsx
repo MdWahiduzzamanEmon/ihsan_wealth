@@ -13,7 +13,7 @@ export const OFFLINE_BUTTON =
 /** A size in the reader's own digits. */
 export function sizeText(lang: TransLang, kilobytes: number) {
   const number = dailyNumber(lang);
-  return kilobytes >= 1_000_000 ? `${number(Math.round(kilobytes / 100_000) / 10)} GB` : `${number(Math.max(1, Math.round(kilobytes / 1000)))} MB`;
+  return kilobytes >= 1_000_000 ? `${number(Math.round(kilobytes / 100_000) / 10)} ${lang === "bn" ? "জিবি" : "GB"}` : `${number(Math.max(1, Math.round(kilobytes / 1000)))} ${lang === "bn" ? "এমবি" : "MB"}`;
 }
 
 /** How far the download has got, and the button that stops it. */

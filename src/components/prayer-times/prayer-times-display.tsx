@@ -1,6 +1,6 @@
 "use client";
 
-import { bnDigits, clockText, prayerLabel } from "@/lib/display-time";
+import { bnDigits, clockText, locationNote, prayerLabel } from "@/lib/display-time";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -101,7 +101,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
 
         {error && (
           <p className="text-center text-xs text-amber-700 bg-amber-50 rounded-lg px-3 py-1.5">
-            {error}
+            {locationNote(error, locationName, lang)}
           </p>
         )}
       </motion.div>

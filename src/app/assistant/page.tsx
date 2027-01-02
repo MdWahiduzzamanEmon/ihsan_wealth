@@ -12,7 +12,7 @@ import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 import type { ChatFeature } from "@/types/chat";
 import { useMetalPrices } from "@/hooks/use-metal-prices";
 import { LANG_TO_CURRENCY } from "@/lib/chat/constants";
-import { PAGES } from "@/lib/seo";
+import { pageHeading } from "@/lib/seo";
 
 export default function AssistantPage() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
@@ -26,7 +26,7 @@ export default function AssistantPage() {
     <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20">
       <Header countryCode={formData.country} />
       <main className="flex-1 mx-auto w-full max-w-5xl px-4 py-6">
-        <h1 className="sr-only">{PAGES["/assistant"].title}</h1>
+        <h1 className="sr-only">{pageHeading("/assistant", lang)}</h1>
         <div className="rounded-2xl border border-gray-200 shadow-lg overflow-hidden flex">
           {/* Desktop sidebar — hidden on mobile */}
           <ChatSidebar

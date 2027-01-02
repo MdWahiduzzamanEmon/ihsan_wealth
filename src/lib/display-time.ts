@@ -34,3 +34,7 @@ export function clockText(time: string, lang: string) {
   const [, hour, minute, half] = match;
   return `${dayPart((Number(hour) % 12) + (half === "PM" ? 12 : 0))} ${bnDigits(`${hour}:${minute}`)}`;
 }
+
+/** What the location hook says when no place was shared. The Bangla names the place shown, once known. */
+export const locationNote = (note: string, place: string | null, lang: string) =>
+  lang === "bn" ? `লোকেশন দেওয়া হয়নি। ${place ? `${place} ধরে সময় দেখানো হচ্ছে।` : "কাছের শহরের সময় দেখানো হচ্ছে।"}` : note;

@@ -52,3 +52,9 @@ export function pageMetadata(path: PagePath): Metadata {
   const page = PAGES[path];
   return metadataFor(path, page.title, page.description, page.index);
 }
+
+/** A page's heading for screen readers. The titles are "English — বাংলা"; a Bangla reader hears only the Bangla. */
+export const pageHeading = (route: keyof typeof PAGES, lang: string) => {
+  const [english, bangla] = PAGES[route].title.split(" — ");
+  return lang === "bn" && bangla ? bangla : english;
+};
