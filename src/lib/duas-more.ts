@@ -9,8 +9,8 @@ const note = (en: string, bn: string, ur: string, ar: string, tr: string, ms: st
 
 export const RAJAB_DUA: Dua = {
   id: "rajab-shaban",
-  arabic: "اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ، وَبَلِّغْنَا رَمَضَانَ",
-  transliteration: "Allahumma barik lana fi Rajabin wa Sha'bana, wa ballighna Ramadan.",
+  arabic: "اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبَ وَشَعْبَانَ، وَبَلِّغْنَا رَمَضَانَ",
+  transliteration: "Allahumma barik lana fi Rajaba wa Sha'bana, wa ballighna Ramadan.",
   translation: "O Allah, bless us in Rajab and Sha'ban, and let us reach Ramadan.",
   translations: {
     bn: "হে আল্লাহ, রজব ও শাবান মাসে আমাদের বরকত দিন এবং আমাদের রমজান পর্যন্ত পৌঁছে দিন।",
