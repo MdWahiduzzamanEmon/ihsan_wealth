@@ -1,5 +1,7 @@
 /** A reference such as "Al-Bukhari 2:32 — ..." as a Bangla reader knows it. Other languages keep it as it is. */
 
+import { bnDigits } from "@/lib/display-time";
+
 // Longer phrases first: a book's name may sit inside one of them.
 const BANGLA: [string, string][] = [
   ["Recommended for Friday reflection", "জুমআর দিনে চিন্তা-ভাবনার জন্য"],
@@ -75,5 +77,5 @@ const BANGLA: [string, string][] = [
 export function sourceText(source: string, lang: string): string {
   if (lang !== "bn") return source;
   const named = BANGLA.reduce((text, [english, bangla]) => text.replaceAll(english, bangla), source);
-  return named.replace(/\d/g, (d) => String.fromCharCode(0x09e6 + Number(d)));
+  return bnDigits(named);
 }

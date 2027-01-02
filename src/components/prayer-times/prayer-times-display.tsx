@@ -1,5 +1,6 @@
 "use client";
 
+import { bnDigits, clockText, prayerLabel } from "@/lib/display-time";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -50,7 +51,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
   } = state;
 
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
-  const locationName = useReverseGeocode(latitude, longitude);
+  const locationName = useReverseGeocode(latitude, longitude, lang);
   const friday = isFriday();
 
   // On Friday, display "jummah" instead of "dhuhr" for next prayer
@@ -132,9 +133,9 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
                 {t.nextPrayer}
               </p>
               <p className="mt-1 text-2xl font-bold capitalize">
-                {displayNextPrayer}
+                {prayerLabel(displayNextPrayer ?? "", displayNextPrayer ?? "", lang)}
               </p>
-              <p className="text-sm text-emerald-200">{prayerTimes[nextPrayer]}</p>
+              <p className="text-sm text-emerald-200">{clockText(prayerTimes[nextPrayer], lang)}</p>
             </div>
             <div className="text-right">
               <div className="flex items-center gap-1.5 text-amber-300">
@@ -142,7 +143,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
                 <span className="text-xs uppercase tracking-wider">{t.timeRemaining}</span>
               </div>
               <p className="mt-1 font-mono text-3xl font-bold tracking-tight text-amber-300">
-                {countdown}
+                {lang === "bn" ? bnDigits(countdown) : countdown}
               </p>
             </div>
           </div>
@@ -151,7 +152,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
 
       {/* Settings Row */}
       <motion.div variants={slideUp} initial="initial" animate="animate">
-        <PrayerSettingsBar t={t} method={method} setMethod={setMethod} asrJuristic={asrJuristic} setAsrJuristic={setAsrJuristic} />
+        <PrayerSettingsBar lang={lang} t={t} method={method} setMethod={setMethod} asrJuristic={asrJuristic} setAsrJuristic={setAsrJuristic} />
       </motion.div>
 
       <Link href="/prayer-times/timetable" className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white text-sm font-medium text-emerald-800 hover:bg-emerald-50">
@@ -172,6 +173,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
               <PrayerCard
                 key={prayer}
                 prayer={prayer}
+                lang={lang}
                 time={prayerTimes[prayer]}
                 isCurrent={currentPrayer === prayer}
                 isNext={nextPrayer === prayer}
@@ -188,7 +190,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
                 <span className="text-xs font-medium text-violet-600">{t.tahajjudLabel}</span>
                 <span className="font-arabic text-xs text-violet-400">التهجد</span>
               </div>
-              <span className="font-mono text-sm font-semibold text-violet-700">{prayerTimes.tahajjud}</span>
+              <span className="font-mono text-sm font-semibold text-violet-700">{clockText(prayerTimes.tahajjud, lang)}</span>
             </div>
           </div>
 

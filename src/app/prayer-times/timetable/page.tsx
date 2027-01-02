@@ -1,5 +1,6 @@
 "use client";
 
+import { methodLabel } from "@/lib/display-time";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Printer } from "lucide-react";
@@ -34,7 +35,7 @@ export default function TimetablePage() {
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const { method, asrJuristic, setMethod, setAsrJuristic, country, clockCountry } = usePrayerSettings();
   const { latitude, longitude, error } = useLocation(country);
-  const place = useReverseGeocode(latitude, longitude);
+  const place = useReverseGeocode(latitude, longitude, lang);
   const today = useToday();
   const [ramadan, setRamadan] = useState(false);
   const [offset, setOffset] = useState(0);
@@ -92,7 +93,7 @@ export default function TimetablePage() {
 
           <div className="text-center">
             <h1 className="text-2xl font-bold text-emerald-900 print:text-lg">{t.timetable}</h1>
-            <p className="text-sm text-gray-700">{[place, CALCULATION_METHODS[method]?.name, `${pageText.asr.replace(":", "")}: ${pageText[asrJuristic]}`].filter(Boolean).join(" · ")}</p>
+            <p className="text-sm text-gray-700">{[place, methodLabel(method, CALCULATION_METHODS[method]?.name ?? method, lang), `${pageText.asr.replace(":", "")}: ${pageText[asrJuristic]}`].filter(Boolean).join(" · ")}</p>
           </div>
 
           {error && <p className="rounded-lg bg-amber-50 px-3 py-1.5 text-center text-xs text-amber-800">{error}</p>}
@@ -111,7 +112,7 @@ export default function TimetablePage() {
             </Button>
           </div>
 
-          <PrayerSettingsBar t={pageText} method={method} setMethod={setMethod} asrJuristic={asrJuristic} setAsrJuristic={setAsrJuristic} />
+          <PrayerSettingsBar lang={lang} t={pageText} method={method} setMethod={setMethod} asrJuristic={asrJuristic} setAsrJuristic={setAsrJuristic} />
 
           <div className="flex items-center justify-center gap-3">
             {!ramadan && (

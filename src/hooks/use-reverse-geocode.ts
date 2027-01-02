@@ -10,7 +10,8 @@ import { useState, useEffect } from "react";
  */
 export function useReverseGeocode(
   latitude: number | null,
-  longitude: number | null
+  longitude: number | null,
+  lang = "en"
 ): string | null {
   const [name, setName] = useState<string | null>(null);
 
@@ -24,7 +25,7 @@ export function useReverseGeocode(
     (async () => {
       try {
         const res = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=10&accept-language=en`,
+          `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=10&accept-language=${lang}`,
           { headers: { "User-Agent": "IhsanWealth/1.0" } }
         );
         if (!res.ok || cancelled) return;
@@ -53,7 +54,7 @@ export function useReverseGeocode(
     return () => {
       cancelled = true;
     };
-  }, [latitude, longitude]);
+  }, [latitude, longitude, lang]);
 
   return name;
 }

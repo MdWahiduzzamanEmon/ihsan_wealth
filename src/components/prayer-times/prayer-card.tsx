@@ -1,5 +1,6 @@
 "use client";
 
+import { bnDigits, clockText, prayerLabel } from "@/lib/display-time";
 import { motion } from "framer-motion";
 import {
   Sun,
@@ -82,6 +83,7 @@ interface PrayerCardProps {
   isNext: boolean;
   countdown?: string;
   currentPrayerLabel?: string;
+  lang: string;
 }
 
 export function PrayerCard({
@@ -91,6 +93,7 @@ export function PrayerCard({
   isNext,
   countdown,
   currentPrayerLabel,
+  lang,
 }: PrayerCardProps) {
   const info = PRAYER_INFO[prayer];
   const Icon = info.icon;
@@ -155,7 +158,7 @@ export function PrayerCard({
             <span
               className={`font-semibold text-sm ${isCurrent ? "text-emerald-800" : isNext ? "text-amber-800" : "text-gray-800"}`}
             >
-              {displayEnglish}
+              {prayerLabel(displayEnglish === "Jummah" ? "jummah" : prayer, displayEnglish, lang)}
             </span>
             <span className="font-arabic text-xs text-gray-500">{displayArabic}</span>
           </div>
@@ -169,7 +172,7 @@ export function PrayerCard({
           {isNext && countdown && (
             <div className="flex items-center gap-1 text-[10px] font-medium text-amber-700">
               <Clock className="h-3 w-3" />
-              <span>{countdown}</span>
+              <span>{lang === "bn" ? bnDigits(countdown) : countdown}</span>
             </div>
           )}
         </div>
@@ -181,7 +184,7 @@ export function PrayerCard({
             ${isCurrent ? "text-emerald-700" : isNext ? "text-amber-700" : "text-gray-700"}
           `}
         >
-          {time}
+          {clockText(time, lang)}
         </div>
       </div>
     </motion.div>

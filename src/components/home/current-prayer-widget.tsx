@@ -1,5 +1,6 @@
 "use client";
 
+import { clockText, prayerLabel } from "@/lib/display-time";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { usePrayerTimes } from "@/hooks/use-prayer-times";
@@ -26,7 +27,7 @@ interface CurrentPrayerWidgetProps {
 export function CurrentPrayerWidget({ lang }: CurrentPrayerWidgetProps) {
   const state = usePrayerTimes();
   const { prayerTimes, currentPrayer, latitude, longitude, isLoading } = state;
-  const locationName = useReverseGeocode(latitude, longitude);
+  const locationName = useReverseGeocode(latitude, longitude, lang);
   const t = PRAYER_PAGE_TEXTS[lang];
 
   // Holds its place while the location is found, so the page does not jump.
@@ -59,11 +60,11 @@ export function CurrentPrayerWidget({ lang }: CurrentPrayerWidgetProps) {
                 {t.currentPrayer}
               </p>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <p className="text-xl sm:text-2xl font-bold capitalize">{displayPrayer}</p>
+                <p className="text-xl sm:text-2xl font-bold capitalize">{prayerLabel(displayPrayer, displayPrayer, lang)}</p>
                 <span className="font-arabic text-sm text-amber-300/70">{PRAYER_ARABIC[displayPrayer] || ""}</span>
               </div>
               <div className="flex items-center gap-3 mt-1">
-                <span className="text-sm text-emerald-200">{prayerTimes[currentPrayer]}</span>
+                <span className="text-sm text-emerald-200">{clockText(prayerTimes[currentPrayer], lang)}</span>
                 {locationName && (
                   <span className="flex items-center gap-1 text-[10px] text-emerald-300/60">
                     <MapPin className="h-2.5 w-2.5" />
