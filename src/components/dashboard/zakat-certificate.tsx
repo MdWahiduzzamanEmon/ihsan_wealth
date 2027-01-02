@@ -1,10 +1,13 @@
 "use client";
 
+import { currencyName } from "@/lib/region-names";
+import { localDigits } from "@/lib/display-time";
+import { dateText, hijriMonthText, yearText } from "@/lib/date-text";
 import { useSay, useLang } from "@/hooks/use-lang";
 import type { ZakatResult } from "@/types/zakat";
 import { formatCurrency } from "@/lib/format";
 import { COUNTRIES, SITE_HOST } from "@/lib/constants";
-import { formatHijriDate } from "@/lib/hijri-utils";
+import { formatHijriDate, gregorianToHijri, getHijriAdjustment } from "@/lib/hijri-utils";
 
 // Generic data shape that works for both live results and history records
 export interface CertificateData {
@@ -372,7 +375,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             <tbody>
               {result.breakdown.map((item, i) => (
                 <tr
-                  key={item.category}
+                  key={say(item.category)}
                   style={{
                     borderBottom: "1px solid #f3f4f6",
                     background: i % 2 === 0 ? "#fafafa" : "transparent",
@@ -390,7 +393,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
                         verticalAlign: "middle",
                       }}
                     />
-                    {item.category}
+                    {say(item.category)}
                   </td>
                   <td
                     style={{
@@ -434,7 +437,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               {result.isAboveNisab && (
                 <tr style={{ background: "#d1fae5" }}>
                   <td style={{ padding: "8px", fontWeight: 800, fontSize: "13px", color: "#047857" }}>
-                    Zakat on Wealth (2.5%)
+                    {say("Zakat on Wealth (2.5%)")}
                   </td>
                   <td
                     style={{
@@ -518,7 +521,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               }}
             >
               <span style={{ display: "inline-block", width: "4px", height: "16px", background: "#d4a017", borderRadius: "2px" }} />
-              8 Categories of Zakat Recipients (Surah At-Tawbah 9:60)
+              {say("8 Categories of Zakat Recipients")} ({say("Surah At-Tawbah 9:60")})
               <span style={{ fontFamily: "'Amiri', serif", fontSize: "11px", color: "#059669" }}>مصارف الزكاة</span>
             </h3>
             <div
@@ -542,7 +545,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
                   <p style={{ fontFamily: "'Amiri', serif", fontSize: "12px", color: "#059669", margin: "0 0 2px" }} dir="rtl">
                     {r.arabic}
                   </p>
-                  <p style={{ fontSize: "9px", fontWeight: 600, color: "#374151", margin: 0, lineHeight: 1.3 }}>{r.name}</p>
+                  <p style={{ fontSize: "9px", fontWeight: 600, color: "#374151", margin: 0, lineHeight: 1.3 }}>{say(r.name)}</p>
                 </div>
               ))}
             </div>
@@ -573,7 +576,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا
           </p>
           <p style={{ fontSize: "10px", color: "#4b5563", margin: "0 0 2px", fontStyle: "italic" }}>
-            &ldquo;Take from their wealth a charity by which you purify them and cause them increase.&rdquo;
+            &ldquo;{say("Take from their wealth a charity by which you purify them and cause them increase.")}&rdquo;
           </p>
           <p style={{ fontSize: "9px", color: "#9ca3af", margin: 0 }}>— {say("Surah At-Tawbah 9:103")}</p>
         </div>

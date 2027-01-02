@@ -41,6 +41,10 @@ const BN: Record<string, string> = {
   "Debt Relief": "ঋণ পরিশোধ", "Fi Sabilillah": "আল্লাহর পথে", "Traveler (Ibn Sabil)": "মুসাফির", "Other": "অন্যান্য",
 
   // Zakat results and certificate
+  "Cash & Savings": "নগদ ও সঞ্চয়", "Gold": "সোনা", "Silver": "রূপা", "Investments": "বিনিয়োগ", "Business": "ব্যবসা", "Property": "সম্পত্তি", "Loans Receivable": "পাওনা ঋণ", "Deductions": "বাদ",
+  "of gold nisab": "সোনার নিসাবের", "of silver nisab": "রূপার নিসাবের", "8 Categories of Zakat Recipients": "যাকাত পাওয়ার ৮টি খাত", "Zakat Calculation Report": "যাকাত হিসাব রিপোর্ট",
+  "Zakah expenditures are only for the poor and for the needy and for those employed for it and for bringing hearts together and for freeing captives and for those in debt and for the cause of Allah and for the traveler...": "যাকাত তো কেবল ফকির, মিসকিন, যাকাতের কাজে নিয়োজিত কর্মী, যাদের মন জয় করা উদ্দেশ্য, দাসমুক্তি, ঋণগ্রস্ত, আল্লাহর পথে ও মুসাফিরের জন্য...",
+  "Take from their wealth a charity by which you purify them and cause them increase.": "তাদের সম্পদ থেকে সদকা গ্রহণ করুন, যা দিয়ে আপনি তাদের পবিত্র ও পরিশুদ্ধ করবেন।",
   "Wealth": "সম্পদ", "Nisab Status": "নিসাবের অবস্থা", "Wealth Distribution": "সম্পদের ভাগ", "Asset Values": "সম্পদের মূল্য",
   "Detailed Breakdown": "বিস্তারিত হিসাব", "Total Assets": "মোট সম্পদ", "Total Deductions": "মোট বাদ", "Net Zakatable Wealth": "যাকাতযোগ্য সম্পদ",
   "Zakat on Wealth (2.5%)": "সম্পদের যাকাত (২.৫%)", "Agricultural Zakat (Ushr)": "ফসলের যাকাত (উশর)", "Zakat al-Fitr": "যাকাতুল ফিতর",
