@@ -913,7 +913,7 @@ export const DUAS: Dua[] = [
     transliteration: ISTIKHARA_DUA.transliteration,
     translation: ISTIKHARA_DUA.meaning.en,
     translations: ISTIKHARA_DUA.meaning,
-    source: "Al-Bukhari 6382 (Istikhara)",
+    source: "Al-Bukhari 1162 (Istikhara)",
     category: "general",
   },
   {
