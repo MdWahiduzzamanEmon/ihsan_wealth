@@ -230,7 +230,7 @@ export function EidCardCreator({ lang, message, onMessageChange, onSuccess, trac
           <span className="h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center text-xs font-bold text-emerald-700">1</span>
           {t.chooseLayout}
         </h3>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {(["portrait", "landscape", "square"] as CardLayout[]).map((l) => {
             const Icon = LAYOUT_ICONS[l];
             return (
