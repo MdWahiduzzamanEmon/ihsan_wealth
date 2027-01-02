@@ -1,6 +1,7 @@
 "use client";
 
-import { useSay } from "@/hooks/use-lang";
+import { useLang, useSay } from "@/hooks/use-lang";
+import { localDigits } from "@/lib/display-time";
 import { ZakatReminder } from "@/components/zakat/zakat-reminder";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -53,6 +54,7 @@ const ZAKAT_RECIPIENTS = [
 
 export function SummaryDashboard({ result, currency, nisabBasis, countryCode, onReset, onRecalculate, formData, prices }: SummaryDashboardProps) {
   const say = useSay();
+  const lang = useLang();
   const positiveBreakdown = result.breakdown.filter((b) => b.amount > 0);
   const lang = getLangFromCountry(countryCode);
   const texts = UI_TEXTS[lang];
@@ -218,7 +220,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                 <ResponsiveContainer width="100%" height={220}>
                   <PieChart>
                     <Pie
-                      data={positiveBreakdown}
+                      data={positiveBreakdown.map((b) => ({ ...b, category: say(b.category) }))}
                       cx="50%"
                       cy="50%"
                       innerRadius={45}
@@ -254,7 +256,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={barData} layout="vertical" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                    <XAxis type="number" tick={{ fontSize: 10 }} tickFormatter={(v) => v >= 1000 ? `${(v/1000).toFixed(0)}k` : v} />
+                    <XAxis type="number" tick={{ fontSize: 10 }} tickFormatter={(v) => (v >= 1000 ? `${localDigits((v / 1000).toFixed(0), lang)}${lang === "bn" ? " হা." : "k"}` : localDigits(v, lang))} />
                     <YAxis type="category" dataKey="name" tick={{ fontSize: 10 }} width={80} />
                     <Tooltip formatter={(value) => formatCurrency(Number(value), currency)} />
                     <Bar dataKey="amount" radius={[0, 4, 4, 0]}>
