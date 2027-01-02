@@ -1,6 +1,6 @@
 /** Dates of both calendars as the reader's language writes them. English stays as it was. */
 import { DAILY_LOCALES, dailyNumber } from "@/lib/daily-report-texts";
-import { getHijriMonthName } from "@/lib/hijri-utils";
+import { formatHijriDate, getHijriAdjustment, getHijriMonthName, gregorianToHijri } from "@/lib/hijri-utils";
 import type { TransLang } from "@/lib/islamic-content";
 
 const locale = (lang: TransLang) => (lang === "en" ? "en-US" : DAILY_LOCALES[lang]);
@@ -22,3 +22,12 @@ export const yearText = (year: number, lang: TransLang) => (ERA[lang] ? `${daily
 
 /** Whether the month's Arabic name adds anything beside the reader's own. */
 export const namesInArabic = (lang: TransLang) => lang === "ar" || lang === "ur";
+
+/** The date on a certificate or report: Bangla for a Bangla reader, the English sheet's own otherwise. */
+export const reportDate = (date: Date, lang: TransLang) => dateText(date, lang === "bn" ? lang : "en", { day: "numeric", month: "long", year: "numeric" });
+
+export function reportHijri(date: Date, lang: TransLang, country: string) {
+  if (lang !== "bn") return formatHijriDate(date, country);
+  const hijri = gregorianToHijri(date, getHijriAdjustment(country));
+  return `${dailyNumber(lang)(hijri.day)} ${hijriMonthText(hijri.month, lang)} ${yearText(hijri.year, lang)}`;
+}

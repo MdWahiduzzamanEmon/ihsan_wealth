@@ -1,13 +1,12 @@
 "use client";
 
+import { reportDate, reportHijri } from "@/lib/date-text";
 import { currencyName } from "@/lib/region-names";
 import { localDigits } from "@/lib/display-time";
-import { dateText, hijriMonthText, yearText } from "@/lib/date-text";
 import { useSay, useLang } from "@/hooks/use-lang";
 import type { ZakatResult } from "@/types/zakat";
 import { formatCurrency } from "@/lib/format";
 import { COUNTRIES, SITE_HOST } from "@/lib/constants";
-import { formatHijriDate, gregorianToHijri, getHijriAdjustment } from "@/lib/hijri-utils";
 
 // Generic data shape that works for both live results and history records
 export interface CertificateData {
@@ -55,9 +54,8 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
   const country = COUNTRIES.find((c) => c.code === countryCode);
   const currencySymbol = country?.currencySymbol || "$";
   const dateObj = calculatedDate ? new Date(calculatedDate) : new Date();
-  const gregorianDate = dateText(dateObj, lang, { day: "numeric", month: "long", year: "numeric" });
-  const hijri = gregorianToHijri(dateObj, getHijriAdjustment(countryCode));
-  const hijriDate = lang === "bn" ? `${localDigits(hijri.day, lang)} ${hijriMonthText(hijri.month, lang)} ${yearText(hijri.year, lang)}` : formatHijriDate(dateObj, countryCode);
+  const gregorianDate = reportDate(dateObj, lang);
+  const hijriDate = reportHijri(dateObj, lang, countryCode);
 
   return (
     <div
@@ -178,7 +176,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               fontWeight: 600,
               color: "#1f2937",
               textTransform: "uppercase",
-              letterSpacing: "2px",
+              letterSpacing: lang === "bn" ? 0 : "2px",
             }}
           >
             {say("Zakat Calculation Report")}{year ? ` — ${localDigits(year, lang)}` : ""}
@@ -267,7 +265,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               color: result.isAboveNisab ? "#065f46" : "#4b5563",
               margin: "0 0 6px",
               textTransform: "uppercase",
-              letterSpacing: "1px",
+              letterSpacing: lang === "bn" ? 0 : "1px",
             }}
           >
             {say(result.isAboveNisab ? "Zakat is Obligatory Upon You" : "Below Nisab Threshold — Zakat Not Obligatory")}
@@ -301,7 +299,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
                         fontWeight: 600,
                       }}
                     >
-                      Ushr: {formatCurrency(result.agriculturalZakat!, currency)}
+                      {say("Ushr")}: {formatCurrency(result.agriculturalZakat!, currency)}
                     </span>
                   )}
                   {(result.zakatAlFitr || 0) > 0 && (
@@ -315,7 +313,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
                         fontWeight: 600,
                       }}
                     >
-                      Fitr: {formatCurrency(result.zakatAlFitr!, currency)}
+                      {say("Fitr")}: {formatCurrency(result.zakatAlFitr!, currency)}
                     </span>
                   )}
                 </div>
@@ -334,7 +332,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
                     borderRadius: "20px",
                   }}
                 >
-                  Total Zakat Due: {formatCurrency(result.totalZakatDue!, currency)}
+                  {say("Total Zakat Due")}: {formatCurrency(result.totalZakatDue!, currency)}
                 </p>
               )}
             </>
@@ -375,7 +373,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             <tbody>
               {result.breakdown.map((item, i) => (
                 <tr
-                  key={say(item.category)}
+                  key={item.category}
                   style={{
                     borderBottom: "1px solid #f3f4f6",
                     background: i % 2 === 0 ? "#fafafa" : "transparent",

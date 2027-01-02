@@ -1,6 +1,6 @@
 "use client";
 
-import { useSay } from "@/hooks/use-lang";
+import { useLang } from "@/hooks/use-lang";
 import { Named } from "@/components/ui/custom/named";
 import { useState, useRef, useCallback, useId } from "react";
 import { Label } from "@/components/ui/label";
@@ -44,7 +44,7 @@ export function CurrencyInput({
   const inputRef = useRef<HTMLInputElement>(null);
   const id = useId();
   const hasValue = value > 0;
-  const say = useSay();
+  const lang = useLang();
 
   const handleFocus = useCallback(() => {
     setIsFocused(true);
@@ -126,7 +126,7 @@ export function CurrencyInput({
             type="button"
             onClick={handleClear}
             className="flex-shrink-0 mr-2 p-1.5 rounded-full text-gray-300 hover:text-red-400 hover:bg-red-50 transition-colors"
-            aria-label={`${say("Clear")} ${labelLocal || label}`}
+            aria-label={lang === "bn" && labelLocal ? `${labelLocal} মুছুন` : `Clear ${label}`}
           >
             <X className="h-3.5 w-3.5" />
           </button>

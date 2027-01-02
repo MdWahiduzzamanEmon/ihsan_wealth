@@ -1,7 +1,7 @@
 "use client";
 
+import { dailyNumber } from "@/lib/daily-report-texts";
 import { hijriMonthText, yearText } from "@/lib/date-text";
-import { localDigits } from "@/lib/display-time";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calculator, Flame, Star, CalendarDays, TrendingUp, BookOpen, ChevronRight } from "lucide-react";
@@ -154,7 +154,7 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
               <div className="flex items-center gap-1.5 mt-0.5">
                 <CalendarDays className="h-3 w-3 text-emerald-400/70" />
                 <p className="text-[10px] text-emerald-300/60">
-                  {t.hijriToday}: {localDigits(hijri.day, lang)} {hijriMonthText(hijri.month, lang)} {yearText(hijri.year, lang)}
+                  {t.hijriToday}: {dailyNumber(lang)(hijri.day)} {hijriMonthText(hijri.month, lang)} {yearText(hijri.year, lang)}
                 </p>
               </div>
             </div>

@@ -77,7 +77,7 @@ export function AgricultureStep({ formData, onChange, currencySymbol, lang }: Ag
                     )}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-sm font-semibold"><Named en={opt.label} local={opt.labelLocal} /></span>
+                      <span className="text-sm font-semibold">{lang === "bn" ? opt.labelLocal : opt.label}</span>
                       <span className={cn(
                         "text-xs font-bold px-2 py-0.5 rounded-full",
                         formData.irrigationType === opt.value

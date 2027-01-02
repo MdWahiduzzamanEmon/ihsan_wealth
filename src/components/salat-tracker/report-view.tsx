@@ -1,6 +1,8 @@
 "use client";
 
-import { useSay } from "@/hooks/use-lang";
+import { type TransLang } from "@/lib/islamic-content";
+import { weekdayText } from "@/lib/date-text";
+import { useSay, useLang } from "@/hooks/use-lang";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
@@ -34,8 +36,12 @@ const COLORS = {
   empty: "#e5e7eb",
 };
 
+const shortDay = (date: Date, lang: TransLang) =>
+  lang === "bn" ? weekdayText(date.getDay(), lang) : date.toLocaleDateString("en", { weekday: "short" }).slice(0, 2);
+
 export function ReportView({ records, stats, t, getRecordsForRange }: ReportViewProps) {
   const say = useSay();
+  const lang = useLang();
   const [period, setPeriod] = useState<Period>("weekly");
 
   // Date ranges
@@ -101,7 +107,7 @@ export function ReportView({ records, stats, t, getRecordsForRange }: ReportView
         (r) => r.date === dateStr && r.prayer_type === "fard"
       );
       result.push({
-        name: d.toLocaleDateString("en", { weekday: "short" }).slice(0, 2),
+        name: shortDay(d, lang),
         prayed: dayRecords.filter((r) => r.status === "prayed").length,
         late: dayRecords.filter((r) => r.status === "late").length,
         missed: dayRecords.filter((r) => r.status === "missed").length,
@@ -151,7 +157,7 @@ export function ReportView({ records, stats, t, getRecordsForRange }: ReportView
       const d = new Date();
       d.setDate(d.getDate() - i);
       const dateStr = getLocalDateStr(d);
-      const dayName = d.toLocaleDateString("en", { weekday: "short" }).slice(0, 2);
+      const dayName = shortDay(d, lang);
       const isFriday = d.getDay() === 5;
       for (const prayer of FARD_PRAYERS) {
         // On Fridays, look for jummah record instead of dhuhr

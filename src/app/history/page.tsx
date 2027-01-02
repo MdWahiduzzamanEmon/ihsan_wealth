@@ -52,6 +52,12 @@ function OtherDues({ record, lang }: { record: ZakatRecord; lang: TransLang }) {
   );
 }
 
+// The stored value of each recipient category, and its English name.
+const CATEGORY_LABELS: Record<string, string> = {
+  poor: "Poor (Faqir)", needy: "Needy (Miskin)", collector: "Collector (Amil)", convert: "New Muslim",
+  debt: "Debt Relief", fisabilillah: "Fi Sabilillah", traveler: "Traveler (Ibn Sabil)", other: "Other",
+};
+
 export default function HistoryPage() {
   const say = useSay();
   const { user, isAuthenticated, loading: authLoading } = useAuth();
@@ -189,7 +195,7 @@ export default function HistoryPage() {
           ...r2.breakdown.map((b) => b.category),
         ]);
         return Array.from(categories).map((cat) => ({
-          category: cat,
+          category: say(cat),
           [y1]: r1.breakdown.find((b) => b.category === cat)?.amount || 0,
           [y2]: r2.breakdown.find((b) => b.category === cat)?.amount || 0,
         }));
@@ -415,15 +421,15 @@ export default function HistoryPage() {
                                   className="inline-flex items-center gap-1 text-xs bg-muted rounded-full px-2 py-0.5"
                                 >
                                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: b.color }} />
-                                  {b.category}: {formatCurrency(b.amount, record.currency)}
+                                  {say(b.category)}: {formatCurrency(b.amount, record.currency)}
                                 </span>
                               ))}
                           </div>
 
                           <p className="text-xs text-muted-foreground mt-2">
-                            {t.calculated} {new Date(record.calculated_at).toLocaleDateString()} &middot;
-                            {record.nisab_basis} nisab &middot; {record.country}/{record.currency}
-                            {record.prices_were_live ? " (live prices)" : " (estimated)"}
+                            {t.calculated} {new Date(record.calculated_at).toLocaleDateString(lang === "bn" ? "bn-BD" : undefined)} &middot;
+                            {lang === "bn" ? `${say(record.nisab_basis)}র নিসাব` : `${record.nisab_basis} nisab`} &middot; {record.country}/{record.currency}
+                            {" "}({say(record.prices_were_live ? "live prices" : "estimated")})
                           </p>
                         </div>
 
@@ -536,10 +542,10 @@ export default function HistoryPage() {
                                     <div className="flex items-center justify-between text-sm">
                                       <div className="flex items-center gap-2 flex-wrap min-w-0">
                                         <span className="font-medium">{formatCurrency(p.amount, record.currency)}</span>
-                                        <span className="text-muted-foreground">to {p.recipient}</span>
-                                        <Badge variant="outline" className="text-xs">{p.category}</Badge>
+                                        <span className="text-muted-foreground">{lang === "bn" ? `${p.recipient}-কে` : `to ${p.recipient}`}</span>
+                                        <Badge variant="outline" className="text-xs">{lang === "bn" ? say(CATEGORY_LABELS[p.category] ?? p.category) : p.category}</Badge>
                                         <span className="text-xs text-muted-foreground">
-                                          {new Date(p.paid_at).toLocaleDateString()}
+                                          {new Date(p.paid_at).toLocaleDateString(lang === "bn" ? "bn-BD" : undefined)}
                                         </span>
                                       </div>
                                       <div className="flex items-center gap-1 shrink-0 ml-2">

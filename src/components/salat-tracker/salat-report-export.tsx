@@ -1,12 +1,12 @@
 "use client";
 
-import { useSay } from "@/hooks/use-lang";
+import { reportDate, reportHijri } from "@/lib/date-text";
+import { useSay, useLang } from "@/hooks/use-lang";
 import { useRef, useCallback, useState } from "react";
 import { Download, Loader2 } from "lucide-react";
 import type { SalatStats } from "@/hooks/use-salat-tracker";
 import type { SalatTrackerTexts } from "@/lib/salat-tracker-texts";
 import { getLocalDateStr } from "@/lib/date-utils";
-import { formatHijriDate } from "@/lib/hijri-utils";
 import { SITE_HOST } from "@/lib/constants";
 
 interface SalatReportExportProps {
@@ -17,6 +17,7 @@ interface SalatReportExportProps {
 
 export function SalatReportExport({ stats, t, countryCode }: SalatReportExportProps) {
   const say = useSay();
+  const lang = useLang();
   const [isExporting, setIsExporting] = useState(false);
   const reportRef = useRef<HTMLDivElement>(null);
 
@@ -43,12 +44,8 @@ export function SalatReportExport({ stats, t, countryCode }: SalatReportExportPr
     }
   }, []);
 
-  const gregorianDate = new Date().toLocaleDateString("en-US", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const hijriDate = formatHijriDate(new Date(), countryCode || "US");
+  const gregorianDate = reportDate(new Date(), lang);
+  const hijriDate = reportHijri(new Date(), lang, countryCode || "US");
 
   return (
     <div>
@@ -185,7 +182,7 @@ export function SalatReportExport({ stats, t, countryCode }: SalatReportExportPr
                   fontWeight: 600,
                   color: "#1f2937",
                   textTransform: "uppercase",
-                  letterSpacing: "2px",
+                  letterSpacing: lang === "bn" ? 0 : "2px",
                 }}
               >
                 {say("Salat Progress Report")}
@@ -392,7 +389,7 @@ export function SalatReportExport({ stats, t, countryCode }: SalatReportExportPr
                 إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا
               </p>
               <p style={{ fontSize: "9px", color: "#4b5563", margin: "0 0 2px", fontStyle: "italic" }}>
-                &ldquo;Indeed, prayer has been decreed upon the believers a decree of specified times.&rdquo;
+                &ldquo;{say("Indeed, prayer has been decreed upon the believers a decree of specified times.")}&rdquo;
               </p>
               <p style={{ fontSize: "8px", color: "#9ca3af", margin: 0 }}>— {say("Surah An-Nisa 4:103")}</p>
             </div>

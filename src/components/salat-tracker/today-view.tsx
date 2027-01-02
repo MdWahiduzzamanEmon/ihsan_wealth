@@ -119,7 +119,7 @@ export function TodayView({
             <p className="text-sm font-semibold text-gray-900">
               {isToday
                 ? t.today
-                : new Date(selectedDate + "T12:00:00").toLocaleDateString("en-US", {
+                : new Date(selectedDate + "T12:00:00").toLocaleDateString(lang === "bn" ? "bn-BD" : "en-US", {
                     weekday: "short",
                     month: "short",
                     day: "numeric",

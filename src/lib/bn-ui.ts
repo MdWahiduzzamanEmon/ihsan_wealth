@@ -27,7 +27,7 @@ const BN: Record<string, string> = {
   "The Prophet (PBUH) said": "রাসূলুল্লাহ ﷺ বলেছেন",
   "On that which is irrigated by rain, springs or underground water, one-tenth; and on that which is irrigated by irrigation, one-twentieth": "যে জমি বৃষ্টি, ঝরনা বা মাটির নিচের পানিতে সিক্ত হয় তাতে দশ ভাগের এক ভাগ; আর যাতে সেচ দিতে হয় তাতে বিশ ভাগের এক ভাগ",
   "Ibn Umar (RA) reported": "ইবনে উমর (রা.) বর্ণনা করেন",
-  "The Messenger of Allah (PBUH) made Zakat al-Fitr obligatory - one Sa' of dates or one Sa' of barley - on every Muslim, free or slave, male or female, young or old, and he commanded that it be given before people go out to the [Eid] prayer.": "রাসূলুল্লাহ ﷺ যাকাতুল ফিতর ফরজ করেছেন, এক সা' খেজুর বা এক সা' যব, প্রত্যেক মুসলিমের উপর — স্বাধীন বা দাস, নারী বা পুরুষ, ছোট বা বড়। আর মানুষ ঈদের নামাজে বের হওয়ার আগেই তা আদায় করতে বলেছেন।",
+  "The Messenger of Allah (PBUH) made Zakat al-Fitr obligatory - one Sa' of dates or one Sa' of barley - on every Muslim, free or slave, male or female, young or old, and he commanded that it be given before people go out to the [Eid] prayer.": "রাসূলুল্লাহ ﷺ যাকাতুল ফিতর ফরজ করেছেন, এক সা' খেজুর বা এক সা' যব, প্রত্যেক মুসলিমের উপর — স্বাধীন বা দাস, নারী বা পুরুষ, ছোট বা বড়। আর মানুষ ঈদের নামাজে বের হওয়ার আগেই তা আদায় করতে আদেশ করেছেন।",
   "Cash on Hand": "হাতে নগদ টাকা", "Gold Nisab": "সোনার নিসাব", "Silver Nisab": "রূপার নিসাব", "Price unavailable": "দাম পাওয়া যায়নি",
   "Hanafi": "হানাফী", "Shafi'i": "শাফেয়ী", "Maliki": "মালিকী", "Hanbali": "হাম্বলী", "person": "জন", "people": "জন",
   "Quranic Basis": "কুরআনের দলিল",
@@ -41,6 +41,7 @@ const BN: Record<string, string> = {
   "Debt Relief": "ঋণ পরিশোধ", "Fi Sabilillah": "আল্লাহর পথে", "Traveler (Ibn Sabil)": "মুসাফির", "Other": "অন্যান্য",
 
   // Zakat results and certificate
+  "Ushr": "উশর", "Fitr": "ফিতরা", "live prices": "বাজারদরে", "estimated": "আনুমানিক দরে",
   "Cash & Savings": "নগদ ও সঞ্চয়", "Gold": "সোনা", "Silver": "রূপা", "Investments": "বিনিয়োগ", "Business": "ব্যবসা", "Property": "সম্পত্তি", "Loans Receivable": "পাওনা ঋণ", "Deductions": "বাদ",
   "of gold nisab": "সোনার নিসাবের", "of silver nisab": "রূপার নিসাবের", "8 Categories of Zakat Recipients": "যাকাত পাওয়ার ৮টি খাত", "Zakat Calculation Report": "যাকাত হিসাব রিপোর্ট",
   "Zakah expenditures are only for the poor and for the needy and for those employed for it and for bringing hearts together and for freeing captives and for those in debt and for the cause of Allah and for the traveler...": "যাকাত তো কেবল ফকির, মিসকিন, যাকাতের কাজে নিয়োজিত কর্মী, যাদের মন জয় করা উদ্দেশ্য, দাসমুক্তি, ঋণগ্রস্ত, আল্লাহর পথে ও মুসাফিরের জন্য...",
@@ -58,6 +59,7 @@ const BN: Record<string, string> = {
   "This is a self-calculation tool. Please consult a scholar for specific rulings.": "এটি নিজে হিসাব করার একটি মাধ্যম। বিশেষ মাসআলার জন্য আলেমের পরামর্শ নিন।",
 
   // Salat report
+  "Indeed, prayer has been decreed upon the believers a decree of specified times.": "নিশ্চয়ই নির্ধারিত সময়ে নামাজ আদায় করা মুমিনদের উপর ফরজ।",
   "Salat Progress Report": "নামাজের অগ্রগতি রিপোর্ট", "Performance Overview (Last 30 Days)": "গত ৩০ দিনের চিত্র", "Prayer Statistics": "নামাজের পরিসংখ্যান",
   "May Allah accept your prayers": "আল্লাহ আপনার নামাজ কবুল করুন", "Surah An-Nisa 4:103": "সূরা নিসা ৪:১০৩",
   "Status Breakdown": "আদায়ের অবস্থা",

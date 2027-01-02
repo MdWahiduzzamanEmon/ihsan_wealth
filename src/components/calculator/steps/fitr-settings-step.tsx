@@ -1,5 +1,6 @@
 "use client";
 
+import { localDigits } from "@/lib/display-time";
 import { sourceText } from "@/lib/source-text";
 import { Named } from "@/components/ui/custom/named";
 import { useSay } from "@/hooks/use-lang";
@@ -78,8 +79,7 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
                 <div className="space-y-2">
                   <Label className="text-sm font-medium flex items-center gap-2">
                     <Users className="h-4 w-4 text-rose-500" />
-                    Number of Family Members
-                    {isLocal && <span className="text-xs font-normal text-emerald-700">{t(lang, "familyMembers")}</span>}
+                    <Named en="Number of Family Members" local={isLocal ? t(lang, "familyMembers") : undefined} className="text-xs font-normal text-emerald-700" />
                   </Label>
                   <NumberField
                     value={formData.fitrMembers || undefined}
@@ -109,7 +109,7 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
 
                 <div className="rounded-lg bg-rose-50 border border-rose-200 p-3">
                   <p className="text-sm text-rose-800">
-                    Fitr for <strong>{formData.fitrMembers}</strong> {say(formData.fitrMembers === 1 ? "person" : "people")}:
+                    {lang === "bn" ? <><strong>{localDigits(formData.fitrMembers, lang)}</strong> জনের ফিতরা:</> : <>Fitr for <strong>{formData.fitrMembers}</strong> {formData.fitrMembers === 1 ? "person" : "people"}:</>}
                     {" "}<strong>{currencySymbol}{(formData.fitrMembers * perPerson).toLocaleString()}</strong>
                   </p>
                 </div>
