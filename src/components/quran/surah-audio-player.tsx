@@ -1,12 +1,13 @@
 "use client";
 
+import { localDigits } from "@/lib/display-time";
 import { surahName } from "@/lib/surah-names";
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Play, Pause, SkipBack, SkipForward, X, Loader2, Languages, Repeat, Repeat1, ListEnd } from "lucide-react";
-import { RECITERS, PLAYER_TEXTS } from "@/lib/quran-config";
+import { RECITERS, PLAYER_TEXTS, reciterName } from "@/lib/quran-config";
 import { PLAYBACK_RATES, type QuranAudio } from "@/hooks/use-quran-audio";
 import type { TransLang } from "@/lib/islamic-content";
 import { cn } from "@/lib/utils";
@@ -79,7 +80,7 @@ export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
       )}
     </button>
   );
-  const note = audio.failed ? t.failed : audio.translating ? t.translation : audio.reciter.name;
+  const note = audio.failed ? t.failed : audio.translating ? t.translation : reciterName(audio.reciter, lang);
 
   if (small) {
     return (
@@ -92,7 +93,7 @@ export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
             // Without internet the other page would be loaded anew, and the sound would stop.
             onClick={(e) => !navigator.onLine && e.preventDefault()}
             className="min-w-0 flex-1 rounded focus-visible:outline-2 focus-visible:outline-amber-300">
-            <span className="block truncate text-sm font-semibold text-white">{title} · {t.verse} {verse}/{totalVerses}</span>
+            <span className="block truncate text-sm font-semibold text-white">{title} · {t.verse} {localDigits(`${verse}/${totalVerses}`, lang)}</span>
             <span className="block truncate text-xs text-emerald-200" role="status">{note}</span>
           </Link>
           {playButton("h-11 w-11", "h-5 w-5")}
@@ -123,7 +124,7 @@ export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-white">
-              {title} · {t.verse} {verse}/{totalVerses}
+              {title} · {t.verse} {localDigits(`${verse}/${totalVerses}`, lang)}
             </p>
             <p className="truncate text-xs text-emerald-200" role="status">
               {note}
@@ -183,7 +184,7 @@ export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
         <div className="mt-1 flex items-center justify-between gap-2">
           <select className={cn(SELECT, "flex-1")} aria-label={t.reciter} value={audio.reciter.id} onChange={(e) => audio.setReciter(Number(e.target.value))}>
             {RECITERS.map((r) => (
-              <option key={r.id} value={r.id}>{r.name}</option>
+              <option key={r.id} value={r.id}>{reciterName(r, lang)}</option>
             ))}
           </select>
           <button

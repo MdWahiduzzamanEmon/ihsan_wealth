@@ -8,12 +8,17 @@ const locale = (lang: TransLang) => (lang === "en" ? "en-US" : DAILY_LOCALES[lan
 export const dateText = (date: Date, lang: TransLang, options: Intl.DateTimeFormatOptions = { weekday: "long", year: "numeric", month: "long", day: "numeric" }) =>
   date.toLocaleDateString(locale(lang), options);
 
-/** The short weekday name; 0 is Sunday. */
-export const weekdayText = (day: number, lang: TransLang) => dateText(new Date(2023, 0, 1 + day, 12), lang, { weekday: "short" });
+/** The weekday's short name, or its initial; 0 is Sunday. */
+export const weekdayText = (day: number, lang: TransLang, weekday: "short" | "narrow" = "short") => dateText(new Date(2023, 0, 1 + day, 12), lang, { weekday });
 
 export function hijriMonthText(month: number, lang: TransLang) {
   const name = getHijriMonthName(month);
-  return lang === "bn" ? name.bangla : lang === "ar" || lang === "ur" ? name.arabic : name.english;
+  return lang === "bn" ? name.bangla : namesInArabic(lang) ? name.arabic : name.english;
 }
 
-export const yearText = (year: number, lang: TransLang) => (lang === "bn" ? `${dailyNumber(lang)(year)} হিজরি` : `${year} AH`);
+const ERA: Partial<Record<TransLang, string>> = { bn: "হিজরি", ar: "هـ", ur: "ہجری" };
+
+export const yearText = (year: number, lang: TransLang) => (ERA[lang] ? `${dailyNumber(lang)(year)} ${ERA[lang]}` : `${year} AH`);
+
+/** Whether the month's Arabic name adds anything beside the reader's own. */
+export const namesInArabic = (lang: TransLang) => lang === "ar" || lang === "ur";

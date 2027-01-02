@@ -1,5 +1,6 @@
 "use client";
 
+import { hijriMonthText } from "@/lib/date-text";
 import { locationNote, methodLabel } from "@/lib/display-time";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -15,7 +16,7 @@ import { usePrayerSettings } from "@/hooks/use-prayer-settings";
 import { useReverseGeocode } from "@/hooks/use-reverse-geocode";
 import { useToday } from "@/hooks/use-today";
 import { DAILY_LOCALES, dailyNumber } from "@/lib/daily-report-texts";
-import { getHijriAdjustment, getHijriMonthName, gregorianToHijri } from "@/lib/hijri-utils";
+import { getHijriAdjustment, gregorianToHijri } from "@/lib/hijri-utils";
 import { getLangFromCountry, PRAYER_PAGE_TEXTS, type TransLang } from "@/lib/islamic-content";
 import { calculatePrayerTimes, CALCULATION_METHODS, parseTimeToMinutes, type PrayerTimes } from "@/lib/prayer-times-calc";
 import { monthDays, ramadanDays } from "@/lib/timetable";
@@ -68,8 +69,7 @@ export default function TimetablePage() {
 
   const hijri = (date: Date) => {
     const h = gregorianToHijri(date, adjustment);
-    const name = getHijriMonthName(h.month);
-    return `${number(h.day)} ${lang === "bn" ? name.bangla : lang === "ar" || lang === "ur" ? name.arabic : name.english}`;
+    return `${number(h.day)} ${hijriMonthText(h.month, lang)}`;
   };
 
   const columns = ramadan ? RAMADAN_COLUMNS : MONTH_COLUMNS;

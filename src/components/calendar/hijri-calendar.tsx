@@ -1,5 +1,7 @@
 "use client";
 
+import { localDigits } from "@/lib/display-time";
+import { TOOL_TEXTS } from "@/lib/tool-texts";
 import { dateText, hijriMonthText, weekdayText, yearText } from "@/lib/date-text";
 import { dailyNumber } from "@/lib/daily-report-texts";
 import { useState, useMemo, useCallback } from "react";
@@ -168,7 +170,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
           variant="ghost"
           size="icon"
           onClick={goToPrevMonth}
-          aria-label="Previous month"
+          aria-label={TOOL_TEXTS[lang].previous}
           className="text-emerald-700 hover:bg-emerald-100 hover:text-emerald-900 h-10 w-10 rounded-full"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -185,7 +187,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
               {monthName.arabic}
             </h2>
             <p className="text-sm text-emerald-700 font-medium">
-              {hijriMonthText(currentMonth, lang)} {yearText(currentYear, lang)}
+              <bdi dir="auto">{hijriMonthText(currentMonth, lang)} {yearText(currentYear, lang)}</bdi>
             </p>
           </motion.div>
         </div>
@@ -194,7 +196,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
           variant="ghost"
           size="icon"
           onClick={goToNextMonth}
-          aria-label="Next month"
+          aria-label={TOOL_TEXTS[lang].next}
           className="text-emerald-700 hover:bg-emerald-100 hover:text-emerald-900 h-10 w-10 rounded-full"
         >
           <ChevronRight className="h-5 w-5" />
@@ -223,7 +225,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
               className="text-center py-2 text-xs font-medium text-emerald-700"
             >
               <span className="sr-only sm:not-sr-only">{lang === "en" ? dayName.english.slice(0, 3) : weekdayText(d, lang)}</span>
-              <span className="sm:hidden" aria-hidden>{lang === "en" ? dayName.english.slice(0, 2) : weekdayText(d, lang)}</span>
+              <span className="sm:hidden" aria-hidden>{lang === "en" ? dayName.english.slice(0, 2) : weekdayText(d, lang, "narrow")}</span>
             </div>
           );
         })}
@@ -266,7 +268,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
                     ${day.isCurrentMonth ? (day.isToday ? "text-emerald-700" : "text-emerald-900") : "text-gray-300"}
                   `}
                 >
-                  {day.hijriDay}
+                  {localDigits(day.hijriDay, lang)}
                 </span>
 
                 {/* Gregorian date (small) */}
@@ -276,7 +278,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
                     ${day.isCurrentMonth ? "text-gray-500" : "text-gray-200"}
                   `}
                 >
-                  {day.gregorianDate.getDate()}/{day.gregorianDate.getMonth() + 1}
+                  {localDigits(`${day.gregorianDate.getDate()}/${day.gregorianDate.getMonth() + 1}`, lang)}
                 </span>
 
                 {/* Event indicator */}
@@ -318,7 +320,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
                 <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/50 to-amber-50/30 p-4">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-semibold text-emerald-900">
-                      {dailyNumber(lang)(selectedDay)} {hijriMonthText(currentMonth, lang)} {yearText(currentYear, lang)}
+                      <bdi dir="auto">{dailyNumber(lang)(selectedDay)} {hijriMonthText(currentMonth, lang)} {yearText(currentYear, lang)}</bdi>
                     </h3>
                     <span className="text-xs text-gray-500">
                       {dateText(gDate, lang)}

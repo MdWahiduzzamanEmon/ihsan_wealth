@@ -1,5 +1,6 @@
 "use client";
 
+import { toAsciiDigits } from "@/lib/parse-number";
 import { fold } from "@/lib/search-fold";
 import { useState, useMemo } from "react";
 import Link from "next/link";
@@ -44,7 +45,7 @@ export default function QuranPage() {
         fold(surahMeaning(ch.id, lang)).includes(q) ||
         ch.name_arabic.includes(searchQuery) ||
         fold(ch.translated_name?.name ?? "").includes(q) ||
-        String(ch.id) === q
+        String(ch.id) === toAsciiDigits(q)
     );
   }, [chapters, searchQuery, lang]);
 

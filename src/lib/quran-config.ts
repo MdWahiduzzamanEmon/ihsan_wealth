@@ -18,12 +18,13 @@ export const AUDIO_CDN_BASE = "https://verses.quran.com/";
 
 // Reciters for audio playback
 export const RECITERS = [
-  { id: 7, name: "Mishary Alafasy", nameAr: "مشاري العفاسي" },
-  { id: 1, name: "Abdul Basit (Mujawwad)", nameAr: "عبد الباسط - مجود" },
-  { id: 2, name: "Abdul Basit (Murattal)", nameAr: "عبد الباسط - مرتل" },
-  { id: 4, name: "Abu Bakr Al-Shatri", nameAr: "أبو بكر الشاطري" },
+  { id: 7, name: "Mishary Alafasy", nameAr: "مشاري العفاسي", nameBn: "মিশারী আল-আফাসী" },
+  { id: 1, name: "Abdul Basit (Mujawwad)", nameAr: "عبد الباسط - مجود", nameBn: "আব্দুল বাসিত (মুজাওয়াদ)" },
+  { id: 2, name: "Abdul Basit (Murattal)", nameAr: "عبد الباسط - مرتل", nameBn: "আব্দুল বাসিত (মুরাত্তাল)" },
+  { id: 4, name: "Abu Bakr Al-Shatri", nameAr: "أبو بكر الشاطري", nameBn: "আবু বকর আশ-শাতরী" },
 ];
 export const DEFAULT_RECITER_ID = 7;
+export const reciterName = (reciter: { name: string; nameBn: string }, lang: TransLang) => (lang === "bn" ? reciter.nameBn : reciter.name);
 
 // The audio player's words; other languages use the English ones.
 export const PLAYER_TEXTS: Partial<Record<TransLang, Record<string, string>>> & { en: Record<string, string> } = {

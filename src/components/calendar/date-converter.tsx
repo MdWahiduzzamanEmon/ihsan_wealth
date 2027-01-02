@@ -1,6 +1,6 @@
 "use client";
 
-import { dateText, hijriMonthText, yearText } from "@/lib/date-text";
+import { dateText, hijriMonthText, yearText, namesInArabic } from "@/lib/date-text";
 import { dailyNumber } from "@/lib/daily-report-texts";
 import type { TransLang } from "@/lib/islamic-content";
 import { useState, useCallback } from "react";
@@ -148,11 +148,13 @@ export function DateConverter({ lang, adjustment = 0 }: DateConverterProps) {
                   {getHijriMonthName(hijriResult.month).arabic}
                 </p>
                 <p className="text-3xl font-bold text-emerald-800">
+                  <bdi dir="auto">
                   {dailyNumber(lang)(hijriResult.day)}{" "}
                   <span className="text-lg font-normal text-emerald-700">
                     {hijriMonthText(hijriResult.month, lang)}
                   </span>{" "}
                   {yearText(hijriResult.year, lang)}
+                  </bdi>
                 </p>
               </motion.div>
             )}
@@ -198,8 +200,8 @@ export function DateConverter({ lang, adjustment = 0 }: DateConverterProps) {
               {hijriMonth && parseInt(hijriMonth) >= 1 && parseInt(hijriMonth) <= 12 && (
                 <p className="text-xs text-emerald-700 mb-3">
                   <Calendar className="h-3 w-3 inline mr-1" />
-                  {hijriMonthText(parseInt(hijriMonth), lang)} (
-                  {getHijriMonthName(parseInt(hijriMonth)).arabic})
+                  {hijriMonthText(parseInt(hijriMonth), lang)}
+                  {!namesInArabic(lang) && ` (${getHijriMonthName(parseInt(hijriMonth)).arabic})`}
                 </p>
               )}
               <Button

@@ -64,7 +64,7 @@ export function CurrentPrayerWidget({ lang }: CurrentPrayerWidgetProps) {
                 <span className="font-arabic text-sm text-amber-300/70">{PRAYER_ARABIC[displayPrayer] || ""}</span>
               </div>
               <div className="flex items-center gap-3 mt-1">
-                <span className="text-sm text-emerald-200">{clockText(prayerTimes[currentPrayer], lang)}</span>
+                <span className="text-sm text-emerald-200">{clockText(prayerTimes[currentPrayer], lang, currentPrayer)}</span>
                 {locationName && (
                   <span className="flex items-center gap-1 text-[10px] text-emerald-300/60">
                     <MapPin className="h-2.5 w-2.5" />

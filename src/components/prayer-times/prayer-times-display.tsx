@@ -1,6 +1,7 @@
 "use client";
 
-import { bnDigits, clockText, locationNote, prayerLabel } from "@/lib/display-time";
+import { dateText } from "@/lib/date-text";
+import { localDigits, clockText, locationNote, prayerLabel } from "@/lib/display-time";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -58,13 +59,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
   const displayNextPrayer = nextPrayer === "dhuhr" && friday ? "jummah" : nextPrayer;
 
   const now = new Date();
-  const dateLocale = lang === "bn" ? "bn-BD" : lang === "ur" ? "ur-PK" : lang === "ar" ? "ar-SA" : lang === "tr" ? "tr-TR" : lang === "ms" ? "ms-MY" : lang === "id" ? "id-ID" : "en-US";
-  const gregorian = now.toLocaleDateString(dateLocale, {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const gregorian = dateText(now, lang as TransLang);
   const hijri = formatHijriDateArabic(now, formData.country);
 
   if (isLoading) {
@@ -135,7 +130,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
               <p className="mt-1 text-2xl font-bold capitalize">
                 {prayerLabel(displayNextPrayer ?? "", displayNextPrayer ?? "", lang)}
               </p>
-              <p className="text-sm text-emerald-200">{clockText(prayerTimes[nextPrayer], lang)}</p>
+              <p className="text-sm text-emerald-200">{clockText(prayerTimes[nextPrayer], lang, nextPrayer)}</p>
             </div>
             <div className="text-right">
               <div className="flex items-center gap-1.5 text-amber-300">
@@ -143,7 +138,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
                 <span className="text-xs uppercase tracking-wider">{t.timeRemaining}</span>
               </div>
               <p className="mt-1 font-mono text-3xl font-bold tracking-tight text-amber-300">
-                {lang === "bn" ? bnDigits(countdown) : countdown}
+                {localDigits(countdown, lang)}
               </p>
             </div>
           </div>
@@ -190,7 +185,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
                 <span className="text-xs font-medium text-violet-600">{t.tahajjudLabel}</span>
                 <span className="font-arabic text-xs text-violet-400">التهجد</span>
               </div>
-              <span className="font-mono text-sm font-semibold text-violet-700">{clockText(prayerTimes.tahajjud, lang)}</span>
+              <span className="font-mono text-sm font-semibold text-violet-700">{clockText(prayerTimes.tahajjud, lang, "tahajjud")}</span>
             </div>
           </div>
 

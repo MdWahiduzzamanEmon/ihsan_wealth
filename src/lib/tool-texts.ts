@@ -18,7 +18,7 @@ export const TOOL_TEXTS: Record<TransLang, {
   },
   bn: {
     timetable: "মাসের সময়সূচি", thisMonth: "মাস", ramadan: "রমজান", previous: "আগের মাস", next: "পরের মাস", print: "প্রিন্ট বা PDF",
-    date: "তারিখ", fajr: "ফজর", sunrise: "সূর্যোদয়", dhuhr: "যোহর", asr: "আসর", maghrib: "মাগরিব", isha: "এশা",
+    date: "তারিখ", fajr: "ফজর", sunrise: "সূর্যোদয়", dhuhr: "যোহর", asr: "আসর", maghrib: "মাগরিব", isha: "ইশা",
     day: "রোজা", sehriEnds: "সাহরির শেষ", iftar: "ইফতার", note: "হিসাব করা সময়। আপনার স্থানীয় মসজিদের সাথে কয়েক মিনিট পার্থক্য হতে পারে।",
     ramadanNote: "সতর্কতার জন্য সাহরির শেষ সময় ফজরের ২ মিনিট আগে আর ইফতার সূর্যাস্তের ২ মিনিট পরে দেখানো হয়েছে। স্থানীয় আযান মেনে চলুন। তারিখ চাঁদ দেখার ওপর নির্ভরশীল।",
     remind: "পরের বছর মনে করিয়ে দিন", remindText: "এক চান্দ্র বছর পর আবার যাকাত ফরজ হয়", countedFrom: "যে তারিখ থেকে গোনা", google: "Google Calendar", otherCalendar: "অন্য ক্যালেন্ডার (.ics)", eventTitle: "যাকাত দেওয়ার সময় হয়েছে",

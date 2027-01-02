@@ -94,11 +94,11 @@ export default function CalendarPage() {
                   {monthName.arabic}
                 </motion.p>
                 <p className="text-4xl md:text-5xl font-bold text-white mt-2">
-                  <span className="text-amber-400">{dailyNumber(lang)(todayHijri.day)}</span>{" "}
+                  <bdi dir="auto"><span className="text-amber-400">{dailyNumber(lang)(todayHijri.day)}</span>{" "}
                   <span className="text-white/80 text-2xl md:text-3xl font-normal">
                     {hijriMonthText(todayHijri.month, lang)}
                   </span>{" "}
-                  <span className="text-amber-400">{yearText(todayHijri.year, lang)}</span>
+                  <span className="text-amber-400">{yearText(todayHijri.year, lang)}</span></bdi>
                 </p>
               </div>
 

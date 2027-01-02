@@ -7,7 +7,7 @@ import { useQuranOffline } from "@/hooks/use-quran-offline";
 import { keepSurahs, removeReciter, surahKilobytes } from "@/lib/quran-offline";
 import { OFFLINE_TEXTS } from "@/lib/quran-offline-texts";
 import { dailyNumber } from "@/lib/daily-report-texts";
-import { RECITERS } from "@/lib/quran-config";
+import { RECITERS, reciterName } from "@/lib/quran-config";
 import { SURAHS } from "@/lib/surah-names";
 import type { TransLang } from "@/lib/islamic-content";
 import { DeleteButton, OFFLINE_BUTTON, OfflineProgress, sizeText, useKeepFocus } from "@/components/quran/offline-parts";
@@ -41,7 +41,7 @@ export function OfflineLibrary({ lang }: { lang: TransLang }) {
           {t.reciter}
           <select className="min-h-9 rounded-lg border border-emerald-200 bg-white px-2" value={reciter.id} disabled={job !== null} onChange={(e) => setReciter(Number(e.target.value))}>
             {RECITERS.map((r) => (
-              <option key={r.id} value={r.id}>{r.name}</option>
+              <option key={r.id} value={r.id}>{reciterName(r, lang)}</option>
             ))}
           </select>
         </label>

@@ -1,6 +1,6 @@
 "use client";
 
-import { dateText, hijriMonthText, yearText } from "@/lib/date-text";
+import { dateText, hijriMonthText, yearText, namesInArabic } from "@/lib/date-text";
 import { dailyNumber } from "@/lib/daily-report-texts";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
@@ -252,7 +252,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
                         </span>
                       </div>
                       <p className="text-xs text-gray-600 mt-0.5">
-                        {dailyNumber(lang)(item.day)} {hijriMonthText(item.month, lang)} ({monthName.arabic}) —{" "}
+                        <bdi dir="auto">{dailyNumber(lang)(item.day)} {hijriMonthText(item.month, lang)}{!namesInArabic(lang) && ` (${monthName.arabic})`}</bdi> —{" "}
                         {dateText(gDate, lang, { month: "short", day: "numeric", year: "numeric" })}
                       </p>
                       <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">

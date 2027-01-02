@@ -10,6 +10,7 @@ import type { TransLang } from "@/lib/islamic-content";
 import { speechUrl, splitForSpeech, stripHtml } from "@/lib/speech-text";
 import { takeAudioFocus } from "@/lib/audio-focus";
 import { TOOL_TEXTS } from "@/lib/tool-texts";
+import { localDigits } from "@/lib/display-time";
 import { LinesSkeleton } from "@/components/ui/custom/loading-skeleton";
 
 interface VerseDisplayProps {
@@ -236,9 +237,9 @@ export function VerseDisplay({ verse, lang, t, isCurrentlyPlaying, onPlayVerse, 
       {/* Verse number badge + key + audio */}
       <div className="flex items-center gap-3 mb-4">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white text-xs font-bold shadow-sm">
-          {verse.verse_number}
+          {localDigits(verse.verse_number, lang)}
         </span>
-        <span className="text-[11px] text-gray-500">{verse.verse_key}</span>
+        <span className="text-[11px] text-gray-500">{localDigits(verse.verse_key, lang)}</span>
         {bookmarked && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800">{TOOL_TEXTS[lang].marked}</span>}
         <div className="ms-auto flex items-center gap-1">
         {onBookmark && (

@@ -1,5 +1,6 @@
 "use client";
 
+import { localDigits } from "@/lib/display-time";
 import { surahMeaning, surahName } from "@/lib/surah-names";
 import { useCallback, useRef } from "react";
 import Link from "next/link";
@@ -34,7 +35,7 @@ export function SurahCard({ chapter, t, lang, saved }: SurahCardProps) {
           <div className="flex items-center gap-3.5">
             {/* Surah number */}
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white font-bold text-sm shadow-sm">
-              {chapter.id}
+              {localDigits(chapter.id, lang)}
             </div>
 
             {/* Names + meta */}
@@ -56,7 +57,7 @@ export function SurahCard({ chapter, t, lang, saved }: SurahCardProps) {
                   {chapter.revelation_place === "makkah" ? t.meccan : t.medinan}
                 </span>
                 <span className="text-[11px] text-gray-500">
-                  {chapter.verses_count} {t.verses}
+                  {localDigits(chapter.verses_count, lang)} {t.verses}
                 </span>
                 {saved && (
                   <span className="shrink-0 text-emerald-700" title={OFFLINE_TEXTS[lang].kept}>

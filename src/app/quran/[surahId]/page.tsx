@@ -1,5 +1,6 @@
 "use client";
 
+import { localDigits } from "@/lib/display-time";
 import { use, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { useQuranPlayer } from "@/components/quran/quran-player-provider";
 import { SurahDownload } from "@/components/quran/surah-download";
 import { useQuranBookmark } from "@/hooks/use-quran-bookmark";
 import { VerseDisplay } from "@/components/quran/verse-display";
-import { QURAN_TEXTS, RECITERS } from "@/lib/quran-config";
+import { QURAN_TEXTS, RECITERS, reciterName } from "@/lib/quran-config";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
@@ -143,7 +144,7 @@ function SurahView({ surahNum }: { surahNum: number }) {
                 }`}>
                   {chapter.revelation_place === "makkah" ? t.meccan : t.medinan}
                 </span>
-                <span>{chapter.verses_count} {t.verses}</span>
+                <span>{localDigits(chapter.verses_count, lang)} {t.verses}</span>
               </div>
 
               {/* Play Surah + Reciter */}
@@ -164,7 +165,7 @@ function SurahView({ surahNum }: { surahNum: number }) {
                     onChange={(e) => audio.setReciter(Number(e.target.value))}
                   >
                     {RECITERS.map((r) => (
-                      <option key={r.id} value={r.id}>{r.name}</option>
+                      <option key={r.id} value={r.id}>{reciterName(r, lang)}</option>
                     ))}
                   </select>
                 </label>
@@ -173,7 +174,7 @@ function SurahView({ surahNum }: { surahNum: number }) {
             </div>
           ) : (
             <h1 className="text-xl font-bold text-emerald-900 text-center mb-6">
-              Surah {surahNum}
+              {title}
             </h1>
           )}
 
@@ -220,7 +221,7 @@ function SurahView({ surahNum }: { surahNum: number }) {
           {!loading && (hasMore || totalPages > 1) && (
             <div className="mt-8 text-center space-y-3">
               <p className="text-xs text-gray-500">
-                {t.page} {currentPage} {t.of} {totalPages}
+                {t.page} {localDigits(currentPage, lang)} {t.of} {localDigits(totalPages, lang)}
               </p>
               {hasMore && (
                 <Button
