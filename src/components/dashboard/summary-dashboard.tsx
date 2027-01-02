@@ -1,6 +1,6 @@
 "use client";
 
-import { useLang, useSay } from "@/hooks/use-lang";
+import { useSay } from "@/hooks/use-lang";
 import { localDigits } from "@/lib/display-time";
 import { ZakatReminder } from "@/components/zakat/zakat-reminder";
 import { useState } from "react";
@@ -54,7 +54,6 @@ const ZAKAT_RECIPIENTS = [
 
 export function SummaryDashboard({ result, currency, nisabBasis, countryCode, onReset, onRecalculate, formData, prices }: SummaryDashboardProps) {
   const say = useSay();
-  const lang = useLang();
   const positiveBreakdown = result.breakdown.filter((b) => b.amount > 0);
   const lang = getLangFromCountry(countryCode);
   const texts = UI_TEXTS[lang];
