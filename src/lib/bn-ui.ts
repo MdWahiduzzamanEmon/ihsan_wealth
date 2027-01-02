@@ -1,6 +1,7 @@
 /** Screen words for a Bangla reader, keyed by the English they stand in for. Other languages keep the English. */
 const BN: Record<string, string> = {
   // Shared
+  "Loading": "লোড হচ্ছে", "Fetching...": "আনা হচ্ছে...", "just now": "এইমাত্র", "{n}m ago": "{n} মিনিট আগে", "{n}h ago": "{n} ঘণ্টা আগে",
   "Menu": "মেনু", "Pages": "পাতা", "Previous page": "আগের পাতা", "Next page": "পরের পাতা", "Close": "বন্ধ করুন", "Delete": "মুছুন", "Edit": "বদলান",
   "Retry": "আবার চেষ্টা করুন", "Print": "প্রিন্ট", "Login": "লগইন", "Clear": "মুছুন", "Selected": "বাছাই করা", "Estimated": "আনুমানিক", "LIVE": "লাইভ",
   "Loading prices": "দাম আনা হচ্ছে", "Loading your data...": "আপনার তথ্য আনা হচ্ছে...", "Scroll left": "বাঁয়ে সরান", "Scroll right": "ডানে সরান",

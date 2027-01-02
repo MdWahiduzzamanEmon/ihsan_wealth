@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { motion } from "framer-motion";
 
 interface QiblaCompassProps {
@@ -16,6 +17,7 @@ export function QiblaCompass({
   compassHeading,
   isLive,
 }: QiblaCompassProps) {
+  const say = useSay();
   // If we have a live compass heading, rotate the compass so North aligns,
   // and the Qibla needle points in the correct visual direction.
   // If no compass, show static with Qibla bearing from North.

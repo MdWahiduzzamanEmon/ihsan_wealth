@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { motion } from "framer-motion";
 import { Radio, RefreshCw, AlertTriangle } from "lucide-react";
 
@@ -10,22 +11,23 @@ interface LiveBadgeProps {
   className?: string;
 }
 
-function timeAgo(timestamp: string): string {
+function timeAgo(timestamp: string, say: (english: string) => string): string {
   const diff = Date.now() - new Date(timestamp).getTime();
   const seconds = Math.floor(diff / 1000);
-  if (seconds < 60) return "just now";
+  if (seconds < 60) return say("just now");
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 60) return say("{n}m ago").replace("{n}", String(minutes));
   const hours = Math.floor(minutes / 60);
-  return `${hours}h ago`;
+  return say("{n}h ago").replace("{n}", String(hours));
 }
 
 export function LiveBadge({ isLive, loading, timestamp, className = "" }: LiveBadgeProps) {
+  const say = useSay();
   if (loading) {
     return (
       <span className={`inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-700 ${className}`}>
         <RefreshCw className="h-3 w-3 animate-spin" />
-        Fetching...
+        {say("Fetching...")}
       </span>
     );
   }
@@ -43,7 +45,7 @@ export function LiveBadge({ isLive, loading, timestamp, className = "" }: LiveBa
         </motion.span>
         {say("LIVE")}
         {timestamp && (
-          <span className="text-green-600/70 ml-0.5">&middot; {timeAgo(timestamp)}</span>
+          <span className="text-green-600/70 ml-0.5">&middot; {timeAgo(timestamp, say)}</span>
         )}
       </span>
     );

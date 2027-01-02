@@ -65,6 +65,7 @@ function ScrollableSurahStrip({
   children: React.ReactNode;
   theme: keyof typeof THEMES;
 }) {
+  const say = useSay();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -126,7 +127,6 @@ function ScrollableSurahStrip({
 }
 
 export function OccasionBanner({ lang, countryCode }: OccasionBannerProps) {
-  const say = useSay();
   // "" on the server: the page is built once, and an occasion belongs to the day it is read.
   const today = useToday();
   const occasions = useMemo(

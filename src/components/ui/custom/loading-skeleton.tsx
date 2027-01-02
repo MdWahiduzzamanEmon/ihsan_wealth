@@ -1,4 +1,7 @@
+"use client";
+
 /** The one place loading placeholders come from: same shapes as the content they stand for. */
+import { useSay } from "@/hooks/use-lang";
 import { cn } from "@/lib/utils";
 
 /** A still grey block with light passing over it (globals.css `.skeleton`). */
@@ -8,9 +11,10 @@ export function Skeleton({ className }: { className?: string }) {
 
 /** Wraps placeholders so a screen reader hears that something is on its way. */
 export function Loading({ label = "Loading", className, children }: { label?: string; className?: string; children: React.ReactNode }) {
+  const say = useSay();
   return (
     <div role="status" className={className}>
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">{say(label)}</span>
       {children}
     </div>
   );
@@ -97,7 +101,7 @@ export function LinesSkeleton({ lines = 4, label }: { lines?: number; label?: st
 
 export function PriceSkeleton() {
   return (
-    <Loading label={say("Loading prices")} className="space-y-3 rounded-xl border p-4">
+    <Loading label="Loading prices" className="space-y-3 rounded-xl border p-4">
       <Skeleton className="h-5 w-20" />
       <Skeleton className="h-7 w-full" />
       <Skeleton className="h-8 w-36" />
