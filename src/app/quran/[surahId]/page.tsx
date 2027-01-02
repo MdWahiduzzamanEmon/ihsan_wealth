@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, Loader2, Play, Mic2 } from "lucide-react";
 import { useChapters, useVerses } from "@/hooks/use-quran";
 import { usePathname } from "next/navigation";
-import { SURAHS } from "@/lib/surah-names";
+import { SURAHS, surahName } from "@/lib/surah-names";
 import { useQuranPlayer } from "@/components/quran/quran-player-provider";
 import { SurahDownload } from "@/components/quran/surah-download";
 import { useQuranBookmark } from "@/hooks/use-quran-bookmark";
@@ -73,9 +73,9 @@ function SurahView({ surahNum }: { surahNum: number }) {
 
   const [bookmark, setBookmark] = useQuranBookmark();
   const marked = bookmark?.surah === surahNum ? bookmark.verse : null;
-  const surahName = chapter?.name_simple ?? `Surah ${surahNum}`;
+  const title = surahName(surahNum, lang);
   // Pressed again, the mark is taken off.
-  const mark = (verse: number) => setBookmark(verse === marked ? null : { surah: surahNum, verse, name: surahName });
+  const mark = (verse: number) => setBookmark(verse === marked ? null : { surah: surahNum, verse, name: title });
 
   // Arriving at ?v=25, from "continue reading": the verse to bring into view.
   const wanted = useRef(0);
@@ -130,7 +130,7 @@ function SurahView({ surahNum }: { surahNum: number }) {
           {chapter ? (
             <div className="text-center mb-6">
               <h1 className="text-xl font-bold text-emerald-900 mb-1">
-                {chapter.name_simple}
+                {title}
               </h1>
               <p className="font-arabic text-2xl text-amber-700 mb-2" dir="rtl">
                 {chapter.name_arabic}

@@ -1,5 +1,6 @@
 "use client";
 
+import { surahMeaning, surahName } from "@/lib/surah-names";
 import { useCallback, useRef } from "react";
 import Link from "next/link";
 import { CircleCheck } from "lucide-react";
@@ -40,7 +41,7 @@ export function SurahCard({ chapter, t, lang, saved }: SurahCardProps) {
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-semibold text-emerald-900 text-sm truncate group-hover:text-emerald-700 transition-colors">
-                  {chapter.name_simple}
+                  {surahName(chapter.id, lang)}
                 </h2>
                 <span className="font-arabic text-lg text-amber-700 shrink-0" dir="rtl">
                   {chapter.name_arabic}
@@ -63,9 +64,9 @@ export function SurahCard({ chapter, t, lang, saved }: SurahCardProps) {
                     <span className="sr-only">{OFFLINE_TEXTS[lang].kept}</span>
                   </span>
                 )}
-                {chapter.translated_name?.name && (
+                {(lang === "bn" || chapter.translated_name?.name) && (
                   <span className="text-[11px] text-gray-500 truncate">
-                    · {chapter.translated_name.name}
+                    · {lang === "bn" ? surahMeaning(chapter.id, lang) : chapter.translated_name?.name}
                   </span>
                 )}
               </div>

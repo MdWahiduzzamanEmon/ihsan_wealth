@@ -1,12 +1,13 @@
 "use client";
 
+import { fold } from "@/lib/search-fold";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Bookmark, BookOpenText, Headphones, Search } from "lucide-react";
 import { useChapters } from "@/hooks/use-quran";
 import { useQuranBookmark, useQuranListening } from "@/hooks/use-quran-bookmark";
 import { useQuranPlayer } from "@/components/quran/quran-player-provider";
-import { SURAHS } from "@/lib/surah-names";
+import { SURAHS, surahMeaning, surahName } from "@/lib/surah-names";
 import { dailyNumber } from "@/lib/daily-report-texts";
 import { TOOL_TEXTS } from "@/lib/tool-texts";
 import { SurahCard } from "@/components/quran/surah-card";
@@ -35,15 +36,17 @@ export default function QuranPage() {
 
   const filteredChapters = useMemo(() => {
     if (!searchQuery.trim()) return chapters;
-    const q = searchQuery.toLowerCase();
+    const q = fold(searchQuery.trim());
     return chapters.filter(
       (ch) =>
-        ch.name_simple.toLowerCase().includes(q) ||
+        fold(ch.name_simple).includes(q) ||
+        fold(surahName(ch.id, lang)).includes(q) ||
+        fold(surahMeaning(ch.id, lang)).includes(q) ||
         ch.name_arabic.includes(searchQuery) ||
-        ch.translated_name?.name?.toLowerCase().includes(q) ||
+        fold(ch.translated_name?.name ?? "").includes(q) ||
         String(ch.id) === q
     );
-  }, [chapters, searchQuery]);
+  }, [chapters, searchQuery, lang]);
 
   return (
     <div
@@ -71,7 +74,7 @@ export default function QuranPage() {
               <Bookmark className="h-5 w-5 shrink-0 fill-current text-amber-700" aria-hidden />
               <span className="min-w-0">
                 <span className="block text-xs font-medium text-amber-800">{tools.continueReading}</span>
-                <span className="block truncate text-sm font-semibold text-emerald-900">{bookmark.name} · {tools.verse} {dailyNumber(lang)(bookmark.verse)}</span>
+                <span className="block truncate text-sm font-semibold text-emerald-900">{surahName(bookmark.surah, lang)} · {tools.verse} {dailyNumber(lang)(bookmark.verse)}</span>
               </span>
             </Link>
           )}
@@ -81,7 +84,7 @@ export default function QuranPage() {
               <Headphones className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden />
               <span className="min-w-0">
                 <span className="block text-xs font-medium text-emerald-800">{tools.continueListening}</span>
-                <span className="block truncate text-sm font-semibold text-emerald-900">{SURAHS[listened.surah - 1][0]} · {tools.verse} {dailyNumber(lang)(listened.verse)}</span>
+                <span className="block truncate text-sm font-semibold text-emerald-900">{surahName(listened.surah, lang)} · {tools.verse} {dailyNumber(lang)(listened.verse)}</span>
               </span>
             </button>
           )}

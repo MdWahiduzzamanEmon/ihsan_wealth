@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { useLocalStorage, writeStored } from "@/hooks/use-local-storage";
 import { LISTENING_KEY } from "@/hooks/use-quran-bookmark";
-import { SURAHS } from "@/lib/surah-names";
+import { SURAHS, surahName } from "@/lib/surah-names";
 import { DEFAULT_RECITER_ID, RECITERS, TRANSLATION_IDS, type Verse } from "@/lib/quran-config";
 import { takeAudioFocus } from "@/lib/audio-focus";
 import { speechUrl, splitForSpeech } from "@/lib/speech-text";
@@ -357,7 +357,7 @@ export function useQuranAudio(lang: TransLang) {
   useEffect(() => {
     if (!("mediaSession" in navigator) || surah === null || verse === null) return;
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: `${SURAHS[surah - 1][0]} · ${verse}`,
+      title: `${surahName(surah, lang)} · ${verse}`,
       artist: reciter.name,
       album: "IhsanWealth",
       artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }],
@@ -375,7 +375,7 @@ export function useQuranAudio(lang: TransLang) {
       for (const [action] of actions) navigator.mediaSession.setActionHandler(action, null);
       navigator.mediaSession.metadata = null;
     };
-  }, [surah, verse, reciter, resume, pause, prev, next, stop, seek]);
+  }, [surah, verse, reciter, lang, resume, pause, prev, next, stop, seek]);
 
   useEffect(() => {
     if ("mediaSession" in navigator) {
@@ -385,7 +385,6 @@ export function useQuranAudio(lang: TransLang) {
 
   return {
     surah,
-    surahName: surah === null ? "" : SURAHS[surah - 1][0],
     totalVerses: surah === null ? 0 : versesIn(surah),
     offerVerses,
     autoNext: settings.autoNext !== false,

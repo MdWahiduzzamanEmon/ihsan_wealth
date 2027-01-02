@@ -1,5 +1,6 @@
 "use client";
 
+import { surahName } from "@/lib/surah-names";
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -34,7 +35,8 @@ interface SurahAudioPlayerProps {
 
 export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
   const t = PLAYER_TEXTS[lang] ?? PLAYER_TEXTS.en;
-  const { surah, surahName, totalVerses, verse, status, isPlaying, time, duration, repeat, rate, toggle, next, prev, stop } = audio;
+  const { surah, totalVerses, verse, status, isPlaying, time, duration, repeat, rate, toggle, next, prev, stop } = audio;
+  const title = surah === null ? "" : surahName(surah, lang);
   const pathname = usePathname();
   const small = pathname !== `/quran/${surah}`;
   const open = verse !== null;
@@ -90,7 +92,7 @@ export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
             // Without internet the other page would be loaded anew, and the sound would stop.
             onClick={(e) => !navigator.onLine && e.preventDefault()}
             className="min-w-0 flex-1 rounded focus-visible:outline-2 focus-visible:outline-amber-300">
-            <span className="block truncate text-sm font-semibold text-white">{surahName} · {t.verse} {verse}/{totalVerses}</span>
+            <span className="block truncate text-sm font-semibold text-white">{title} · {t.verse} {verse}/{totalVerses}</span>
             <span className="block truncate text-xs text-emerald-200" role="status">{note}</span>
           </Link>
           {playButton("h-11 w-11", "h-5 w-5")}
@@ -121,7 +123,7 @@ export function SurahAudioPlayer({ audio, lang }: SurahAudioPlayerProps) {
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-white">
-              {surahName} · {t.verse} {verse}/{totalVerses}
+              {title} · {t.verse} {verse}/{totalVerses}
             </p>
             <p className="truncate text-xs text-emerald-200" role="status">
               {note}
