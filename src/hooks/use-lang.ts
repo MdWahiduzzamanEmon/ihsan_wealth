@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { useLocalStorage } from "@/hooks/use-local-storage";
-import { DEFAULT_FORM_DATA } from "@/lib/constants";
+import { DEFAULT_FORM_DATA } from "@/types/zakat";
 import { getLangFromCountry, type TransLang } from "@/lib/islamic-content";
 import { say } from "@/lib/bn-ui";
 import type { ZakatFormData } from "@/types/zakat";
