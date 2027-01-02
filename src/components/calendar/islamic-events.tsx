@@ -1,5 +1,7 @@
 "use client";
 
+import { dateText, hijriMonthText, yearText } from "@/lib/date-text";
+import { dailyNumber } from "@/lib/daily-report-texts";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Star, Moon, Sparkles, Sword, Calendar } from "lucide-react";
@@ -191,7 +193,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
       <div className="flex items-center gap-2 mb-5">
         <Calendar className="h-5 w-5 text-emerald-700" />
         <h2 className="text-lg font-semibold text-emerald-900">
-          {t.title} — {todayHijri.year} AH
+          {t.title} — {yearText(todayHijri.year, lang)}
         </h2>
       </div>
 
@@ -250,12 +252,8 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
                         </span>
                       </div>
                       <p className="text-xs text-gray-600 mt-0.5">
-                        {item.day} {monthName.english} ({monthName.arabic}) —{" "}
-                        {gDate.toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })}
+                        {dailyNumber(lang)(item.day)} {hijriMonthText(item.month, lang)} ({monthName.arabic}) —{" "}
+                        {dateText(gDate, lang, { month: "short", day: "numeric", year: "numeric" })}
                       </p>
                       <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
                         {event.description[lang]}
@@ -288,7 +286,7 @@ export function IslamicEvents({ adjustment = 0, lang = "en" }: IslamicEventsProp
                   <div className="h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
                   <span className="text-xs flex-1 truncate">{event.name[lang]}</span>
                   <span className="text-[10px] shrink-0">
-                    {item.day} {monthName.english}
+                    {dailyNumber(lang)(item.day)} {hijriMonthText(item.month, lang)}
                   </span>
                 </div>
               );

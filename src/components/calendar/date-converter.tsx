@@ -1,5 +1,8 @@
 "use client";
 
+import { dateText, hijriMonthText, yearText } from "@/lib/date-text";
+import { dailyNumber } from "@/lib/daily-report-texts";
+import type { TransLang } from "@/lib/islamic-content";
 import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { ArrowRightLeft, Calendar } from "lucide-react";
@@ -13,11 +16,23 @@ import {
 } from "@/lib/hijri-utils";
 import { NumberField, numberText } from "@/components/ui/custom/number-field";
 
+const TEXTS: Record<TransLang, { title: string; toHijri: string; toGregorian: string; pickGregorian: string; convert: string; hijriDate: string; enterHijri: string; day: string; month: string; year: string; gregorianDate: string; gregorianInput: string }> = {
+  en: { title: "Date Converter", toHijri: "Gregorian to Hijri", toGregorian: "Hijri to Gregorian", pickGregorian: "Select Gregorian Date", convert: "Convert", hijriDate: "Hijri Date", enterHijri: "Enter Hijri Date", day: "Day", month: "Month", year: "Year", gregorianDate: "Gregorian Date", gregorianInput: "Gregorian date" },
+  bn: { title: "তারিখ রূপান্তর", toHijri: "ইংরেজি থেকে হিজরি", toGregorian: "হিজরি থেকে ইংরেজি", pickGregorian: "ইংরেজি তারিখ বেছে নিন", convert: "রূপান্তর করুন", hijriDate: "হিজরি তারিখ", enterHijri: "হিজরি তারিখ লিখুন", day: "দিন", month: "মাস", year: "বছর", gregorianDate: "ইংরেজি তারিখ", gregorianInput: "ইংরেজি তারিখ" },
+  ur: { title: "تاریخ تبدیل کریں", toHijri: "عیسوی سے ہجری", toGregorian: "ہجری سے عیسوی", pickGregorian: "عیسوی تاریخ منتخب کریں", convert: "تبدیل کریں", hijriDate: "ہجری تاریخ", enterHijri: "ہجری تاریخ درج کریں", day: "دن", month: "مہینہ", year: "سال", gregorianDate: "عیسوی تاریخ", gregorianInput: "عیسوی تاریخ" },
+  ar: { title: "محوّل التاريخ", toHijri: "من الميلادي إلى الهجري", toGregorian: "من الهجري إلى الميلادي", pickGregorian: "اختر التاريخ الميلادي", convert: "حوّل", hijriDate: "التاريخ الهجري", enterHijri: "أدخل التاريخ الهجري", day: "اليوم", month: "الشهر", year: "السنة", gregorianDate: "التاريخ الميلادي", gregorianInput: "التاريخ الميلادي" },
+  tr: { title: "Tarih Çevirici", toHijri: "Miladiden Hicriye", toGregorian: "Hicriden Miladiye", pickGregorian: "Miladi tarih seçin", convert: "Çevir", hijriDate: "Hicri Tarih", enterHijri: "Hicri tarih girin", day: "Gün", month: "Ay", year: "Yıl", gregorianDate: "Miladi Tarih", gregorianInput: "Miladi tarih" },
+  ms: { title: "Penukar Tarikh", toHijri: "Masihi ke Hijrah", toGregorian: "Hijrah ke Masihi", pickGregorian: "Pilih tarikh Masihi", convert: "Tukar", hijriDate: "Tarikh Hijrah", enterHijri: "Masukkan tarikh Hijrah", day: "Hari", month: "Bulan", year: "Tahun", gregorianDate: "Tarikh Masihi", gregorianInput: "Tarikh Masihi" },
+  id: { title: "Konversi Tanggal", toHijri: "Masehi ke Hijriah", toGregorian: "Hijriah ke Masehi", pickGregorian: "Pilih tanggal Masehi", convert: "Konversi", hijriDate: "Tanggal Hijriah", enterHijri: "Masukkan tanggal Hijriah", day: "Hari", month: "Bulan", year: "Tahun", gregorianDate: "Tanggal Masehi", gregorianInput: "Tanggal Masehi" },
+};
+
 interface DateConverterProps {
+  lang: TransLang;
   adjustment?: number;
 }
 
-export function DateConverter({ adjustment = 0 }: DateConverterProps) {
+export function DateConverter({ lang, adjustment = 0 }: DateConverterProps) {
+  const t = TEXTS[lang];
   // Gregorian -> Hijri
   const [gregorianInput, setGregorianInput] = useState("");
   const [hijriResult, setHijriResult] = useState<HijriDate | null>(null);
@@ -60,7 +75,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
     <div className="w-full">
       <div className="flex items-center gap-2 mb-5">
         <ArrowRightLeft className="h-5 w-5 text-emerald-700" />
-        <h2 className="text-lg font-semibold text-emerald-900">Date Converter</h2>
+        <h2 className="text-lg font-semibold text-emerald-900">{t.title}</h2>
       </div>
 
       {/* Direction toggle */}
@@ -75,7 +90,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
               : "text-emerald-700 border-emerald-200 hover:bg-emerald-50"
           }
         >
-          Gregorian to Hijri
+          {t.toHijri}
         </Button>
         <Button
           variant={activeDirection === "h2g" ? "default" : "outline"}
@@ -87,7 +102,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
               : "text-emerald-700 border-emerald-200 hover:bg-emerald-50"
           }
         >
-          Hijri to Gregorian
+          {t.toGregorian}
         </Button>
       </div>
 
@@ -101,12 +116,12 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
           <div className="space-y-4">
             <div className="rounded-xl border border-emerald-200 bg-white p-4">
               <label className="text-sm font-medium text-emerald-800 block mb-2">
-                Select Gregorian Date
+                {t.pickGregorian}
               </label>
               <div className="flex gap-2">
                 <Input
                   type="date"
-                  aria-label="Gregorian date"
+                  aria-label={t.gregorianInput}
                   value={gregorianInput}
                   onChange={(e) => setGregorianInput(e.target.value)}
                   className="flex-1 border-emerald-200 focus-visible:border-emerald-400 focus-visible:ring-emerald-200"
@@ -115,7 +130,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                   onClick={convertGregorianToHijri}
                   className="bg-emerald-700 hover:bg-emerald-800 text-white shrink-0"
                 >
-                  Convert
+                  {t.convert}
                 </Button>
               </div>
             </div>
@@ -127,18 +142,17 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                 className="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-emerald-50 p-5 text-center"
               >
                 <p className="text-xs text-amber-700 font-medium uppercase tracking-wider mb-2">
-                  Hijri Date
+                  {t.hijriDate}
                 </p>
                 <p className="font-arabic text-2xl text-emerald-900 mb-1">
                   {getHijriMonthName(hijriResult.month).arabic}
                 </p>
                 <p className="text-3xl font-bold text-emerald-800">
-                  {hijriResult.day}{" "}
+                  {dailyNumber(lang)(hijriResult.day)}{" "}
                   <span className="text-lg font-normal text-emerald-700">
-                    {getHijriMonthName(hijriResult.month).english}
+                    {hijriMonthText(hijriResult.month, lang)}
                   </span>{" "}
-                  {hijriResult.year}
-                  <span className="text-sm font-normal text-emerald-500 ml-1">AH</span>
+                  {yearText(hijriResult.year, lang)}
                 </p>
               </motion.div>
             )}
@@ -147,11 +161,11 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
           <div className="space-y-4">
             <div className="rounded-xl border border-emerald-200 bg-white p-4">
               <label className="text-sm font-medium text-emerald-800 block mb-2">
-                Enter Hijri Date
+                {t.enterHijri}
               </label>
               <div className="grid grid-cols-3 gap-2 mb-3">
                 <div>
-                  <label htmlFor="hijri-day" className="text-xs text-gray-500 block mb-1">Day</label>
+                  <label htmlFor="hijri-day" className="text-xs text-gray-500 block mb-1">{t.day}</label>
                   <NumberField
                     id="hijri-day"
                     placeholder="1-30"
@@ -161,7 +175,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                   />
                 </div>
                 <div>
-                  <label htmlFor="hijri-month" className="text-xs text-gray-500 block mb-1">Month</label>
+                  <label htmlFor="hijri-month" className="text-xs text-gray-500 block mb-1">{t.month}</label>
                   <NumberField
                     id="hijri-month"
                     placeholder="1-12"
@@ -171,7 +185,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                   />
                 </div>
                 <div>
-                  <label htmlFor="hijri-year" className="text-xs text-gray-500 block mb-1">Year</label>
+                  <label htmlFor="hijri-year" className="text-xs text-gray-500 block mb-1">{t.year}</label>
                   <NumberField
                     id="hijri-year"
                     placeholder="1446"
@@ -184,7 +198,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
               {hijriMonth && parseInt(hijriMonth) >= 1 && parseInt(hijriMonth) <= 12 && (
                 <p className="text-xs text-emerald-700 mb-3">
                   <Calendar className="h-3 w-3 inline mr-1" />
-                  {getHijriMonthName(parseInt(hijriMonth)).english} (
+                  {hijriMonthText(parseInt(hijriMonth), lang)} (
                   {getHijriMonthName(parseInt(hijriMonth)).arabic})
                 </p>
               )}
@@ -192,7 +206,7 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                 onClick={convertHijriToGregorian}
                 className="w-full bg-emerald-700 hover:bg-emerald-800 text-white"
               >
-                Convert
+                {t.convert}
               </Button>
             </div>
 
@@ -203,15 +217,10 @@ export function DateConverter({ adjustment = 0 }: DateConverterProps) {
                 className="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-emerald-50 p-5 text-center"
               >
                 <p className="text-xs text-amber-700 font-medium uppercase tracking-wider mb-2">
-                  Gregorian Date
+                  {t.gregorianDate}
                 </p>
                 <p className="text-3xl font-bold text-emerald-800">
-                  {gregorianResult.toLocaleDateString("en-US", {
-                    weekday: "long",
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                  {dateText(gregorianResult, lang)}
                 </p>
               </motion.div>
             )}

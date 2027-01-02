@@ -1,5 +1,7 @@
 "use client";
 
+import { dateText, hijriMonthText, yearText } from "@/lib/date-text";
+import { dailyNumber } from "@/lib/daily-report-texts";
 import { useToday } from "@/hooks/use-today";
 import { Skeleton } from "@/components/ui/custom/loading-skeleton";
 import { useMemo } from "react";
@@ -92,23 +94,17 @@ export default function CalendarPage() {
                   {monthName.arabic}
                 </motion.p>
                 <p className="text-4xl md:text-5xl font-bold text-white mt-2">
-                  <span className="text-amber-400">{todayHijri.day}</span>{" "}
+                  <span className="text-amber-400">{dailyNumber(lang)(todayHijri.day)}</span>{" "}
                   <span className="text-white/80 text-2xl md:text-3xl font-normal">
-                    {monthName.english}
+                    {hijriMonthText(todayHijri.month, lang)}
                   </span>{" "}
-                  <span className="text-amber-400">{todayHijri.year}</span>
-                  <span className="text-emerald-300/60 text-lg ml-2">AH</span>
+                  <span className="text-amber-400">{yearText(todayHijri.year, lang)}</span>
                 </p>
               </div>
 
               {/* Gregorian equivalent */}
               <p className="text-emerald-300/60 text-sm mt-3">
-                {now.toLocaleDateString("en-US", {
-                  weekday: "long",
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
+                {dateText(now, lang)}
               </p>
 
               {/* Subtitle */}
@@ -152,7 +148,7 @@ export default function CalendarPage() {
             >
               {/* Date Converter */}
               <div className="rounded-2xl border border-emerald-200/60 bg-white/80 backdrop-blur-sm p-4 sm:p-5 shadow-lg shadow-emerald-900/5">
-                <DateConverter adjustment={hijriAdjust} />
+                <DateConverter lang={lang} adjustment={hijriAdjust} />
               </div>
 
               {/* Islamic Events */}

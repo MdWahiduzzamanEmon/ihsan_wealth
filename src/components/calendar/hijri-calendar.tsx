@@ -1,5 +1,7 @@
 "use client";
 
+import { dateText, hijriMonthText, weekdayText, yearText } from "@/lib/date-text";
+import { dailyNumber } from "@/lib/daily-report-texts";
 import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
@@ -183,7 +185,7 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
               {monthName.arabic}
             </h2>
             <p className="text-sm text-emerald-700 font-medium">
-              {monthName.english} {currentYear} AH
+              {hijriMonthText(currentMonth, lang)} {yearText(currentYear, lang)}
             </p>
           </motion.div>
         </div>
@@ -220,8 +222,8 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
               key={d}
               className="text-center py-2 text-xs font-medium text-emerald-700"
             >
-              <span className="sr-only sm:not-sr-only">{dayName.english.slice(0, 3)}</span>
-              <span className="sm:hidden">{dayName.english.slice(0, 2)}</span>
+              <span className="sr-only sm:not-sr-only">{lang === "en" ? dayName.english.slice(0, 3) : weekdayText(d, lang)}</span>
+              <span className="sm:hidden" aria-hidden>{lang === "en" ? dayName.english.slice(0, 2) : weekdayText(d, lang)}</span>
             </div>
           );
         })}
@@ -316,15 +318,10 @@ export function HijriCalendar({ onDateSelect, adjustment = 0, lang = "en" }: Hij
                 <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/50 to-amber-50/30 p-4">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-semibold text-emerald-900">
-                      {selectedDay} {monthName.english} {currentYear} AH
+                      {dailyNumber(lang)(selectedDay)} {hijriMonthText(currentMonth, lang)} {yearText(currentYear, lang)}
                     </h3>
                     <span className="text-xs text-gray-500">
-                      {gDate.toLocaleDateString("en-US", {
-                        weekday: "long",
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
+                      {dateText(gDate, lang)}
                     </span>
                   </div>
                   {events.length > 0 ? (
