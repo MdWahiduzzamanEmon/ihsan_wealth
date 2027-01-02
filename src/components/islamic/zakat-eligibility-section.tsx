@@ -1,5 +1,6 @@
 "use client";
 
+import { sourceText } from "@/lib/source-text";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -956,7 +957,7 @@ export function ZakatEligibilitySection({ countryCode = "BD" }: ZakatEligibility
               <div className="relative">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <BookOpen className="h-4 w-4 text-amber-300" />
-                  <span className="text-xs text-emerald-200 font-medium">Surah At-Tawbah 9:60</span>
+                  <span className="text-xs text-emerald-200 font-medium">{sourceText("Surah At-Tawbah 9:60", lang)}</span>
                 </div>
                 <p className="font-arabic text-base sm:text-lg leading-[2] text-amber-300/90 mb-2" dir="rtl">
                   إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ

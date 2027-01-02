@@ -1,5 +1,7 @@
 "use client";
 
+import { sourceText } from "@/lib/source-text";
+import { Named } from "@/components/ui/custom/named";
 import { useSay } from "@/hooks/use-lang";
 import { motion } from "framer-motion";
 import { SectionCard } from "@/components/ui/custom/section-card";
@@ -139,11 +141,10 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
                 )}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-semibold text-sm">{m.label}</span>
+                  <span className="font-semibold text-sm">{say(m.label)}</span>
                   <span className="font-arabic text-sm text-indigo-400">{m.arabic}</span>
                 </div>
-                <p className="text-xs text-muted-foreground">{m.desc}</p>
-                {m.descLocal && <p className="text-[10px] text-emerald-700">{m.descLocal}</p>}
+                <p className="text-xs text-muted-foreground"><Named en={m.desc} local={m.descLocal} className="block text-[10px] text-emerald-700" /></p>
                 {formData.madhab === m.value && (
                   <span className="mt-2 inline-block text-xs font-medium text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">
                     {isLocal ? t(lang, "selected") : "Selected"}
@@ -159,7 +160,7 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
       <motion.div variants={staggerItem}>
         <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3">
           <p className="text-xs text-emerald-800">
-            <strong>Hadith:</strong> Ibn Umar (RA) reported: &quot;The Messenger of Allah (PBUH) made Zakat al-Fitr obligatory - one Sa&apos; of dates or one Sa&apos; of barley - on every Muslim, free or slave, male or female, young or old, and he commanded that it be given before people go out to the [Eid] prayer.&quot; (Sahih al-Bukhari 1503)
+            <strong>{say("Hadith")}:</strong> {say("Ibn Umar (RA) reported")}: &quot;{say("The Messenger of Allah (PBUH) made Zakat al-Fitr obligatory - one Sa' of dates or one Sa' of barley - on every Muslim, free or slave, male or female, young or old, and he commanded that it be given before people go out to the [Eid] prayer.")}&quot; ({sourceText("Sahih al-Bukhari 1503", lang)})
           </p>
         </div>
       </motion.div>

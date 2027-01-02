@@ -1,5 +1,8 @@
 "use client";
 
+import { localDigits } from "@/lib/display-time";
+import { sourceText } from "@/lib/source-text";
+import { Named } from "@/components/ui/custom/named";
 import { useSay } from "@/hooks/use-lang";
 import { motion } from "framer-motion";
 import { SectionCard } from "@/components/ui/custom/section-card";
@@ -59,8 +62,7 @@ export function AgricultureStep({ formData, onChange, currencySymbol, lang }: Ag
             <div className="space-y-2">
               <Label className="text-sm font-medium flex items-center gap-2">
                 <Droplets className="h-4 w-4 text-blue-500" />
-                {lang === "bn" ? "সেচের পদ্ধতি" : "Irrigation Method"}
-                {isLocal && <span className="text-xs font-normal text-emerald-700">{t(lang, "irrigationMethod")}</span>}
+                <Named en="Irrigation Method" local={isLocal ? t(lang, "irrigationMethod") : undefined} />
               </Label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {IRRIGATION_OPTIONS.map((opt) => (
@@ -75,17 +77,17 @@ export function AgricultureStep({ formData, onChange, currencySymbol, lang }: Ag
                     )}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-sm font-semibold">{opt.label}</span>
+                      <span className="text-sm font-semibold"><Named en={opt.label} local={opt.labelLocal} /></span>
                       <span className={cn(
                         "text-xs font-bold px-2 py-0.5 rounded-full",
                         formData.irrigationType === opt.value
                           ? "bg-lime-600 text-white"
                           : "bg-muted text-muted-foreground"
                       )}>
-                        {opt.rate}
+                        {localDigits(opt.rate, lang)}
                       </span>
                     </div>
-                    {opt.labelLocal && <p className="text-xs text-emerald-700 mb-0.5">{opt.labelLocal}</p>}
+                    {lang !== "bn" && opt.labelLocal && <p className="text-xs text-emerald-700 mb-0.5">{opt.labelLocal}</p>}
                     <p className="text-xs text-muted-foreground">{opt.descLocal || opt.desc}</p>
                   </button>
                 ))}
@@ -116,7 +118,7 @@ export function AgricultureStep({ formData, onChange, currencySymbol, lang }: Ag
       <motion.div variants={staggerItem}>
         <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3">
           <p className="text-xs text-emerald-800">
-            <strong>{say("Quranic Basis")}:</strong> &quot;{say("And give its due [Zakat] on the day of its harvest")}&quot; ({lang === "bn" ? "কুরআন ৬:১৪১" : "Quran 6:141"}). The Prophet (PBUH) said: &quot;On that which is irrigated by rain, springs or underground water, one-tenth; and on that which is irrigated by irrigation, one-twentieth&quot; (Sahih al-Bukhari).
+            <strong>{say("Quranic Basis")}:</strong> &quot;{say("And give its due [Zakat] on the day of its harvest")}&quot; ({lang === "bn" ? "কুরআন ৬:১৪১" : "Quran 6:141"}). {say("The Prophet (PBUH) said")}: &quot;{say("On that which is irrigated by rain, springs or underground water, one-tenth; and on that which is irrigated by irrigation, one-twentieth")}&quot; ({sourceText("Sahih al-Bukhari", lang)}).
           </p>
         </div>
       </motion.div>

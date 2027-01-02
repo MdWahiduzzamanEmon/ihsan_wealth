@@ -7,7 +7,8 @@ import { Footer } from "@/components/layout/footer";
 import { CalculatorWizard } from "@/components/calculator/calculator-wizard";
 import { BismillahBanner } from "@/components/islamic/bismillah-banner";
 import { ZakatEligibilitySection } from "@/components/islamic/zakat-eligibility-section";
-import { PAGES } from "@/lib/seo";
+import { pageHeading } from "@/lib/seo";
+import { getLangFromCountry } from "@/lib/islamic-content";
 
 export default function CalculatorPage() {
   const [formData] = useLocalStorage<ZakatFormData>(
@@ -16,13 +17,14 @@ export default function CalculatorPage() {
   );
 
   const countryCode = formData.country;
+  const lang = getLangFromCountry(countryCode);
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/30 via-white to-amber-50/20">
       <BismillahBanner countryCode={countryCode} />
       <Header countryCode={countryCode} />
       <main className="flex-1">
-        <h1 className="sr-only">{PAGES["/calculator"].title}</h1>
+        <h1 className="sr-only">{pageHeading("/calculator", lang)}</h1>
         <CalculatorWizard />
 
         {/* Decorative separator */}

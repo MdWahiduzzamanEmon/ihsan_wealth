@@ -21,6 +21,13 @@ const BN: Record<string, string> = {
   "Umar ibn al-Khattab (RA)": "উমর ইবনুল খাত্তাব (রা.)", "Uthman ibn Affan (RA)": "উসমান ইবনে আফফান (রা.)",
 
   // Zakat calculator
+  "Rain-fed / Natural": "বৃষ্টি বা প্রাকৃতিক সেচ", "Artificially Irrigated": "কৃত্রিম সেচ", "Mixed": "মিশ্র",
+  "Watered by rain, rivers, or springs": "বৃষ্টি, নদী বা ঝরনার পানিতে", "Watered by wells, pumps, or canals": "কূপ, পাম্প বা খালের পানিতে", "Combination of natural and artificial": "প্রাকৃতিক ও কৃত্রিম দুইভাবেই",
+  "Most common in South Asia, Turkey": "দক্ষিণ এশিয়া ও তুরস্কে বেশি প্রচলিত", "Southeast Asia, East Africa": "দক্ষিণ-পূর্ব এশিয়া ও পূর্ব আফ্রিকা", "North/West Africa": "উত্তর ও পশ্চিম আফ্রিকা", "Saudi Arabia, Gulf states": "সৌদি আরব ও উপসাগরীয় দেশ",
+  "The Prophet (PBUH) said": "রাসূলুল্লাহ ﷺ বলেছেন",
+  "On that which is irrigated by rain, springs or underground water, one-tenth; and on that which is irrigated by irrigation, one-twentieth": "যে জমি বৃষ্টি, ঝরনা বা মাটির নিচের পানিতে সিক্ত হয় তাতে দশ ভাগের এক ভাগ; আর যাতে সেচ দিতে হয় তাতে বিশ ভাগের এক ভাগ",
+  "Ibn Umar (RA) reported": "ইবনে উমর (রা.) বর্ণনা করেন",
+  "The Messenger of Allah (PBUH) made Zakat al-Fitr obligatory - one Sa' of dates or one Sa' of barley - on every Muslim, free or slave, male or female, young or old, and he commanded that it be given before people go out to the [Eid] prayer.": "রাসূলুল্লাহ ﷺ যাকাতুল ফিতর ফরজ করেছেন, এক সা' খেজুর বা এক সা' যব, প্রত্যেক মুসলিমের উপর — স্বাধীন বা দাস, নারী বা পুরুষ, ছোট বা বড়। আর মানুষ ঈদের নামাজে বের হওয়ার আগেই তা আদায় করতে বলেছেন।",
   "Cash on Hand": "হাতে নগদ টাকা", "Gold Nisab": "সোনার নিসাব", "Silver Nisab": "রূপার নিসাব", "Price unavailable": "দাম পাওয়া যায়নি",
   "Hanafi": "হানাফী", "Shafi'i": "শাফেয়ী", "Maliki": "মালিকী", "Hanbali": "হাম্বলী", "person": "জন", "people": "জন",
   "Quranic Basis": "কুরআনের দলিল",

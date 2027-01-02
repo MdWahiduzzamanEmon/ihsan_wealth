@@ -1,5 +1,6 @@
 "use client";
 
+import { currencyName } from "@/lib/region-names";
 import { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -141,8 +142,8 @@ export function OwnPrice({ formData, onChange, prices, lang }: OwnPriceProps) {
     <details className="mt-3 rounded-lg border p-3" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary className="cursor-pointer text-sm font-medium">{t(lang, "yourPriceTitle")}</summary>
       <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {field("customGoldVori", `${t(lang, "yourGold")} (${prices.currency})`)}
-        {field("customSilverVori", `${t(lang, "yourSilver")} (${prices.currency})`)}
+        {field("customGoldVori", `${t(lang, "yourGold")} (${currencyName(prices.currency, lang)})`)}
+        {field("customSilverVori", `${t(lang, "yourSilver")} (${currencyName(prices.currency, lang)})`)}
       </div>
       {prices.custom && (
         <p className="mt-3 text-xs text-amber-800 font-medium">

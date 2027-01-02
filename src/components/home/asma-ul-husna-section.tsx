@@ -1,5 +1,6 @@
 "use client";
 
+import { sourceText } from "@/lib/source-text";
 import { pronunciation } from "@/lib/bangla-pronunciation";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
@@ -160,7 +161,7 @@ export function AsmaUlHusnaSection({ lang }: { lang: TransLang }) {
                 {currentName.quranReference && (
                   <div className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-emerald-800 bg-emerald-50 rounded-full px-2.5 py-0.5">
                     <span>📖</span>
-                    <span>Quran {currentName.quranReference}</span>
+                    <span>{sourceText(`Quran ${currentName.quranReference}`, lang)}</span>
                   </div>
                 )}
               </motion.div>

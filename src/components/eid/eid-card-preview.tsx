@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { forwardRef } from "react";
 import type { CardDesign, CardLayout } from "@/lib/eid-content";
 import { CARD_LAYOUT_CONFIG } from "@/lib/eid-content";
@@ -123,6 +124,7 @@ const PATTERN_COMPONENTS: Record<string, React.FC<{ id: string }>> = {
 // ─── Mini card thumbnail (for design picker) ───
 
 export function EidCardMini({ design }: { design: CardDesign }) {
+  const say = useSay();
   const PatternComponent = PATTERN_COMPONENTS[design.pattern] || GeometricPattern;
 
   return (
@@ -134,7 +136,7 @@ export function EidCardMini({ design }: { design: CardDesign }) {
         </p>
         <div className={`h-px w-6 my-0.5 ${design.accent} opacity-20 bg-current`} />
         <p className={`text-[6px] ${design.textColor} opacity-50 leading-tight`}>
-          {design.name}
+          {say(design.name)}
         </p>
       </div>
     </div>
@@ -145,6 +147,7 @@ export function EidCardMini({ design }: { design: CardDesign }) {
 
 export const EidCardPreview = forwardRef<HTMLDivElement, EidCardPreviewProps>(
   function EidCardPreview({ design, message, name, recipientName, messageSize, nameSize, isRTL, eidMubarakText, layout = "portrait", fontClass = "font-sans", toLabel = "To", fromLabel = "From" }, ref) {
+    const say = useSay();
     const PatternComponent = PATTERN_COMPONENTS[design.pattern] || GeometricPattern;
     const layoutConfig = CARD_LAYOUT_CONFIG[layout];
     const isLandscape = layout === "landscape";
@@ -220,7 +223,7 @@ export const EidCardPreview = forwardRef<HTMLDivElement, EidCardPreviewProps>(
               <p className={`${messageSize} leading-relaxed ${design.textColor} opacity-90 text-center max-w-[95%]`}>
                 {message || (
                   <span className="opacity-30 italic text-sm">
-                    {isRTL ? "رسالتك هنا..." : "Your message will appear here..."}
+                    {isRTL ? "رسالتك هنا..." : say("Your message will appear here...")}
                   </span>
                 )}
               </p>
