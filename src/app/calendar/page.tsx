@@ -104,7 +104,7 @@ export default function CalendarPage() {
 
               {/* Gregorian equivalent */}
               <p className="text-emerald-300/60 text-sm mt-3">
-                {dateText(now, lang)}
+                {today ? dateText(now, lang) : "\u00a0"}
               </p>
 
               {/* Subtitle */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { dateText } from "@/lib/date-text";
+import { dateText, hijriMonthText, yearText } from "@/lib/date-text";
 import { localDigits, clockText, locationNote, prayerLabel } from "@/lib/display-time";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -14,7 +14,7 @@ import {
 import { staggerContainer, fadeIn, slideUp } from "@/lib/animations";
 import { PrayerSettingsBar } from "@/components/prayer-times/prayer-settings-bar";
 import { TOOL_TEXTS } from "@/lib/tool-texts";
-import { formatHijriDateArabic, isFriday } from "@/lib/hijri-utils";
+import { formatHijriDateArabic, getHijriAdjustment, gregorianToHijri, isFriday } from "@/lib/hijri-utils";
 import { PrayerCard } from "@/components/prayer-times/prayer-card";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
@@ -60,7 +60,10 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
 
   const now = new Date();
   const gregorian = dateText(now, lang as TransLang);
-  const hijri = formatHijriDateArabic(now, formData.country);
+  const hijriDate = gregorianToHijri(now, getHijriAdjustment(formData.country));
+  const hijri = lang === "bn"
+    ? `${localDigits(hijriDate.day, lang)} ${hijriMonthText(hijriDate.month, "bn")} ${yearText(hijriDate.year, "bn")}`
+    : formatHijriDateArabic(now, formData.country);
 
   if (isLoading) {
     return (
@@ -83,7 +86,7 @@ export function PrayerTimesDisplay({ state, t, lang }: PrayerTimesDisplayProps) 
             <Calendar className="h-4 w-4" />
             <span className="text-sm font-medium">{gregorian}</span>
           </div>
-          <span className="font-arabic text-sm text-amber-700/70">{hijri}</span>
+          <span className={`${lang === "bn" ? "" : "font-arabic "}text-sm text-amber-700/70`}>{hijri}</span>
         </div>
 
         {/* Location */}
