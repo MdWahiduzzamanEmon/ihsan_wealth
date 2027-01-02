@@ -56,7 +56,7 @@ export const ASR_PRAYER: PrayerInfo = {
         ms: "Berdiri menghadap kiblat dan niat dalam hati untuk menunaikan 4 rakaat fardu Asar",
         id: "Berdiri menghadap kiblat dan niat dalam hati untuk menunaikan 4 rakaat fardu Ashar",
       },
-      arabic: "نَوَيْتُ أَنْ أُصَلِّيَ أَرْبَعَ رَكَعَاتٍ صَلَاةِ الْعَصْرِ فَرْضَ اللَّهِ تَعَالَى",
+      arabic: "نَوَيْتُ أَنْ أُصَلِّيَ أَرْبَعَ رَكَعَاتٍ صَلَاةَ الْعَصْرِ فَرْضَ اللَّهِ تَعَالَى",
       transliteration: "Nawaytu an usalliya arba'a raka'atin salatal Asri fardallahi ta'ala",
       meaning: {
         en: "I intend to pray 4 Rakat of the Fard of Asr prayer for the sake of Allah the Most High",

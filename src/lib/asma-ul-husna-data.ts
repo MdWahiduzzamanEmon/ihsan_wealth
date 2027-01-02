@@ -384,7 +384,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
   {
     id: 48,
     arabic: "الْمَجِيدُ",
-    transliteration: "Al-Majid",
+    transliteration: "Al-Majeed",
     meaning: { en: "The Glorious", bn: "মহিমান্বিত", ur: "بزرگ و شریف", ar: "المجيد", tr: "Mecid", ms: "Yang Maha Mulia", id: "Yang Maha Mulia" },
     shortDescription: { en: "He who is most glorious and majestic, full of honor and nobility.", bn: "যিনি সবচেয়ে গৌরবময় ও মহিমান্বিত, সম্মান ও মর্যাদায় পূর্ণ।", ur: "جو سب سے زیادہ جلیل اور عظیم ہے، عزت اور شرافت سے بھرپور۔", ar: "الأمجد والأعظم، المليء بالشرف والنبل.", tr: "En şanlı ve en görkemli, şeref ve asaletle dolu olan.", ms: "Yang paling mulia dan agung, penuh dengan kehormatan dan keluhuran.", id: "Yang paling mulia dan agung, penuh dengan kehormatan dan keluhuran." },
     quranReference: "11:73",
@@ -666,7 +666,7 @@ export const ASMA_UL_HUSNA: AsmaUlHusna[] = [
   {
     id: 84,
     arabic: "مَالِكُ الْمُلْكِ",
-    transliteration: "Malik al-Mulk",
+    transliteration: "Malikul-Mulk",
     meaning: { en: "Owner of Sovereignty", bn: "সার্বভৌমত্বের মালিক", ur: "بادشاہی کا مالک", ar: "مالك الملك", tr: "Mülkün Sahibi", ms: "Pemilik Kedaulatan", id: "Pemilik Kedaulatan" },
     shortDescription: { en: "Allah is the Owner of all sovereignty and dominion.", bn: "আল্লাহ সকল সার্বভৌমত্ব ও কর্তৃত্বের মালিক।", ur: "اللہ تمام بادشاہی اور حکمرانی کا مالک ہے۔", ar: "الله مالك الملك والسيادة كلها.", tr: "Allah tüm egemenlik ve hükümranlığın sahibidir.", ms: "Allah adalah Pemilik segala kedaulatan dan kekuasaan.", id: "Allah adalah Pemilik segala kedaulatan dan kekuasaan." },
     quranReference: "3:26",

@@ -1,4 +1,5 @@
 import { MORE_DUAS } from "@/lib/duas-more";
+import { ISTIKHARA_DUA } from "@/lib/prayers/istikhara";
 import type { TransLang } from "@/lib/islamic-content";
 
 export type DuaCategory =
@@ -544,13 +545,13 @@ export const DUAS: Dua[] = [
   },
   {
     id: "entering-home",
-    arabic: "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَىٰ رَبِّنَا تَوَكَّلْنَا",
-    transliteration: "Bismillahi walajna, wa bismillahi kharajna, wa 'ala Rabbina tawakkalna.",
-    translation: "In the name of Allah we enter, and in the name of Allah we leave, and upon our Lord we place our trust.",
+    arabic: "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
+    transliteration: "Bismillahi walajna, wa bismillahi kharajna, wa 'alallahi Rabbina tawakkalna.",
+    translation: "In the name of Allah we enter, and in the name of Allah we leave, and upon Allah, our Lord, we place our trust.",
     translations: {
-      bn: "আল্লাহর নামে আমরা প্রবেশ করি, আল্লাহর নামে আমরা বের হই এবং আমাদের রবের উপর আমরা তাওয়াক্কুল করি।",
+      bn: "আল্লাহর নামে আমরা প্রবেশ করি, আল্লাহর নামে আমরা বের হই এবং আমাদের রব আল্লাহর উপর আমরা তাওয়াক্কুল করি।",
     },
-    source: "Abu Dawud 4:325",
+    source: "Abu Dawud 5096 — graded weak by Al-Albani",
     category: "travel",
   },
   {
@@ -803,13 +804,13 @@ export const DUAS: Dua[] = [
   },
   {
     id: "health-dua-for-pain",
-    arabic: "أَعُوذُ بِعِزَّةِ اللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
-    transliteration: "A'udhu bi'izzatillahi wa qudratihi min sharri ma ajidu wa uhadhir.",
-    translation: "I seek refuge in the might and power of Allah from the evil of what I feel and fear. (Place hand on area of pain and recite 7 times)",
+    arabic: "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+    transliteration: "A'udhu billahi wa qudratihi min sharri ma ajidu wa uhadhir.",
+    translation: "I seek refuge in Allah and His power from the evil of what I feel and fear. (Place your hand on the pain, say Bismillah 3 times, then this 7 times)",
     translations: {
-      bn: "আমি আল্লাহর ইজ্জত ও কুদরতের আশ্রয় চাই, আমি যা অনুভব করছি ও যা আশঙ্কা করছি তার অনিষ্ট থেকে। (ব্যথার স্থানে হাত রেখে ৭ বার পড়ুন)",
+      bn: "আমি যা অনুভব করছি ও যা আশঙ্কা করছি তার অনিষ্ট থেকে আল্লাহ ও তাঁর কুদরতের আশ্রয় চাই। (ব্যথার স্থানে হাত রেখে ৩ বার বিসমিল্লাহ, তারপর এটি ৭ বার পড়ুন)",
     },
-    source: "Muslim 4:1728",
+    source: "Muslim 2202",
     category: "health",
   },
   {
@@ -860,7 +861,7 @@ export const DUAS: Dua[] = [
   },
   {
     id: "forgiveness-simple",
-    arabic: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ",
+    arabic: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
     transliteration: "Astaghfirullaha al-'Adheemal-ladhi la ilaha illa Huwal-Hayyul-Qayyumu wa atubu ilayh.",
     translation: "I seek the forgiveness of Allah the Mighty, whom there is none worthy of worship except Him, the Living, the Sustainer, and I turn to Him in repentance.",
     translations: {
@@ -908,13 +909,11 @@ export const DUAS: Dua[] = [
   // ── General ────────────────────────────────────────────
   {
     id: "istikhara",
-    arabic: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ",
-    transliteration: "Allahumma inni astakhiruka bi'ilmik, wa astaqdiruka biqudratik, wa as'aluka min fadlikal-'adheem, fa innaka taqdiru wa la aqdir, wa ta'lamu wa la a'lam, wa Anta 'allamul-ghuyub.",
-    translation: "O Allah, I seek Your guidance by virtue of Your knowledge, and I seek ability by virtue of Your power, and I ask You of Your great bounty. You have power; I have none. And You know; I know not. You are the Knower of hidden things.",
-    translations: {
-      bn: "হে আল্লাহ, আমি আপনার জ্ঞানের মাধ্যমে আপনার কাছে কল্যাণ চাই, আপনার কুদরতের মাধ্যমে আপনার কাছে শক্তি চাই এবং আপনার মহান অনুগ্রহ চাই। আপনি সক্ষম, আমি সক্ষম নই। আপনি জানেন, আমি জানি না। আপনি গায়েবের সকল বিষয় জানেন।",
-    },
-    source: "Al-Bukhari 7:162 (Istikhara)",
+    arabic: ISTIKHARA_DUA.arabic,
+    transliteration: ISTIKHARA_DUA.transliteration,
+    translation: ISTIKHARA_DUA.meaning.en,
+    translations: ISTIKHARA_DUA.meaning,
+    source: "Al-Bukhari 1162 (Istikhara)",
     category: "general",
   },
   {
