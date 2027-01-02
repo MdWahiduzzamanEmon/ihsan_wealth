@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useLocalStorage } from "@/hooks/use-local-storage";
@@ -31,6 +32,7 @@ import { currencyInfo } from "@/lib/format";
 const FORM_KEY = "zakat-calculator-data";
 
 export function CalculatorWizard() {
+  const say = useSay();
   const [formData, setFormData, isLoaded] = useLocalStorage<ZakatFormData>(
     FORM_KEY,
     DEFAULT_FORM_DATA
@@ -129,7 +131,7 @@ export function CalculatorWizard() {
       >
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent" />
         <p className="font-arabic text-lg text-emerald-700">جاري التحميل...</p>
-        <p className="text-xs text-muted-foreground">Loading your data...</p>
+        <p className="text-xs text-muted-foreground">{say("Loading your data...")}</p>
       </motion.div>
     );
   }
@@ -201,7 +203,7 @@ export function CalculatorWizard() {
             onClick={refetch}
             className="ml-3 rounded-md bg-red-100 px-3 py-1 text-xs font-medium text-red-700 hover:bg-red-200 transition-colors"
           >
-            Retry
+            {say("Retry")}
           </button>
         </motion.div>
       )}

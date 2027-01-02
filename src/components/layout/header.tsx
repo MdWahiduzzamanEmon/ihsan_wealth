@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,6 +40,7 @@ interface HeaderProps {
 }
 
 export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
+  const say = useSay();
   const [formData, setFormData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const countryCode = formData.country || propCountryCode;
   const lang = getLangFromCountry(countryCode) as TransLang;
@@ -234,7 +236,7 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
                   closeMenus();
                   document.getElementById("support-sadaqah")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                aria-label="সদকা — Support this app"
+                aria-label={`সদকা — ${say("Support this app")}`}
                 className="flex min-h-6 min-w-6 items-center justify-center gap-1 rounded-full bg-amber-400/10 hover:bg-amber-400/20 px-2 py-1 text-[11px] text-amber-300/80 hover:text-amber-300 transition-colors"
               >
                 <HeartHandshake className="h-3 w-3" />
@@ -274,7 +276,7 @@ export function Header({ countryCode: propCountryCode = "BD" }: HeaderProps) {
               className="md:hidden flex items-center justify-center h-7 w-7 rounded-full text-emerald-200/60 hover:text-white hover:bg-white/10 transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
-              aria-label="Menu"
+              aria-label={say("Menu")}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

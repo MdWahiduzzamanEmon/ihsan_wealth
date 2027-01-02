@@ -1,5 +1,6 @@
 "use client";
 
+import { Named } from "@/components/ui/custom/named";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { slideUp } from "@/lib/animations";
@@ -44,12 +45,7 @@ export function SectionCard({
                 </div>
               ) : null}
               <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2">
-                <span>{title}</span>
-                {titleAr && (
-                  <span className="font-arabic text-sm sm:text-base text-emerald-700 font-normal">
-                    {titleAr}
-                  </span>
-                )}
+                <Named en={title} local={titleAr} className="font-arabic text-sm sm:text-base text-emerald-700 font-normal" />
               </div>
             </CardTitle>
             {badge}

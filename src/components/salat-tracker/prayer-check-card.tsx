@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { motion } from "framer-motion";
 import { Check, X, Clock, Users, RotateCcw } from "lucide-react";
 import { staggerItem } from "@/lib/animations";
@@ -60,6 +61,7 @@ export function PrayerCheckCard({
   isHighlighted,
   compact,
 }: PrayerCheckCardProps) {
+  const say = useSay();
   const status = record?.status;
   const inJamaah = record?.in_jamaah ?? false;
   const arabicName = getPrayerArabicName(prayerName, t);
@@ -154,7 +156,7 @@ export function PrayerCheckCard({
           {status && (
             <button
               onClick={() => onRemove(prayerName)}
-              title="Clear"
+              title={say("Clear")}
               className="flex items-center justify-center h-7 w-7 rounded-lg bg-gray-50 border border-gray-200 text-gray-300 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-all active:scale-95"
             >
               <RotateCcw className="h-3 w-3" />

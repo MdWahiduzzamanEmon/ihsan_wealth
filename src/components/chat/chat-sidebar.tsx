@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { BookOpen, Calculator, Heart, PieChart, AlertCircle } from "lucide-react";
 import { IhsanLogo } from "./ihsan-logo";
 import { CHAT_TEXTS, FEATURE_CONFIG } from "@/lib/chat/constants";
@@ -140,6 +141,7 @@ interface ChatSidebarProps {
 }
 
 export function ChatSidebar({ lang, activeFeature, onFeatureChange }: ChatSidebarProps) {
+  const say = useSay();
   const t = CHAT_TEXTS[lang];
   const st = SIDEBAR_TEXTS[lang];
   const isRtl = lang === "ar" || lang === "ur";
@@ -157,7 +159,7 @@ export function ChatSidebar({ lang, activeFeature, onFeatureChange }: ChatSideba
           </div>
           <div>
             <h2 className="text-sm font-bold text-gray-900">{t.title}</h2>
-            <p className="text-[10px] text-gray-500">Powered by IhsanWealth</p>
+            <p className="text-[10px] text-gray-500">{say("Powered by IhsanWealth")}</p>
           </div>
         </div>
         <p className="font-arabic text-xs text-amber-700 mt-1">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>

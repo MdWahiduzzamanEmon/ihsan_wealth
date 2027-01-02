@@ -1,5 +1,7 @@
 "use client";
 
+import { hijriMonthText, yearText } from "@/lib/date-text";
+import { localDigits } from "@/lib/display-time";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calculator, Flame, Star, CalendarDays, TrendingUp, BookOpen, ChevronRight } from "lucide-react";
@@ -7,7 +9,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useSalatTracker } from "@/hooks/use-salat-tracker";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
-import { gregorianToHijri, getHijriMonthName, getHijriAdjustment } from "@/lib/hijri-utils";
+import { gregorianToHijri, getHijriAdjustment } from "@/lib/hijri-utils";
 import { fadeIn, staggerContainer, staggerItem } from "@/lib/animations";
 import type { TransLang } from "@/lib/islamic-content";
 import { userProfile } from "@/lib/user-profile";
@@ -111,7 +113,6 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
 
   const t = DASH_TEXTS[lang];
   const hijri = gregorianToHijri(new Date(), getHijriAdjustment(countryCode));
-  const hijriMonth = getHijriMonthName(hijri.month);
   const displayName = userProfile(user).name;
   const hasFormData = formData.country !== DEFAULT_FORM_DATA.country || formData.cashOnHand > 0;
 
@@ -153,7 +154,7 @@ export function LoggedInDashboard({ lang, countryCode }: LoggedInDashboardProps)
               <div className="flex items-center gap-1.5 mt-0.5">
                 <CalendarDays className="h-3 w-3 text-emerald-400/70" />
                 <p className="text-[10px] text-emerald-300/60">
-                  {t.hijriToday}: {hijri.day} {hijriMonth.english} {hijri.year} AH
+                  {t.hijriToday}: {localDigits(hijri.day, lang)} {hijriMonthText(hijri.month, lang)} {yearText(hijri.year, lang)}
                 </p>
               </div>
             </div>

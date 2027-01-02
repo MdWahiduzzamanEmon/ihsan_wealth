@@ -31,10 +31,10 @@ export function EidPromoBanner({ lang, countryCode }: EidPromoBannerProps) {
   const [hijriStr, setHijriStr] = useState("");
 
   useEffect(() => {
-    const info = getNextEidInfo(countryCode);
+    const info = getNextEidInfo(countryCode, lang);
     setEidName(info.name);
     setHijriStr(info.hijriStr);
-  }, [countryCode]);
+  }, [countryCode, lang]);
 
   return (
     <motion.div

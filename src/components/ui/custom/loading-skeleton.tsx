@@ -97,7 +97,7 @@ export function LinesSkeleton({ lines = 4, label }: { lines?: number; label?: st
 
 export function PriceSkeleton() {
   return (
-    <Loading label="Loading prices" className="space-y-3 rounded-xl border p-4">
+    <Loading label={say("Loading prices")} className="space-y-3 rounded-xl border p-4">
       <Skeleton className="h-5 w-20" />
       <Skeleton className="h-7 w-full" />
       <Skeleton className="h-8 w-36" />

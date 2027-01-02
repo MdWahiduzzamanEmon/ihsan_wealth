@@ -378,7 +378,7 @@ export function QiblaCompass({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >
-          Pointing at Qibla
+          {say("Pointing at Qibla")}
         </motion.div>
       )}
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { ZakatReminder } from "@/components/zakat/zakat-reminder";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -51,6 +52,7 @@ const ZAKAT_RECIPIENTS = [
 ];
 
 export function SummaryDashboard({ result, currency, nisabBasis, countryCode, onReset, onRecalculate, formData, prices }: SummaryDashboardProps) {
+  const say = useSay();
   const positiveBreakdown = result.breakdown.filter((b) => b.amount > 0);
   const lang = getLangFromCountry(countryCode);
   const texts = UI_TEXTS[lang];
@@ -83,7 +85,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
   // Radial chart for nisab comparison
   const nisabPercent = Math.min(100, (result.netZakatableWealth / Math.max(result.activeNisab, 1)) * 100);
   const radialData = [
-    { name: "Wealth", value: nisabPercent, fill: result.isAboveNisab ? "#10b981" : "#94a3b8" },
+    { name: say("Wealth"), value: nisabPercent, fill: result.isAboveNisab ? "#10b981" : "#94a3b8" },
   ];
 
   return (
@@ -185,7 +187,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
         <motion.div variants={staggerItem}>
           <Card className="h-full">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-center">Nisab Status</CardTitle>
+              <CardTitle className="text-sm text-center">{say("Nisab Status")}</CardTitle>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={180}>
@@ -210,7 +212,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
           <motion.div variants={staggerItem}>
             <Card className="h-full">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm text-center">Wealth Distribution</CardTitle>
+                <CardTitle className="text-sm text-center">{say("Wealth Distribution")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={220}>
@@ -245,7 +247,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm text-center flex items-center justify-center gap-1.5">
                   <TrendingUp className="h-3.5 w-3.5" />
-                  Asset Values
+                  {say("Asset Values")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -272,7 +274,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
       <motion.div variants={staggerItem}>
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Detailed Breakdown</CardTitle>
+            <CardTitle className="text-lg">{say("Detailed Breakdown")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
@@ -300,16 +302,16 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
               ))}
               <Separator />
               <div className="flex justify-between font-semibold">
-                <span>Total Assets</span>
+                <span>{say("Total Assets")}</span>
                 <span>{formatCurrency(result.totalAssets, currency)}</span>
               </div>
               <div className="flex justify-between text-red-600">
-                <span>Total Deductions</span>
+                <span>{say("Total Deductions")}</span>
                 <span>- {formatCurrency(result.totalDeductions, currency)}</span>
               </div>
               <Separator />
               <div className="flex justify-between font-bold text-lg">
-                <span>Net Zakatable Wealth</span>
+                <span>{say("Net Zakatable Wealth")}</span>
                 <span>{formatCurrency(result.netZakatableWealth, currency)}</span>
               </div>
               {result.isAboveNisab && (
@@ -319,19 +321,19 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.6 }}
                 >
-                  <span>Zakat on Wealth (2.5%)</span>
+                  <span>{say("Zakat on Wealth (2.5%)")}</span>
                   <span>{formatCurrency(result.zakatAmount, currency)}</span>
                 </motion.div>
               )}
               {result.agriculturalZakat > 0 && (
                 <div className="flex justify-between font-medium text-lime-700 bg-lime-50 rounded-lg p-2 -mx-1">
-                  <span>Agricultural Zakat (Ushr)</span>
+                  <span>{say("Agricultural Zakat (Ushr)")}</span>
                   <span>{formatCurrency(result.agriculturalZakat, currency)}</span>
                 </div>
               )}
               {result.zakatAlFitr > 0 && (
                 <div className="flex justify-between font-medium text-rose-700 bg-rose-50 rounded-lg p-2 -mx-1">
-                  <span>Zakat al-Fitr</span>
+                  <span>{say("Zakat al-Fitr")}</span>
                   <span>{formatCurrency(result.zakatAlFitr, currency)}</span>
                 </div>
               )}
@@ -339,7 +341,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
                 <>
                   <Separator />
                   <div className="flex justify-between font-bold text-xl text-emerald-800 bg-emerald-100 rounded-lg p-3 -mx-1">
-                    <span>Total Zakat Due</span>
+                    <span>{say("Total Zakat Due")}</span>
                     <span>{formatCurrency(result.totalZakatDue, currency)}</span>
                   </div>
                 </>
@@ -397,7 +399,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
             }
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : saved ? <CheckCircle className="h-4 w-4" /> : <Save className="h-4 w-4" />}
-            {saved ? "Saved to History" : saving ? "Saving..." : "Save to History"}
+            {say(saved ? "Saved to History" : saving ? "Saving..." : "Save to History")}
           </Button>
         )}
         {formData && prices && !isAuthenticated && (
@@ -417,7 +419,7 @@ export function SummaryDashboard({ result, currency, nisabBasis, countryCode, on
           </Button>
         )}
         <Button variant="outline" onClick={onReset} className="gap-2 text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700">
-          <Trash2 className="h-4 w-4" /> Clear & Start New
+          <Trash2 className="h-4 w-4" /> {say("Clear & Start New")}
         </Button>
       </motion.div>
 

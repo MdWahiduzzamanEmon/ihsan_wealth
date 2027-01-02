@@ -1,5 +1,6 @@
 "use client";
 
+import { say } from "@/lib/bn-ui";
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -28,7 +29,7 @@ import { QIBLA_TEXTS } from "@/lib/qibla-texts";
 import { getLangFromCountry } from "@/lib/islamic-content";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
-import { PAGES } from "@/lib/seo";
+import { pageHeading } from "@/lib/seo";
 
 interface LocationState {
   lat: number;
@@ -46,7 +47,7 @@ export default function QiblaPage() {
   const [locationStatus, setLocationStatus] = useState<LocationStatus>("idle");
   const [locationError, setLocationError] = useState<string | null>(null);
 
-  const locationName = useReverseGeocode(location?.lat ?? null, location?.lon ?? null);
+  const locationName = useReverseGeocode(location?.lat ?? null, location?.lon ?? null, lang);
 
   const {
     heading,
@@ -187,7 +188,7 @@ export default function QiblaPage() {
       </nav>
 
       <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-8">
-        <h1 className="sr-only">{PAGES["/qibla"].title}</h1>
+        <h1 className="sr-only">{pageHeading("/qibla", lang)}</h1>
         <motion.div
           variants={staggerContainer}
           initial="initial"
@@ -358,7 +359,7 @@ export default function QiblaPage() {
                         {formatDistance(distanceToKaaba)}
                       </p>
                       <p className="text-xs text-emerald-700">
-                        Masjid al-Haram
+                        {say("Masjid al-Haram", lang)}
                       </p>
                     </CardContent>
                   </Card>
@@ -441,7 +442,7 @@ export default function QiblaPage() {
                     </p>
                     <p className="text-xs text-emerald-700 italic max-w-sm mx-auto">
                       &ldquo;{t.quranVerse}&rdquo;
-                      &mdash; Quran 2:144
+                      &mdash; {lang === "bn" ? "কুরআন ২:১৪৪" : "Quran 2:144"}
                     </p>
                   </div>
                 </motion.div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { useRef, useEffect } from "react";
 import { Trash2, AlertTriangle, X } from "lucide-react";
 import { IhsanLogo } from "./ihsan-logo";
@@ -26,6 +27,7 @@ interface ChatPanelProps {
 }
 
 export function ChatPanel({ lang, zakatSummary, metalPrices, fullPage = false, onClose, externalFeature, onFeatureChange }: ChatPanelProps) {
+  const say = useSay();
   const { messages, isStreaming, feature: internalFeature, setFeature: setInternalFeature, sendMessage, stopStreaming, clearChat } =
     useChat({ language: lang, zakatSummary, metalPrices });
   const feature = externalFeature ?? internalFeature;
@@ -50,7 +52,7 @@ export function ChatPanel({ lang, zakatSummary, metalPrices, fullPage = false, o
           </div>
           <div>
             <h2 className="text-[13px] font-semibold text-white leading-tight">{t.title}</h2>
-            <p className="text-[9px] text-emerald-400/50">Powered by IhsanWealth</p>
+            <p className="text-[9px] text-emerald-400/50">{say("Powered by IhsanWealth")}</p>
           </div>
         </div>
         <div className="flex items-center gap-0.5">
@@ -67,7 +69,7 @@ export function ChatPanel({ lang, zakatSummary, metalPrices, fullPage = false, o
             <button
               onClick={onClose}
               className="text-emerald-400/40 hover:text-white transition-colors p-1 rounded-md hover:bg-white/10"
-              title="Close"
+              title={say("Close")}
             >
               <X className="h-3.5 w-3.5" />
             </button>

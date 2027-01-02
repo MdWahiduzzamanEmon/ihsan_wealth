@@ -1,5 +1,7 @@
 "use client";
 
+import { localDigits } from "@/lib/display-time";
+import { Named } from "@/components/ui/custom/named";
 import { motion } from "framer-motion";
 import { SectionCard } from "@/components/ui/custom/section-card";
 import { staggerContainer, staggerItem } from "@/lib/animations";
@@ -71,8 +73,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="gold-weight" className="text-sm font-medium">
-                  Weight
-                  {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "weight")}</span>}
+                  <Named en="Weight" local={isLocal ? t(lang, "weight") : undefined} />
                 </Label>
                 <NumberField
                   id="gold-weight"
@@ -83,8 +84,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
               </div>
               <div className="space-y-2">
                 <Label className="text-sm font-medium">
-                  Unit
-                  {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "unit")}</span>}
+                  <Named en="Unit" local={isLocal ? t(lang, "unit") : undefined} />
                 </Label>
                 <div className="flex gap-2">
                   {WEIGHT_UNITS.map((unit) => (
@@ -98,8 +98,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                           : "border-muted hover:border-amber-300"
                       )}
                     >
-                      {unit.label}
-                      {unit.labelLocal && <span className="block text-[10px] font-normal text-amber-700">{unit.labelLocal}</span>}
+                      <Named en={unit.label} local={unit.labelLocal} className="block text-[10px] font-normal text-amber-700" />
                     </button>
                   ))}
                 </div>
@@ -108,8 +107,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
 
             <div className="space-y-2">
               <Label className="text-sm font-medium">
-                Karat (Purity)
-                {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "karatPurity")}</span>}
+                <Named en="Karat (Purity)" local={isLocal ? t(lang, "karatPurity") : undefined} />
               </Label>
               <div className="grid grid-cols-4 gap-2">
                 {KARATS.map((k) => (
@@ -123,9 +121,8 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                         : "border-muted hover:border-amber-300"
                     )}
                   >
-                    <p className="text-sm font-bold">{k.label}</p>
-                    <p className="text-xs text-muted-foreground">{k.desc}</p>
-                    {k.descLocal && <p className="text-[10px] text-emerald-700">{k.descLocal}</p>}
+                    <p className="text-sm font-bold">{localDigits(k.label, lang)}</p>
+                    <p className="text-xs text-muted-foreground"><Named en={k.desc} local={k.descLocal} className="block text-[10px] text-emerald-700" /></p>
                   </button>
                 ))}
               </div>
@@ -138,10 +135,10 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                 className="rounded-lg bg-amber-50 border border-amber-200 p-3"
               >
                 <p className="text-sm text-amber-800">
-                  <span className="font-medium">{pureGoldGrams.toFixed(2)}g</span> {isLocal ? t(lang, "pureGold") : "pure gold"}
+                  <span className="font-medium">{localDigits(pureGoldGrams.toFixed(2), lang)}{lang === "bn" ? " গ্রাম" : "g"}</span> {isLocal ? t(lang, "pureGold") : "pure gold"}
                   {" = "}
                   <span className="font-bold">{formatCurrency(goldValue, formData.currency)}</span>
-                  <span className="text-xs text-amber-700 ml-2">({formData.goldKarat}K: {formatCurrency(goldRate * GRAMS_PER_TOLA, formData.currency)}/{vori})</span>
+                  <span className="text-xs text-amber-700 ml-2">({localDigits(formData.goldKarat, lang)}{lang === "bn" ? " ক্যারেট" : "K"}: {formatCurrency(goldRate * GRAMS_PER_TOLA, formData.currency)}/{vori})</span>
                 </p>
               </motion.div>
             )}
@@ -167,8 +164,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="silver-weight" className="text-sm font-medium">
-                  Weight
-                  {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "weight")}</span>}
+                  <Named en="Weight" local={isLocal ? t(lang, "weight") : undefined} />
                 </Label>
                 <NumberField
                   id="silver-weight"
@@ -179,8 +175,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
               </div>
               <div className="space-y-2">
                 <Label className="text-sm font-medium">
-                  Unit
-                  {isLocal && <span className="text-xs font-normal text-emerald-700 ml-1">{t(lang, "unit")}</span>}
+                  <Named en="Unit" local={isLocal ? t(lang, "unit") : undefined} />
                 </Label>
                 <div className="flex gap-2">
                   {WEIGHT_UNITS.map((unit) => (
@@ -194,8 +189,7 @@ export function GoldSilverStep({ formData, onChange, prices, lang }: GoldSilverS
                           : "border-muted hover:border-gray-300"
                       )}
                     >
-                      {unit.label}
-                      {unit.labelLocal && <span className="block text-[10px] font-normal text-gray-500/60">{unit.labelLocal}</span>}
+                      <Named en={unit.label} local={unit.labelLocal} className="block text-[10px] font-normal text-gray-500/60" />
                     </button>
                   ))}
                 </div>

@@ -1,5 +1,8 @@
+import { say } from "@/lib/bn-ui";
+import { hijriMonthText } from "@/lib/date-text";
+import { localDigits } from "@/lib/display-time";
 import type { TransLang } from "@/lib/islamic-content";
-import { gregorianToHijri, hijriToGregorian, getHijriAdjustment, getHijriMonthName } from "@/lib/hijri-utils";
+import { gregorianToHijri, hijriToGregorian, getHijriAdjustment } from "@/lib/hijri-utils";
 
 // ─── Eid Greeting Messages ───
 
@@ -438,12 +441,11 @@ export interface EidDateInfo {
 }
 
 /** Get the next Eid date for a given country, accounting for moon sighting adjustment. */
-export function getNextEidInfo(countryCode: string): EidDateInfo {
+export function getNextEidInfo(countryCode: string, lang: TransLang = "en"): EidDateInfo {
   const adjustment = getHijriAdjustment(countryCode);
   const now = new Date();
   const hijri = gregorianToHijri(now, adjustment);
-  const month = getHijriMonthName(hijri.month);
-  const hijriStr = `${hijri.day} ${month.english} ${hijri.year}`;
+  const hijriStr = `${localDigits(hijri.day, lang)} ${hijriMonthText(hijri.month, lang)} ${localDigits(hijri.year, lang)}`;
 
   // Check if today IS Eid
   const isEidToday =
@@ -453,7 +455,7 @@ export function getNextEidInfo(countryCode: string): EidDateInfo {
   if (isEidToday) {
     const eidType = hijri.month === 10 ? "fitr" as const : "adha" as const;
     const name = eidType === "fitr" ? "Eid al-Fitr" : "Eid al-Adha";
-    return { date: now, name, eidType, daysLeft: 0, isEidToday: true, hijriStr };
+    return { date: now, name: say(name, lang), eidType, daysLeft: 0, isEidToday: true, hijriStr };
   }
 
   // Find next Eid
@@ -478,7 +480,7 @@ export function getNextEidInfo(countryCode: string): EidDateInfo {
   const eid = closest || { date: now, name: "Eid", eidType: "fitr" as const };
   const daysLeft = Math.max(0, Math.floor((eid.date.getTime() - now.getTime()) / 86400000));
 
-  return { ...eid, daysLeft, isEidToday: false, hijriStr };
+  return { ...eid, name: say(eid.name, lang), daysLeft, isEidToday: false, hijriStr };
 }
 
 // ─── Page texts ───

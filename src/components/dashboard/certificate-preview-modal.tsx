@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Printer, FileDown, Loader2 } from "lucide-react";
@@ -30,6 +31,7 @@ export function CertificatePreviewModal({
   year,
   elementId = "zakat-certificate",
 }: CertificatePreviewModalProps) {
+  const say = useSay();
   const [exporting, setExporting] = useState(false);
 
   const handlePrint = useCallback(() => {
@@ -72,7 +74,7 @@ export function CertificatePreviewModal({
             {/* Top toolbar - hidden in print */}
             <div className="no-print shrink-0 flex items-center justify-between bg-emerald-900 px-4 py-3 shadow-lg">
               <div className="flex items-center gap-2">
-                <h2 className="text-white text-sm font-semibold">Zakat Certificate Preview</h2>
+                <h2 className="text-white text-sm font-semibold">{say("Zakat Certificate Preview")}</h2>
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -82,7 +84,7 @@ export function CertificatePreviewModal({
                   className="text-white hover:bg-white/10 gap-1.5"
                 >
                   <Printer className="h-4 w-4" />
-                  Print
+                  {say("Print")}
                 </Button>
                 <Button
                   size="sm"
@@ -96,7 +98,7 @@ export function CertificatePreviewModal({
                   ) : (
                     <FileDown className="h-4 w-4" />
                   )}
-                  {exporting ? "Exporting..." : "Download PNG"}
+                  {say(exporting ? "Exporting..." : "Download PNG")}
                 </Button>
                 <Button
                   size="sm"

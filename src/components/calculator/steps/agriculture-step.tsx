@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { motion } from "framer-motion";
 import { SectionCard } from "@/components/ui/custom/section-card";
 import { CurrencyInput } from "@/components/ui/custom/currency-input";
@@ -20,6 +21,7 @@ interface AgricultureStepProps {
 
 export function AgricultureStep({ formData, onChange, currencySymbol, lang }: AgricultureStepProps) {
   const isLocal = lang !== "en";
+  const say = useSay();
 
   const IRRIGATION_OPTIONS = [
     { value: "natural" as const, label: "Rain-fed / Natural", labelLocal: isLocal ? t(lang, "rainFed") : undefined, rate: "10%", desc: "Watered by rain, rivers, or springs", descLocal: isLocal ? t(lang, "rainFed_desc") : undefined },
@@ -57,7 +59,7 @@ export function AgricultureStep({ formData, onChange, currencySymbol, lang }: Ag
             <div className="space-y-2">
               <Label className="text-sm font-medium flex items-center gap-2">
                 <Droplets className="h-4 w-4 text-blue-500" />
-                Irrigation Method
+                {lang === "bn" ? "সেচের পদ্ধতি" : "Irrigation Method"}
                 {isLocal && <span className="text-xs font-normal text-emerald-700">{t(lang, "irrigationMethod")}</span>}
               </Label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -114,7 +116,7 @@ export function AgricultureStep({ formData, onChange, currencySymbol, lang }: Ag
       <motion.div variants={staggerItem}>
         <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3">
           <p className="text-xs text-emerald-800">
-            <strong>Quranic Basis:</strong> &quot;And give its due [Zakat] on the day of its harvest&quot; (Quran 6:141). The Prophet (PBUH) said: &quot;On that which is irrigated by rain, springs or underground water, one-tenth; and on that which is irrigated by irrigation, one-twentieth&quot; (Sahih al-Bukhari).
+            <strong>{say("Quranic Basis")}:</strong> &quot;{say("And give its due [Zakat] on the day of its harvest")}&quot; ({lang === "bn" ? "কুরআন ৬:১৪১" : "Quran 6:141"}). The Prophet (PBUH) said: &quot;On that which is irrigated by rain, springs or underground water, one-tenth; and on that which is irrigated by irrigation, one-twentieth&quot; (Sahih al-Bukhari).
           </p>
         </div>
       </motion.div>

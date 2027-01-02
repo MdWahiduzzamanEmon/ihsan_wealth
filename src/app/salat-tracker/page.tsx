@@ -1,5 +1,6 @@
 "use client";
 
+import { say } from "@/lib/bn-ui";
 import { useState } from "react";
 import { ClipboardCheck } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -96,7 +97,7 @@ export default function SalatTrackerPage() {
           {authLoading ? (
             <DashboardSkeleton label={t.loading} />
           ) : !isAuthenticated ? (
-            <SignInRequired icon={ClipboardCheck} title={t.loginRequired} text={t.loginToTrack} action="Login" />
+            <SignInRequired icon={ClipboardCheck} title={t.loginRequired} text={t.loginToTrack} action={say("Login", lang)} />
           ) : (
             <>
               {/* Tab navigation */}

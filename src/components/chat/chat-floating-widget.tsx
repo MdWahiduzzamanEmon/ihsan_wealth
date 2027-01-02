@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
@@ -68,6 +69,7 @@ function IhsanAIIcon({ className }: { className?: string }) {
 }
 
 export function ChatFloatingWidget() {
+  const say = useSay();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -96,7 +98,7 @@ export function ChatFloatingWidget() {
             exit={{ scale: 0, opacity: 0 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="fixed bottom-[calc(11rem+var(--player-offset,0px)+var(--quran-bar,0px))] right-6 z-[99] no-print flex h-10 w-10 items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:shadow-lg hover:border-emerald-300 transition-all"
-            aria-label="Scroll to top"
+            aria-label={say("Scroll to top")}
           >
             <ArrowUp className="h-4 w-4 text-gray-600" />
           </motion.button>
@@ -112,7 +114,7 @@ export function ChatFloatingWidget() {
             exit={{ scale: 0, opacity: 0 }}
             onClick={() => setOpen(true)}
             className="fixed bottom-[calc(6rem+var(--player-offset,0px)+var(--quran-bar,0px))] right-6 z-[100] group no-print"
-            aria-label="Open IhsanAI Chat"
+            aria-label={say("Open IhsanAI Chat")}
           >
             {/* Pulse ring */}
             <span className="absolute inset-0 rounded-full bg-emerald-500/25 animate-ping" />

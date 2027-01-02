@@ -1,5 +1,8 @@
 "use client";
 
+import { countryName, currencyName } from "@/lib/region-names";
+import { localDigits } from "@/lib/display-time";
+import { Named } from "@/components/ui/custom/named";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { COUNTRIES } from "@/lib/constants";
@@ -56,7 +59,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
       {/* Country Selection - Collapsible */}
       <motion.div variants={staggerItem}>
         <SectionCard
-          title={isLocal ? "Select Your Country" : "Select Your Country"}
+          title="Select Your Country"
           titleAr={isLocal ? t(lang, "selectCountry") : "اختر بلدك"}
           description={isLocal ? biDesc(lang, "selectCountry_desc") : "This determines your currency and localizes gold/silver prices"}
           icon={Globe}
@@ -71,8 +74,8 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                 <>
                   <span className="text-xl">{selectedCountry.flag}</span>
                   <div className="text-left">
-                    <p className="text-sm font-semibold text-emerald-800">{selectedCountry.name}</p>
-                    <p className="text-xs text-emerald-700">{selectedCountry.currency} ({selectedCountry.currencySymbol})</p>
+                    <p className="text-sm font-semibold text-emerald-800">{countryName(selectedCountry.code, selectedCountry.name, lang)}</p>
+                    <p className="text-xs text-emerald-700">{currencyName(selectedCountry.currency, lang)} ({selectedCountry.currencySymbol})</p>
                   </div>
                 </>
               )}
@@ -123,7 +126,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                         </div>
                       )}
                       <span className="text-xl leading-none">{country.flag}</span>
-                      <p className="truncate text-[10px] w-full leading-tight mt-0.5">{country.name}</p>
+                      <p className="truncate text-[10px] w-full leading-tight mt-0.5">{countryName(country.code, country.name, lang)}</p>
                       <p className="text-[9px] text-muted-foreground leading-none">{country.currency}</p>
                     </button>
                   ))}
@@ -138,7 +141,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
       <motion.div variants={staggerItem}>
         <SectionCard
           title="Live Metal Prices"
-          titleAr="أسعار المعادن"
+          titleAr={lang === "bn" ? "ধাতুর বাজারদর" : "أسعار المعادن"}
           // BAJUS rates are dated, not live; the line under them says from when.
           badge={
             prices?.source === "bajus" ? undefined : <LiveBadge
@@ -158,7 +161,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
             {/* Currency indicator */}
             <div className="mb-3 flex items-center gap-2">
               <span className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-                {selectedCountry?.flag} {formData.currency} ({selectedCountry?.currencySymbol})
+                {selectedCountry?.flag} {currencyName(formData.currency, lang)} ({selectedCountry?.currencySymbol})
               </span>
             </div>
 
@@ -168,7 +171,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                 metal="gold"
                 symbol={symbol}
                 perGram={goldPerGram(prices, displayKarat)}
-                options={GOLD_KARATS.map((k) => ({ value: k, label: `${k}K` }))}
+                options={GOLD_KARATS.map((k) => ({ value: k, label: lang === "bn" ? `${localDigits(k, lang)} ক্যারেট` : `${k}K` }))}
                 selected={displayKarat}
                 onSelect={setDisplayKarat}
               />
@@ -177,7 +180,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                 metal="silver"
                 symbol={symbol}
                 perGram={silverPerGram(prices, silverGrade)}
-                options={prices.silverByGrade ? SILVER_GRADES.map((g) => ({ value: g, label: g === "traditional" ? t(lang, "traditional") : `${g}K` })) : []}
+                options={prices.silverByGrade ? SILVER_GRADES.map((g) => ({ value: g, label: g === "traditional" ? t(lang, "traditional") : lang === "bn" ? `${localDigits(g, lang)} ক্যারেট` : `${g}K` })) : []}
                 selected={silverGrade}
                 onSelect={(grade) => onChange({ silverGrade: grade })}
               />
@@ -212,7 +215,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
               <div className="flex items-center gap-2 mb-2">
                 <div className="h-3 w-3 rounded-full bg-amber-500" />
                 <Label className="font-semibold text-amber-700">
-                  Gold Nisab <span className="font-arabic text-xs text-amber-400">{isLocal ? t(lang, "goldNisab") : "نصاب الذهب"}</span>
+                  <Named en="Gold Nisab" local={isLocal ? t(lang, "goldNisab") : "نصاب الذهب"} className="font-arabic text-xs text-amber-400" />
                 </Label>
                 {formData.nisabBasis === "gold" && (
                   <span className="ml-auto text-xs font-medium text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
@@ -229,11 +232,11 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                   </p>
                   {nisabGoldInKarat ? (
                     <p className="text-xs text-muted-foreground mt-1">
-                      {NISAB_GOLD_GRAMS}g pure gold ≈ <span className="font-semibold text-amber-700">{nisabGoldInKarat}g of {displayKarat}K</span>
+                      {lang === "bn" ? <>{localDigits(NISAB_GOLD_GRAMS, lang)} গ্রাম খাঁটি সোনা ≈ <span className="font-semibold text-amber-700">{localDigits(displayKarat, lang)} ক্যারেটের {localDigits(nisabGoldInKarat, lang)} গ্রাম</span></> : <>{NISAB_GOLD_GRAMS}g pure gold ≈ <span className="font-semibold text-amber-700">{nisabGoldInKarat}g of {displayKarat}K</span></>}
                     </p>
                   ) : (
                     <p className="text-xs text-muted-foreground mt-1">
-                      Based on {NISAB_GOLD_GRAMS}g of 24K pure gold
+                      {lang === "bn" ? `২৪ ক্যারেট ${localDigits(NISAB_GOLD_GRAMS, lang)} গ্রাম খাঁটি সোনা ধরে` : `Based on ${NISAB_GOLD_GRAMS}g of 24K pure gold`}
                     </p>
                   )}
                 </>
@@ -254,7 +257,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
               <div className="flex items-center gap-2 mb-2">
                 <div className="h-3 w-3 rounded-full bg-gray-400" />
                 <Label className="font-semibold text-gray-700">
-                  Silver Nisab <span className="font-arabic text-xs text-gray-500">{isLocal ? t(lang, "silverNisab") : "نصاب الفضة"}</span>
+                  <Named en="Silver Nisab" local={isLocal ? t(lang, "silverNisab") : "نصاب الفضة"} className="font-arabic text-xs text-gray-500" />
                 </Label>
                 {formData.nisabBasis === "silver" && (
                   <span className="ml-auto text-xs font-medium text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
@@ -272,7 +275,7 @@ export function CountryStep({ formData, onChange, prices, pricesLoading, detecte
                 <p className="text-sm text-red-400">{isLocal ? t(lang, "priceUnavailable") : "Price unavailable"}</p>
               )}
               <p className="text-xs text-muted-foreground mt-1">
-                {(isLocal ? t(lang, "basedOnSilver") : "Based on {amount}g of silver (recommended by majority scholars)").replace("{amount}", String(NISAB_SILVER_GRAMS))}
+                {(isLocal ? t(lang, "basedOnSilver") : "Based on {amount}g of silver (recommended by majority scholars)").replace("{amount}", localDigits(NISAB_SILVER_GRAMS, lang))}
               </p>
             </button>
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
@@ -10,6 +11,7 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { DEFAULT_FORM_DATA, type ZakatFormData } from "@/types/zakat";
 
 export function FeaturesGrid() {
+  const say = useSay();
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const lang = getLangFromCountry(formData.country) as TransLang;
   const t = FEATURES_GRID_TEXTS[lang];
@@ -26,7 +28,7 @@ export function FeaturesGrid() {
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
           {t.title}{" "}
           <span className="bg-gradient-to-r from-emerald-700 to-emerald-600 bg-clip-text text-transparent">{t.titleHighlight}</span>{" "}
-          Companion
+          {say("Companion")}
         </h2>
         <p className="text-xs text-gray-500 mt-2 max-w-lg mx-auto px-2 leading-relaxed">
           {t.subtitle}

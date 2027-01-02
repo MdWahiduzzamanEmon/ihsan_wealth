@@ -1,5 +1,6 @@
 "use client";
 
+import { sourceText } from "@/lib/source-text";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -77,7 +78,7 @@ export default function SadaqahPage() {
                 &ldquo;{t.hadithTranslation}&rdquo;
               </p>
               <p className="text-emerald-300/60 text-xs mt-1">
-                &mdash; Sunan al-Tirmidhi 2616
+                &mdash; {sourceText("Sunan al-Tirmidhi 2616", lang)}
               </p>
             </div>
           </motion.div>
@@ -136,7 +137,7 @@ export default function SadaqahPage() {
                     مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    &ldquo;{t.motivationalHadith}&rdquo; &mdash; Sahih Muslim 2588
+                    &ldquo;{t.motivationalHadith}&rdquo; &mdash; {sourceText("Sahih Muslim 2588", lang)}
                   </p>
                 </motion.div>
               )}

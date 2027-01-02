@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { sourceText } from "@/lib/source-text";
 import { useMemo, useRef, useState, useCallback, useEffect } from "react";
 import Link from "next/link";
@@ -98,7 +99,7 @@ function ScrollableSurahStrip({
           type="button"
           onClick={() => scroll("left")}
           className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 h-6 w-6 flex items-center justify-center rounded-full bg-white/70 backdrop-blur-sm border ${t.border} shadow-sm hover:bg-white/90 transition-all`}
-          aria-label="Scroll left"
+          aria-label={say("Scroll left")}
         >
           <ChevronLeft className={`h-3.5 w-3.5 ${t.heading} opacity-60`} />
         </button>
@@ -115,7 +116,7 @@ function ScrollableSurahStrip({
           type="button"
           onClick={() => scroll("right")}
           className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 h-6 w-6 flex items-center justify-center rounded-full bg-white/70 backdrop-blur-sm border ${t.border} shadow-sm hover:bg-white/90 transition-all`}
-          aria-label="Scroll right"
+          aria-label={say("Scroll right")}
         >
           <ChevronRight className={`h-3.5 w-3.5 ${t.heading} opacity-60`} />
         </button>
@@ -125,6 +126,7 @@ function ScrollableSurahStrip({
 }
 
 export function OccasionBanner({ lang, countryCode }: OccasionBannerProps) {
+  const say = useSay();
   // "" on the server: the page is built once, and an occasion belongs to the day it is read.
   const today = useToday();
   const occasions = useMemo(

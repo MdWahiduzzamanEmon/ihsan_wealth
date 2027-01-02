@@ -1,5 +1,7 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
+import { Named } from "@/components/ui/custom/named";
 import { useState, useRef, useCallback, useId } from "react";
 import { Label } from "@/components/ui/label";
 import { X, type LucideIcon } from "lucide-react";
@@ -42,6 +44,7 @@ export function CurrencyInput({
   const inputRef = useRef<HTMLInputElement>(null);
   const id = useId();
   const hasValue = value > 0;
+  const say = useSay();
 
   const handleFocus = useCallback(() => {
     setIsFocused(true);
@@ -77,10 +80,9 @@ export function CurrencyInput({
             <Icon className={`h-3.5 w-3.5 ${hasValue ? "text-emerald-700" : "text-gray-500"} transition-colors`} />
           </span>
         )}
-        <span>{label}</span>
-        {labelLocal && (
-          <span className="text-xs font-normal text-emerald-700">{labelLocal}</span>
-        )}
+        <span className="flex items-center gap-2">
+          <Named en={label} local={labelLocal} className="text-xs font-normal text-emerald-700" />
+        </span>
       </Label>
 
       <div
@@ -124,7 +126,7 @@ export function CurrencyInput({
             type="button"
             onClick={handleClear}
             className="flex-shrink-0 mr-2 p-1.5 rounded-full text-gray-300 hover:text-red-400 hover:bg-red-50 transition-colors"
-            aria-label={`Clear ${label}`}
+            aria-label={`${say("Clear")} ${labelLocal || label}`}
           >
             <X className="h-3.5 w-3.5" />
           </button>

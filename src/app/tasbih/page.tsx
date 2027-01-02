@@ -1,5 +1,6 @@
 "use client";
 
+import { say } from "@/lib/bn-ui";
 import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -71,7 +72,7 @@ export default function TasbihPage() {
               أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ
             </p>
             <p className="text-emerald-200 text-sm mt-2 relative z-10 italic">
-              &ldquo;Verily, in the remembrance of Allah do hearts find rest.&rdquo; — Ar-Ra&apos;d 13:28
+              &ldquo;{say("Verily, in the remembrance of Allah do hearts find rest.", lang)}&rdquo; — {lang === "bn" ? "সূরা রা'দ ১৩:২৮" : "Ar-Ra'd 13:28"}
             </p>
           </motion.div>
 
@@ -160,7 +161,7 @@ export default function TasbihPage() {
                         <button
                           onClick={() => setDeleteTarget(session)}
                           className="rounded-full p-1.5 text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors"
-                          aria-label="Delete"
+                          aria-label={say("Delete", lang)}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

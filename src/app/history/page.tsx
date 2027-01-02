@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { ZakatReminder } from "@/components/zakat/zakat-reminder";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
@@ -52,6 +53,7 @@ function OtherDues({ record, lang }: { record: ZakatRecord; lang: TransLang }) {
 }
 
 export default function HistoryPage() {
+  const say = useSay();
   const { user, isAuthenticated, loading: authLoading } = useAuth();
   const [formData] = useLocalStorage<ZakatFormData>("zakat-calculator-data", DEFAULT_FORM_DATA);
   const lang = getLangFromCountry(formData.country) as TransLang;
@@ -502,14 +504,14 @@ export default function HistoryPage() {
                                         onChange={(e) => setEditPaymentData((d) => ({ ...d, category: e.target.value }))}
                                         className="h-8 w-full rounded-md border text-sm px-2"
                                       >
-                                        <option value="poor">Poor (Faqir)</option>
-                                        <option value="needy">Needy (Miskin)</option>
-                                        <option value="collector">Collector (Amil)</option>
-                                        <option value="convert">New Muslim</option>
-                                        <option value="debt">Debt Relief</option>
-                                        <option value="fisabilillah">Fi Sabilillah</option>
-                                        <option value="traveler">Traveler (Ibn Sabil)</option>
-                                        <option value="other">Other</option>
+                                        <option value="poor">{say("Poor (Faqir)")}</option>
+                                        <option value="needy">{say("Needy (Miskin)")}</option>
+                                        <option value="collector">{say("Collector (Amil)")}</option>
+                                        <option value="convert">{say("New Muslim")}</option>
+                                        <option value="debt">{say("Debt Relief")}</option>
+                                        <option value="fisabilillah">{say("Fi Sabilillah")}</option>
+                                        <option value="traveler">{say("Traveler (Ibn Sabil)")}</option>
+                                        <option value="other">{say("Other")}</option>
                                       </select>
                                       <div className="flex gap-1">
                                         <Button
@@ -544,14 +546,14 @@ export default function HistoryPage() {
                                         <button
                                           onClick={() => handleStartEditPayment(p)}
                                           className="p-1.5 rounded-md text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
-                                          title="Edit"
+                                          title={say("Edit")}
                                         >
                                           <Pencil className="h-3.5 w-3.5" />
                                         </button>
                                         <button
                                           onClick={() => setDeletePaymentTarget({ payment: p, recordId: record.id })}
                                           className="p-1.5 rounded-md text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors"
-                                          title="Delete"
+                                          title={say("Delete")}
                                         >
                                           <Trash2 className="h-3.5 w-3.5" />
                                         </button>
@@ -591,14 +593,14 @@ export default function HistoryPage() {
                                 onChange={(e) => setPaymentData((p) => ({ ...p, category: e.target.value }))}
                                 className="h-8 w-full rounded-md border text-sm px-2"
                               >
-                                <option value="poor">Poor (Faqir)</option>
-                                <option value="needy">Needy (Miskin)</option>
-                                <option value="collector">Collector (Amil)</option>
-                                <option value="convert">New Muslim</option>
-                                <option value="debt">Debt Relief</option>
-                                <option value="fisabilillah">Fi Sabilillah</option>
-                                <option value="traveler">Traveler (Ibn Sabil)</option>
-                                <option value="other">Other</option>
+                                <option value="poor">{say("Poor (Faqir)")}</option>
+                                <option value="needy">{say("Needy (Miskin)")}</option>
+                                <option value="collector">{say("Collector (Amil)")}</option>
+                                <option value="convert">{say("New Muslim")}</option>
+                                <option value="debt">{say("Debt Relief")}</option>
+                                <option value="fisabilillah">{say("Fi Sabilillah")}</option>
+                                <option value="traveler">{say("Traveler (Ibn Sabil)")}</option>
+                                <option value="other">{say("Other")}</option>
                               </select>
                             </div>
                             <div className="flex items-end">

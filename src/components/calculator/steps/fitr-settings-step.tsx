@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { motion } from "framer-motion";
 import { SectionCard } from "@/components/ui/custom/section-card";
 import { staggerContainer, staggerItem } from "@/lib/animations";
@@ -22,6 +23,7 @@ interface FitrSettingsStepProps {
 
 export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, lang }: FitrSettingsStepProps) {
   const isLocal = lang !== "en";
+  const say = useSay();
   const perPerson = formData.fitrPerPerson || defaultFitr(formData.currency, usdRate);
 
   const MADHABS = [
@@ -105,7 +107,7 @@ export function FitrSettingsStep({ formData, onChange, currencySymbol, usdRate, 
 
                 <div className="rounded-lg bg-rose-50 border border-rose-200 p-3">
                   <p className="text-sm text-rose-800">
-                    Fitr for <strong>{formData.fitrMembers}</strong> {formData.fitrMembers === 1 ? "person" : "people"}:
+                    Fitr for <strong>{formData.fitrMembers}</strong> {say(formData.fitrMembers === 1 ? "person" : "people")}:
                     {" "}<strong>{currencySymbol}{(formData.fitrMembers * perPerson).toLocaleString()}</strong>
                   </p>
                 </div>

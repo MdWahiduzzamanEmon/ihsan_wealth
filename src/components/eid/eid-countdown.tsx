@@ -24,7 +24,7 @@ export function EidCountdown({ lang, countryCode, variant = "full" }: EidCountdo
 
   useEffect(() => {
     setMounted(true);
-    const eid = getNextEidInfo(countryCode);
+    const eid = getNextEidInfo(countryCode, lang);
     setHijriDateStr(eid.hijriStr);
     setEidName(eid.name);
 
@@ -54,7 +54,7 @@ export function EidCountdown({ lang, countryCode, variant = "full" }: EidCountdo
     update();
     const interval = setInterval(update, 1000);
     return () => clearInterval(interval);
-  }, [countryCode]);
+  }, [countryCode, lang]);
 
   if (!mounted) return null;
 

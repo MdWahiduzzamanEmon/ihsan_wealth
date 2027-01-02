@@ -4,6 +4,9 @@ import { bnDigits } from "@/lib/display-time";
 
 // Longer phrases first: a book's name may sit inside one of them.
 const BANGLA: [string, string][] = [
+  ["Dua for spending in Allah's cause", "আল্লাহর পথে খরচের দু'আ"],
+  ["Dua for wealth purification", "সম্পদ পবিত্র করার দু'আ"],
+  ["Dua when giving Zakat", "যাকাত দেওয়ার দু'আ"],
   ["Recommended for Friday reflection", "জুমআর দিনে চিন্তা-ভাবনার জন্য"],
   ["Durud Nariya (Salat al-Tafrijiyya) — widely recited for relief from hardships", "দুরূদে নারিয়া (সালাতুত তাফরিজিয়া) — বিপদ থেকে মুক্তির জন্য বহুল পঠিত"],
   ["Durud Tunjina — recited for protection and fulfillment of needs", "দুরূদে তুনাজ্জীনা — হেফাজত ও প্রয়োজন পূরণের জন্য পড়া হয়"],
@@ -32,6 +35,7 @@ const BANGLA: [string, string][] = [
   ["Dua of Sulaiman", "সুলাইমান (আ.)-এর দু'আ"],
   ["Durud Ibrahim (recited in Salah)", "দুরূদে ইবরাহীম (নামাযে পড়া হয়)"],
   ["Sayyidul Istighfar", "সাইয়্যিদুল ইস্তিগফার"],
+  ["Surah Al-Baqarah", "সূরা বাকারা"],
   ["Surah Al-Ikhlas", "সূরা ইখলাস"],
   ["Surah Al-Falaq", "সূরা ফালাক"],
   ["Ayatul Kursi", "আয়াতুল কুরসী"],

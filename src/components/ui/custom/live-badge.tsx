@@ -41,7 +41,7 @@ export function LiveBadge({ isLive, loading, timestamp, className = "" }: LiveBa
           <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 animate-ping" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-green-600" />
         </motion.span>
-        LIVE
+        {say("LIVE")}
         {timestamp && (
           <span className="text-green-600/70 ml-0.5">&middot; {timeAgo(timestamp)}</span>
         )}
@@ -52,7 +52,7 @@ export function LiveBadge({ isLive, loading, timestamp, className = "" }: LiveBa
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-700 ${className}`}>
       <AlertTriangle className="h-3 w-3" />
-      Estimated
+      {say("Estimated")}
     </span>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { sourceText } from "@/lib/source-text";
+import { say } from "@/lib/bn-ui";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -83,9 +85,9 @@ function QuoteCard({ quote, lang }: { quote: IslamicQuote; lang: TransLang }) {
       {/* Source */}
       <div className="mt-3 flex items-center justify-center gap-2">
         <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-medium ${badgeStyle}`}>
-          {quote.type === "quran" ? "Al-Quran" : quote.type === "hadith" ? "Hadith" : "Dua"}
+          {say(quote.type === "quran" ? "Al-Quran" : quote.type === "hadith" ? "Hadith" : "Dua", lang)}
         </span>
-        <span className="text-[10px] text-gray-500 font-medium">— {quote.source}</span>
+        <span className="text-[10px] text-gray-500 font-medium">— {sourceText(quote.source, lang)}</span>
       </div>
     </motion.div>
   );

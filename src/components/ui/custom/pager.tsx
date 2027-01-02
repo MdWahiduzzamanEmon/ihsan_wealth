@@ -1,5 +1,8 @@
 "use client";
 
+import { localDigits } from "@/lib/display-time";
+import { say } from "@/lib/bn-ui";
+import { useLang } from "@/hooks/use-lang";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -18,6 +21,7 @@ export function usePaged<T>(items: T[], size: number, resetKey = "") {
 
 /** Numbered page buttons. `topId` is the list's own element, scrolled back to on a change. */
 export function Pager({ page, pages, go, topId }: { page: number; pages: number; go: (page: number) => void; topId: string }) {
+  const lang = useLang();
   if (pages < 2) return null;
   const turn = (next: number) => {
     go(next);
@@ -26,16 +30,16 @@ export function Pager({ page, pages, go, topId }: { page: number; pages: number;
   const button = "flex h-11 min-w-11 items-center justify-center rounded-lg border px-2 text-sm font-medium disabled:opacity-40";
   const idle = "border-gray-300 bg-white text-gray-700 hover:border-emerald-600";
   return (
-    <nav aria-label="Pages" className="mt-6 flex flex-wrap items-center justify-center gap-2" dir="ltr">
-      <button type="button" className={cn(button, idle)} disabled={page === 1} onClick={() => turn(page - 1)} aria-label="Previous page">
+    <nav aria-label={say("Pages", lang)} className="mt-6 flex flex-wrap items-center justify-center gap-2" dir="ltr">
+      <button type="button" className={cn(button, idle)} disabled={page === 1} onClick={() => turn(page - 1)} aria-label={say("Previous page", lang)}>
         <ChevronLeft className="h-4 w-4" aria-hidden />
       </button>
       {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
         <button key={n} type="button" aria-current={n === page ? "page" : undefined} onClick={() => turn(n)} className={cn(button, n === page ? "border-emerald-700 bg-emerald-700 text-white" : idle)}>
-          {n}
+          {localDigits(n, lang)}
         </button>
       ))}
-      <button type="button" className={cn(button, idle)} disabled={page === pages} onClick={() => turn(page + 1)} aria-label="Next page">
+      <button type="button" className={cn(button, idle)} disabled={page === pages} onClick={() => turn(page + 1)} aria-label={say("Next page", lang)}>
         <ChevronRight className="h-4 w-4" aria-hidden />
       </button>
     </nav>

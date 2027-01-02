@@ -1,15 +1,11 @@
 "use client";
 
+import { sourceText } from "@/lib/source-text";
+import { say } from "@/lib/bn-ui";
 import Image from "next/image";
 import Link from "next/link";
 import { Github } from "lucide-react";
-import {
-  FOOTER_DUA,
-  UI_TEXTS,
-  FOOTER_LINKS_TEXTS,
-  FOOTER_EXTRA_TEXTS,
-  getLangFromCountry,
-} from "@/lib/islamic-content";
+import { FOOTER_DUA, UI_TEXTS, FOOTER_LINKS_TEXTS, FOOTER_EXTRA_TEXTS, getLangFromCountry } from "@/lib/islamic-content";
 import { useVisitorCount } from "@/hooks/use-visitor-count";
 import { GRID_FEATURES } from "@/lib/app-features";
 import { SupportBanner } from "@/components/layout/support-banner";
@@ -116,7 +112,7 @@ export function Footer({ countryCode = "BD" }: FooterProps) {
             &ldquo;{duaTranslation}&rdquo;
           </p>
           <p className="text-xs text-emerald-400/50 mt-1.5">
-            — {FOOTER_DUA.source}
+            — {sourceText(FOOTER_DUA.source, getLangFromCountry(countryCode))}
           </p>
         </div>
 
@@ -206,7 +202,7 @@ export function Footer({ countryCode = "BD" }: FooterProps) {
           {/* Developer credit with social links */}
           <div className="flex items-center gap-3">
             <p className="text-[11px] text-emerald-400/60">
-              &copy; {year} IhsanWealth. Built with care by{" "}
+              &copy; {year} IhsanWealth. {say("Built with care by", getLangFromCountry(countryCode))}{" "}
               <a
                 href="https://www.linkedin.com/in/md-wahiduzzaman-emon-51b559173/"
                 target="_blank"

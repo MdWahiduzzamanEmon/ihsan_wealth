@@ -1,5 +1,7 @@
 "use client";
 
+import { sourceText } from "@/lib/source-text";
+import { say } from "@/lib/bn-ui";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -26,7 +28,7 @@ export function HadithCard({ hadith, isFavorite, onToggleFavorite, lang, isHighl
   const translation = hadith.translations[lang] || hadith.translations.en;
 
   const getFullText = () =>
-    `${hadith.arabic}\n\n"${translation}"\n\n— ${hadith.narrator}\n📖 ${hadith.source}`;
+    `${hadith.arabic}\n\n"${translation}"\n\n— ${say(hadith.narrator, lang)}\n📖 ${sourceText(hadith.source, lang)}`;
 
   const handleCopy = async () => {
     try {
@@ -94,10 +96,10 @@ export function HadithCard({ hadith, isFavorite, onToggleFavorite, lang, isHighl
           {/* Narrator & Source */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             <span className="inline-block rounded-full bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-              {hadith.narrator}
+              {say(hadith.narrator, lang)}
             </span>
             <span className="inline-block rounded-full bg-amber-50 border border-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-              {hadith.source}
+              {sourceText(hadith.source, lang)}
             </span>
           </div>
 

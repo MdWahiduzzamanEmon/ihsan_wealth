@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import type { ZakatResult } from "@/types/zakat";
 import { formatCurrency } from "@/lib/format";
 import { COUNTRIES, SITE_HOST } from "@/lib/constants";
@@ -46,6 +47,7 @@ const ZAKAT_RECIPIENTS = [
 ];
 
 export function ZakatCertificate({ result, currency, nisabBasis, countryCode, calculatedDate, year, elementId }: ZakatCertificateProps) {
+  const say = useSay();
   const country = COUNTRIES.find((c) => c.code === countryCode);
   const currencySymbol = country?.currencySymbol || "$";
   const dateObj = calculatedDate ? new Date(calculatedDate) : new Date();
@@ -126,7 +128,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
           </p>
           <p style={{ fontSize: "10px", color: "#6b7280", margin: "0 0 8px", fontStyle: "italic" }}>
-            In the name of Allah, the Most Gracious, the Most Merciful
+            {say("In the name of Allah, the Most Gracious, the Most Merciful")}
           </p>
 
           {/* Logo / Title */}
@@ -222,14 +224,14 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
           }}
         >
           <div>
-            <strong>Date:</strong> {gregorianDate}
+            <strong>{say("Date")}:</strong> {gregorianDate}
             {hijriDate && <span style={{ marginLeft: "8px", color: "#059669" }}>({hijriDate})</span>}
           </div>
           <div>
-            <strong>Currency:</strong> {country?.flag} {currency} ({currencySymbol})
+            <strong>{say("Currency")}:</strong> {country?.flag} {currency} ({currencySymbol})
           </div>
           <div>
-            <strong>Nisab Basis:</strong> {nisabBasis === "gold" ? "Gold (87.48g)" : "Silver (612.36g)"}
+            <strong>{say("Nisab Basis")}:</strong> {say(nisabBasis === "gold" ? "Gold (87.48g)" : "Silver (612.36g)")}
           </div>
         </div>
 
@@ -267,12 +269,12 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               letterSpacing: "1px",
             }}
           >
-            {result.isAboveNisab ? "Zakat is Obligatory Upon You" : "Below Nisab Threshold — Zakat Not Obligatory"}
+            {say(result.isAboveNisab ? "Zakat is Obligatory Upon You" : "Below Nisab Threshold — Zakat Not Obligatory")}
           </p>
 
           {result.isAboveNisab && (
             <>
-              <p style={{ fontSize: "11px", color: "#6b7280", margin: "0 0 2px" }}>Your Zakat on Wealth (2.5%)</p>
+              <p style={{ fontSize: "11px", color: "#6b7280", margin: "0 0 2px" }}>{say("Your Zakat on Wealth (2.5%)")}</p>
               <p
                 style={{
                   fontSize: "36px",
@@ -352,7 +354,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             }}
           >
             <span style={{ display: "inline-block", width: "4px", height: "16px", background: "#059669", borderRadius: "2px" }} />
-            Asset Breakdown
+            {say("Asset Breakdown")}
             <span style={{ fontFamily: "'Amiri', serif", fontSize: "12px", color: "#059669", marginLeft: "4px" }}>تفصيل الأصول</span>
           </h3>
           <table
@@ -364,9 +366,9 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
           >
             <thead>
               <tr style={{ borderBottom: "2px solid #d1fae5" }}>
-                <th style={{ textAlign: "left", padding: "6px 8px", color: "#065f46", fontWeight: 600 }}>Category</th>
-                <th style={{ textAlign: "right", padding: "6px 8px", color: "#065f46", fontWeight: 600 }}>Amount</th>
-                <th style={{ textAlign: "right", padding: "6px 8px", color: "#065f46", fontWeight: 600 }}>Share</th>
+                <th style={{ textAlign: "left", padding: "6px 8px", color: "#065f46", fontWeight: 600 }}>{say("Category")}</th>
+                <th style={{ textAlign: "right", padding: "6px 8px", color: "#065f46", fontWeight: 600 }}>{say("Amount")}</th>
+                <th style={{ textAlign: "right", padding: "6px 8px", color: "#065f46", fontWeight: 600 }}>{say("Share")}</th>
               </tr>
             </thead>
             <tbody>
@@ -411,21 +413,21 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             </tbody>
             <tfoot>
               <tr style={{ borderTop: "2px solid #d1fae5" }}>
-                <td style={{ padding: "6px 8px", fontWeight: 700 }}>Total Assets</td>
+                <td style={{ padding: "6px 8px", fontWeight: 700 }}>{say("Total Assets")}</td>
                 <td style={{ textAlign: "right", padding: "6px 8px", fontWeight: 700 }}>
                   {formatCurrency(result.totalAssets, currency)}
                 </td>
                 <td />
               </tr>
               <tr>
-                <td style={{ padding: "4px 8px", fontWeight: 600, color: "#dc2626" }}>Total Deductions</td>
+                <td style={{ padding: "4px 8px", fontWeight: 600, color: "#dc2626" }}>{say("Total Deductions")}</td>
                 <td style={{ textAlign: "right", padding: "4px 8px", fontWeight: 600, color: "#dc2626" }}>
                   - {formatCurrency(result.totalDeductions, currency)}
                 </td>
                 <td />
               </tr>
               <tr style={{ borderTop: "2px solid #059669", background: "#ecfdf5" }}>
-                <td style={{ padding: "8px", fontWeight: 700, fontSize: "12px" }}>Net Zakatable Wealth</td>
+                <td style={{ padding: "8px", fontWeight: 700, fontSize: "12px" }}>{say("Net Zakatable Wealth")}</td>
                 <td style={{ textAlign: "right", padding: "8px", fontWeight: 700, fontSize: "12px" }}>
                   {formatCurrency(result.netZakatableWealth, currency)}
                 </td>
@@ -472,7 +474,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               fontSize: "10px",
             }}
           >
-            <strong style={{ color: "#92400e" }}>Gold Nisab (87.48g)</strong>
+            <strong style={{ color: "#92400e" }}>{say("Gold Nisab (87.48g)")}</strong>
             <p style={{ margin: "2px 0 0", color: "#78350f" }}>{formatCurrency(result.nisabThresholdGold, currency)}</p>
           </div>
           <div
@@ -485,7 +487,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               fontSize: "10px",
             }}
           >
-            <strong style={{ color: "#374151" }}>Silver Nisab (612.36g)</strong>
+            <strong style={{ color: "#374151" }}>{say("Silver Nisab (612.36g)")}</strong>
             <p style={{ margin: "2px 0 0", color: "#1f2937" }}>{formatCurrency(result.nisabThresholdSilver, currency)}</p>
           </div>
           <div
@@ -498,7 +500,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
               fontSize: "10px",
             }}
           >
-            <strong style={{ color: "#065f46" }}>Active Nisab ({nisabBasis})</strong>
+            <strong style={{ color: "#065f46" }}>{say("Active Nisab")} ({say(nisabBasis)})</strong>
             <p style={{ margin: "2px 0 0", color: "#047857", fontWeight: 700 }}>{formatCurrency(result.activeNisab, currency)}</p>
           </div>
         </div>
@@ -575,7 +577,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
           <p style={{ fontSize: "10px", color: "#4b5563", margin: "0 0 2px", fontStyle: "italic" }}>
             &ldquo;Take from their wealth a charity by which you purify them and cause them increase.&rdquo;
           </p>
-          <p style={{ fontSize: "9px", color: "#9ca3af", margin: 0 }}>— Surah At-Tawbah 9:103</p>
+          <p style={{ fontSize: "9px", color: "#9ca3af", margin: 0 }}>— {say("Surah At-Tawbah 9:103")}</p>
         </div>
 
         {/* Closing Dua */}
@@ -592,7 +594,7 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ
           </p>
           <p style={{ fontSize: "10px", color: "#6b7280", margin: 0, fontStyle: "italic" }}>
-            May Allah accept from us and from you
+            {say("May Allah accept from us and from you")}
           </p>
         </div>
 
@@ -617,9 +619,9 @@ export function ZakatCertificate({ result, currency, nisabBasis, countryCode, ca
             color: "#9ca3af",
           }}
         >
-          <span>Generated by IhsanWealth — {SITE_HOST}</span>
+          <span>{say("Generated by IhsanWealth")} — {SITE_HOST}</span>
           <span>
-            This is a self-calculation tool. Please consult a scholar for specific rulings.
+            {say("This is a self-calculation tool. Please consult a scholar for specific rulings.")}
           </span>
         </div>
       </div>

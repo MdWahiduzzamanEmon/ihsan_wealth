@@ -1,5 +1,6 @@
 "use client";
 
+import { useSay } from "@/hooks/use-lang";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
@@ -34,6 +35,7 @@ const COLORS = {
 };
 
 export function ReportView({ records, stats, t, getRecordsForRange }: ReportViewProps) {
+  const say = useSay();
   const [period, setPeriod] = useState<Period>("weekly");
 
   // Date ranges
@@ -245,7 +247,7 @@ export function ReportView({ records, stats, t, getRecordsForRange }: ReportView
         {pieData.length > 0 && (
           <div className="rounded-xl border border-emerald-100 bg-white p-4">
             <h3 className="text-xs font-semibold text-gray-700 mb-3">
-              Status Breakdown
+              {say("Status Breakdown")}
             </h3>
             <div className="flex items-center gap-4">
               <ResponsiveContainer width={120} height={120}>

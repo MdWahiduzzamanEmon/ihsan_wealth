@@ -315,7 +315,7 @@ export default function GuidePage() {
                     <span className="font-arabic text-lg text-emerald-700">إحسان</span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-emerald-900">Ihsan (إحسان)</h3>
+                    <h3 className="font-bold text-emerald-900">{lang === "bn" ? "ইহসান" : "Ihsan"} (إحسان)</h3>
                     <p className="text-xs text-muted-foreground">
                       {lang === "bn" ? "উৎকর্ষতা ও পূর্ণতা" : lang === "ur" ? "عمدگی اور کمال" : lang === "ar" ? "التميز والإتقان" : lang === "tr" ? "Mukemmellik ve Kusursuzluk" : lang === "ms" ? "Kecemerlangan & Kesempurnaan" : lang === "id" ? "Keunggulan & Kesempurnaan" : "Excellence & Perfection"}
                     </p>
